@@ -95,7 +95,6 @@ public class MagasinImpl implements MagasinService {
     @Override
     public String printpdf(HttpServletResponse response, List<Magasin> magasin) throws IOException {
 
-//        String path = "F:\\report\\mag.pdf";
         PdfWriter pdfwritter = new PdfWriter(response.getOutputStream());
         PdfDocument pdfDocument = new PdfDocument(pdfwritter);
         pdfDocument. setDefaultPageSize(PageSize.A4);
@@ -123,7 +122,6 @@ public class MagasinImpl implements MagasinService {
         tables.addCell(new Cell().add("CODE").setTextAlignment(TextAlignment.CENTER).setBold().setBackgroundColor(new DeviceRgb(63,169,219)).setFontColor(Color.WHITE));
         tables.addCell(new Cell().add("NOM").setTextAlignment(TextAlignment.CENTER).setBold().setBackgroundColor(new DeviceRgb(63,169,219)).setFontColor(Color.WHITE));
         tables.addCell(new Cell().add("MANAGER").setTextAlignment(TextAlignment.CENTER).setBold().setBackgroundColor(new DeviceRgb(63,169,219)).setFontColor(Color.WHITE));
-
         tables.addCell(new Cell().add("LOCATION").setTextAlignment(TextAlignment.CENTER).setBold().setBackgroundColor(new DeviceRgb(63,169,219)).setFontColor(Color.WHITE));
         tables.addCell(new Cell().add("DATE CREATION").setTextAlignment(TextAlignment.CENTER).setBold().setBackgroundColor(new DeviceRgb(63,169,219)).setFontColor(Color.WHITE));
         tables.addCell(new Cell().add("DATE UPDATE").setTextAlignment(TextAlignment.CENTER).setBold().setBackgroundColor(new DeviceRgb(63,169,219)).setFontColor(Color.WHITE));
