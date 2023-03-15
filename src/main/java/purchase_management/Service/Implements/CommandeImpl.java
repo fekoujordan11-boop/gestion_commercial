@@ -1,17 +1,17 @@
 package purchase_management.Service.Implements;
 
 import com.itextpdf.kernel.color.Color;
-import com.itextpdf.kernel.color.DeviceRgb;
 import com.itextpdf.kernel.geom.PageSize;
 import com.itextpdf.kernel.pdf.PdfDocument;
 import com.itextpdf.kernel.pdf.PdfWriter;
 import com.itextpdf.layout.Document;
+import com.itextpdf.layout.border.Border;
+import com.itextpdf.layout.border.DashedBorder;
+import com.itextpdf.layout.border.SolidBorder;
 import com.itextpdf.layout.element.Cell;
 import com.itextpdf.layout.element.Paragraph;
 import com.itextpdf.layout.element.Table;
 import com.itextpdf.layout.property.TextAlignment;
-import com.itextpdf.layout.property.VerticalAlignment;
-
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.stereotype.Service;
 import purchase_management.DTO.CommandeDTO;
@@ -60,65 +60,76 @@ public class CommandeImpl implements CommandeService {
         PdfWriter pdfwritter = new PdfWriter(response.getOutputStream());
         PdfDocument pdfDocument = new PdfDocument(pdfwritter);
         pdfDocument. setDefaultPageSize(PageSize.A4);
+        Document document = new Document(pdfDocument);
 
-        float col = 555f;
-        float column[] = {col};
+        float col2=190f;
+        float col = 285f;
+        float col1 = col+150f;
+        float column[] = {col1,col};
+        float colm[]={col2*3};
+        float cols[]={col2,col2,col2,col2};
         Table table = new Table(column);
 
-        table.setBackgroundColor(Color.DARK_GRAY).setFontColor(Color.WHITE);
-        table.setMarginLeft(10f);
-        table.setMarginRight(10f);
-        table.addCell(new Cell().add(new Cell().add("BON DE COMMANDES").setBold())
-                .setTextAlignment(TextAlignment.CENTER)
-                .setVerticalAlignment(VerticalAlignment.MIDDLE)
-                .setMarginTop(50f)
-                .setPaddingTop(20f)
-                .setMarginBottom(50f)
-                .setPaddingBottom(20f)
-                .setFontSize(30f)
-                .setBorder(com.itextpdf.layout.border.Border.NO_BORDER));
+        table.addCell(new Cell().add("ORDER FORM").setFontSize(20f).setBorder(Border.NO_BORDER).setBold());
+        Table nestedtabe = new Table(new float[]{col1/2,col/2});
+        nestedtabe.addCell(getHeaderTextCell("Order N°:"));
+        nestedtabe.addCell(getHeaderTextCellValue("RK352485"));
+        nestedtabe.addCell(getHeaderTextCell("Order Date:"));
+        nestedtabe.addCell(getHeaderTextCellValue("2015/04/07"));
 
-        float colwidth[] = {80,300,100,80};
+        table.addCell(new Cell().add(nestedtabe).setBorder(Border.NO_BORDER));
 
-        Table infostable = new Table(colwidth);
+        Border bor = new SolidBorder(Color.GRAY,2f);
+        Table divider = new Table(colm);
+        divider.setBorder(bor);
 
-        infostable.addCell(new Cell(0,4).add("Supplier Information"));
+        Table infostab = new Table(column);
+        infostab.addCell(getBillingandShippingCell("Billing information"));
+        infostab.addCell(getBillingandShippingCell("Shipping information"));
 
-        infostable.addCell(new Cell().add("Name"));
-        infostable.addCell(new Cell().add("Email"));
-        infostable.addCell(new Cell().add("Address"));
+        Table infostabs = new Table(column);
+        infostabs.addCell(getCell10fLeft("name supplier",true));
+        infostabs.addCell(getCell10fLeft("name customer",true));
+        infostabs.addCell(getCell10fLeft("supplier 1",false));
+        infostabs.addCell(getCell10fLeft("customer 1",false));
 
+        Table infostabs1 = new Table(column);
+        infostabs.addCell(getCell10fLeft("",true));
+        infostabs.addCell(getCell10fLeft("Date livraison",true));
+        infostabs.addCell(getCell10fLeft("",false));
+        infostabs.addCell(getCell10fLeft("2015/04/07",false));
 
+        Table divide= new Table(colm);
+        Border bord = new DashedBorder(Color.GRAY,0.5f);
 
+        Paragraph product = new Paragraph("Produits");
 
-
-        Table tables = new Table(new float[]{90f, 200f, 100f, 100f});
-
-        tables.addCell(new Cell().add("REFERENCE").setTextAlignment(TextAlignment.CENTER).setBold().setBackgroundColor(new DeviceRgb(63,169,219)).setFontColor(Color.WHITE));
-        tables.addCell(new Cell().add("DESIGNATION").setTextAlignment(TextAlignment.CENTER).setBold().setBackgroundColor(new DeviceRgb(63,169,219)).setFontColor(Color.WHITE));
-        tables.addCell(new Cell().add("QUANTITY").setTextAlignment(TextAlignment.CENTER).setBold().setBackgroundColor(new DeviceRgb(63,169,219)).setFontColor(Color.WHITE));
-        tables.addCell(new Cell().add("PRIX.U").setTextAlignment(TextAlignment.CENTER).setBold().setBackgroundColor(new DeviceRgb(63,169,219)).setFontColor(Color.WHITE));
-        tables.addCell(new Cell().add("TOTAL").setTextAlignment(TextAlignment.CENTER).setBold().setBackgroundColor(new DeviceRgb(63,169,219)).setFontColor(Color.WHITE));
-
-//        List<ResultPrintsec> reprisec = sectionRepository.findbysection();
-//
-//        for (ResultPrintsec rps: reprisec){
-//            tables.addCell(new Cell().add(rps.getSec_code()).setTextAlignment(TextAlignment.CENTER));
-//            tables.addCell(new Cell().add(rps.getSec_manager()).setTextAlignment(TextAlignment.CENTER));
-//            tables.addCell(new Cell().add(rps.getStr_nom()).setTextAlignment(TextAlignment.CENTER));
-//            tables.addCell(new Cell().add(rps.getSec_description()).setTextAlignment(TextAlignment.CENTER));
-//            tables.addCell(new Cell().add(String.valueOf(rps.getSec_creationdate())).setTextAlignment(TextAlignment.CENTER));
-//            tables.addCell(new Cell().add(String.valueOf(rps.getSec_lastupdate())).setTextAlignment(TextAlignment.CENTER));
-//        }
-
-        Document document = new Document(pdfDocument);
         document.add(table);
         document.add(new Paragraph("\n"));
-        document.add(infostable);
+        document.add(divider);
         document.add(new Paragraph("\n"));
-        document.add(tables);
+        document.add(infostab.setMarginBottom(12f));
+        document.add(infostabs);
+        document.add(infostabs1);
+        document.add(divide.setBorder(bord));
+        document.add(product.setBold());
         document.close();
-
         return "edition faite avec succes";
+    }
+    static Cell getHeaderTextCell(String textValue)
+    {
+        return new Cell().add(textValue).setBold().setBorder(Border.NO_BORDER).setTextAlignment(TextAlignment.RIGHT);
+    }
+    static Cell getHeaderTextCellValue(String textValue)
+    {
+        return new Cell().add(textValue).setBorder(Border.NO_BORDER).setTextAlignment(TextAlignment.LEFT);
+    }
+    static Cell getBillingandShippingCell(String textValue)
+    {
+        return new Cell().add(textValue).setFontSize(12f).setBold().setBorder(Border.NO_BORDER).setTextAlignment(TextAlignment.LEFT);
+    }
+    static  Cell getCell10fLeft(String textValue,Boolean isBold){
+        Cell myCell=new Cell().add(textValue).setFontSize(10f).setBorder(Border.NO_BORDER).setTextAlignment(TextAlignment.LEFT);
+        return  isBold ?myCell.setBold():myCell;
     }
 }
