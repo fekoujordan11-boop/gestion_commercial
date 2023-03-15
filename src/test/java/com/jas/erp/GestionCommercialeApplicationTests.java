@@ -1,4 +1,4 @@
-package com.gestion_commerciale.gestion_commerciale;
+package com.jas.erp;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
