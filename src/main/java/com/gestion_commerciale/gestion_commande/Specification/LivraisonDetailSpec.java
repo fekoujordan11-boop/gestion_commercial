@@ -1,9 +1,9 @@
-package purchase_management.Specification;
+package com.gestion_commerciale.gestion_commande.Specification;
 
 
+import com.gestion_commerciale.gestion_commande.Models.LivraisonDetails;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Component;
-import purchase_management.Models.LivraisonDetails;
 
 @Component
 public class LivraisonDetailSpec {

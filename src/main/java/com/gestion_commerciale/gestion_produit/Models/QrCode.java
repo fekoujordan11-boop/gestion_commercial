@@ -1,10 +1,10 @@
 package com.gestion_commerciale.gestion_produit.Models;
 
-import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import javax.persistence.*;
 
 
 @Entity

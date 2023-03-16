@@ -1,12 +1,13 @@
-package purchase_management.Service.Implements;
+package com.gestion_commerciale.gestion_commande.Service.Implements;
 
 
+import com.gestion_commerciale.gestion_commande.DTO.FactureDTO;
+import com.gestion_commerciale.gestion_commande.Models.Facture;
+import com.gestion_commerciale.gestion_commande.Repository.FactureRepository;
+import com.gestion_commerciale.gestion_commande.Service.FactureService;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
-import purchase_management.DTO.FactureDTO;
-import purchase_management.Models.Facture;
-import purchase_management.Repository.FactureRepository;
-import purchase_management.Service.FactureService;
+
 
 import java.util.List;
 import java.util.Optional;

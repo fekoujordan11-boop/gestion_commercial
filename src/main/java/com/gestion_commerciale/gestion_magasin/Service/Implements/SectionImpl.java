@@ -1,5 +1,12 @@
-package gestion_magasin.Service.Implements;
+package  com.gestion_commerciale.gestion_magasin.Service.Implements;
 
+import com.gestion_commerciale.gestion_magasin.DTO.ResultPrintsec;
+import com.gestion_commerciale.gestion_magasin.DTO.SectionDTO;
+import com.gestion_commerciale.gestion_magasin.Entity.Magasin;
+import com.gestion_commerciale.gestion_magasin.Entity.Section;
+import com.gestion_commerciale.gestion_magasin.Repository.MagasinRepository;
+import com.gestion_commerciale.gestion_magasin.Repository.SectionRepository;
+import com.gestion_commerciale.gestion_magasin.Service.SectionService;
 import com.itextpdf.kernel.color.Color;
 import com.itextpdf.kernel.color.DeviceRgb;
 import com.itextpdf.kernel.geom.PageSize;
@@ -11,17 +18,10 @@ import com.itextpdf.layout.element.Paragraph;
 import com.itextpdf.layout.element.Table;
 import com.itextpdf.layout.property.TextAlignment;
 import com.itextpdf.layout.property.VerticalAlignment;
-import gestion_magasin.DTO.ResultPrintsec;
-import gestion_magasin.DTO.SectionDTO;
-import gestion_magasin.Entity.Magasin;
-import gestion_magasin.Entity.Section;
-import gestion_magasin.Repository.MagasinRepository;
-import gestion_magasin.Repository.SectionRepository;
-import gestion_magasin.Service.SectionService;
-import jakarta.persistence.EntityNotFoundException;
-import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.stereotype.Service;
 
+import javax.persistence.EntityNotFoundException;
+import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.util.List;
 import java.util.Random;

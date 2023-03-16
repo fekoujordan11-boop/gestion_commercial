@@ -1,9 +1,10 @@
-package gestion_magasin.Service;
+package  com.gestion_commerciale.gestion_magasin.Service;
 
-import gestion_magasin.DTO.MagasinDTO;
-import gestion_magasin.Entity.Magasin;
-import jakarta.servlet.http.HttpServletResponse;
+import com.gestion_commerciale.gestion_magasin.DTO.MagasinDTO;
+import com.gestion_commerciale.gestion_magasin.Entity.Magasin;
 
+
+import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.util.List;
 

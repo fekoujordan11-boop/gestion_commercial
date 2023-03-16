@@ -1,12 +1,12 @@
 package com.gestion_commerciale.gestion_produit.Models;
 
-import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.hibernate.annotations.CreationTimestamp;
 
 
+import javax.persistence.*;
 import java.util.Date;
 
 

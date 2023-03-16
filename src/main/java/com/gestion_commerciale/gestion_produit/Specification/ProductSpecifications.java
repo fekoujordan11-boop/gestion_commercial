@@ -1,10 +1,10 @@
 package com.gestion_commerciale.gestion_produit.Specification;
 
 import com.gestion_commerciale.gestion_produit.Models.Product;
-import jakarta.persistence.criteria.Predicate;
 import org.springframework.data.jpa.domain.Specification;
 
 
+import javax.persistence.criteria.Predicate;
 import java.util.ArrayList;
 import java.util.List;
 

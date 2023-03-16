@@ -1,8 +1,9 @@
-package purchase_management.Specification;
+package com.gestion_commerciale.gestion_commande.Specification;
 
+import com.gestion_commerciale.gestion_commande.Models.Facture;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Component;
-import purchase_management.Models.Facture;
+
 
 import java.util.Date;
 

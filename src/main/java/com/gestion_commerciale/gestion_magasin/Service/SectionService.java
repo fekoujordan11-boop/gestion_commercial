@@ -1,9 +1,11 @@
-package gestion_magasin.Service;
+package  com.gestion_commerciale.gestion_magasin.Service;
 
-import gestion_magasin.DTO.SectionDTO;
-import gestion_magasin.Entity.Section;
-import jakarta.servlet.http.HttpServletResponse;
 
+
+import com.gestion_commerciale.gestion_magasin.DTO.SectionDTO;
+import com.gestion_commerciale.gestion_magasin.Entity.Section;
+
+import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 
 public interface SectionService {

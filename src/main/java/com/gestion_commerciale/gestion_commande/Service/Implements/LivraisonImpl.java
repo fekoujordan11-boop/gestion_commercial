@@ -1,5 +1,13 @@
-package purchase_management.Service.Implements;
+package com.gestion_commerciale.gestion_commande.Service.Implements;
 
+import com.gestion_commerciale.gestion_commande.DTO.LivraisonDTO;
+import com.gestion_commerciale.gestion_commande.Models.Commande;
+import com.gestion_commerciale.gestion_commande.Models.Livraison;
+import com.gestion_commerciale.gestion_commande.Models.LivraisonDetails;
+import com.gestion_commerciale.gestion_commande.Repository.CommandeRepository;
+import com.gestion_commerciale.gestion_commande.Repository.LivraisonDetailsRepository;
+import com.gestion_commerciale.gestion_commande.Repository.LivraisonRepository;
+import com.gestion_commerciale.gestion_commande.Service.LivraisonService;
 import com.itextpdf.kernel.color.Color;
 import com.itextpdf.kernel.color.DeviceRgb;
 import com.itextpdf.kernel.geom.PageSize;
@@ -12,19 +20,13 @@ import com.itextpdf.layout.element.Table;
 import com.itextpdf.layout.property.TextAlignment;
 import com.itextpdf.layout.property.VerticalAlignment;
 
-import jakarta.persistence.EntityNotFoundException;
-import jakarta.servlet.http.HttpServletResponse;
+
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
-import purchase_management.DTO.LivraisonDTO;
-import purchase_management.Models.Commande;
-import purchase_management.Models.Livraison;
-import purchase_management.Models.LivraisonDetails;
-import purchase_management.Repository.CommandeRepository;
-import purchase_management.Repository.LivraisonDetailsRepository;
-import purchase_management.Repository.LivraisonRepository;
-import purchase_management.Service.LivraisonService;
 
+
+import javax.persistence.EntityNotFoundException;
+import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.util.List;
 

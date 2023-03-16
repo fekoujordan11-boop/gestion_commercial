@@ -1,4 +1,4 @@
-package purchase_management.DTO;
+package com.gestion_commerciale.gestion_commande.DTO;
 
 import lombok.Data;
 

@@ -1,10 +1,11 @@
-package gestion_magasin.Service;
+package  com.gestion_commerciale.gestion_magasin.Service;
 
 
-import gestion_magasin.DTO.StoreLevelDTO;
-import gestion_magasin.Entity.StoreLevel;
-import jakarta.servlet.http.HttpServletResponse;
 
+import com.gestion_commerciale.gestion_magasin.DTO.StoreLevelDTO;
+import com.gestion_commerciale.gestion_magasin.Entity.StoreLevel;
+
+import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 
 public interface StoreLevelService {

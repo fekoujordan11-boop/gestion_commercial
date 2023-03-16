@@ -1,5 +1,9 @@
-package purchase_management.Service.Implements;
+package com.gestion_commerciale.gestion_commande.Service.Implements;
 
+import com.gestion_commerciale.gestion_commande.DTO.CommandeDTO;
+import com.gestion_commerciale.gestion_commande.Models.Commande;
+import com.gestion_commerciale.gestion_commande.Repository.CommandeRepository;
+import com.gestion_commerciale.gestion_commande.Service.CommandeService;
 import com.itextpdf.kernel.color.Color;
 import com.itextpdf.kernel.geom.PageSize;
 import com.itextpdf.kernel.pdf.PdfDocument;
@@ -12,14 +16,10 @@ import com.itextpdf.layout.element.Cell;
 import com.itextpdf.layout.element.Paragraph;
 import com.itextpdf.layout.element.Table;
 import com.itextpdf.layout.property.TextAlignment;
-import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.stereotype.Service;
-import purchase_management.DTO.CommandeDTO;
-import purchase_management.Models.Commande;
-import purchase_management.Repository.CommandeRepository;
-import purchase_management.Service.CommandeService;
 
 
+import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.util.List;
 import java.util.Optional;

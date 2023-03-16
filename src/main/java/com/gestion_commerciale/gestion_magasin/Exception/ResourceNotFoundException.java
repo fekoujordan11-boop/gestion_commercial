@@ -1,4 +1,4 @@
-package gestion_magasin.Exception;
+package com.gestion_commerciale.gestion_magasin.Exception;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.ResponseStatus;
