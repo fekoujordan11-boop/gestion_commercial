@@ -1,13 +1,13 @@
-package com.gestion_commerciale.gestion_commerciale;
+package com.jas.erp;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class GestionCommercialeApplication {
+public class CommercialApplication {
 
 	public static void main(String[] args) {
-		SpringApplication.run(GestionCommercialeApplication.class, args);
+		SpringApplication.run(CommercialApplication.class, args);
 	}
 
 }
