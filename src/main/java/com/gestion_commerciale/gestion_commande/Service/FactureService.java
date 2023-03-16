@@ -1,8 +1,10 @@
-package purchase_management.Service;
+package com.gestion_commerciale.gestion_commande.Service;
 
 
-import purchase_management.DTO.FactureDTO;
-import purchase_management.Models.Facture;
+
+
+import com.gestion_commerciale.gestion_commande.DTO.FactureDTO;
+import com.gestion_commerciale.gestion_commande.Models.Facture;
 
 import java.util.List;
 import java.util.Optional;

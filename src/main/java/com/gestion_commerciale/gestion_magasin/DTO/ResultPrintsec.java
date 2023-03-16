@@ -1,4 +1,4 @@
-package gestion_magasin.DTO;
+package com.gestion_commerciale.gestion_magasin.DTO;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;

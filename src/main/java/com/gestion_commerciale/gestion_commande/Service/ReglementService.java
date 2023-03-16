@@ -1,10 +1,10 @@
-package purchase_management.Service;
+package com.gestion_commerciale.gestion_commande.Service;
 
 
-import jakarta.servlet.http.HttpServletResponse;
-import purchase_management.DTO.ReglementDTO;
-import purchase_management.Models.Reglement;
+import com.gestion_commerciale.gestion_commande.DTO.ReglementDTO;
+import com.gestion_commerciale.gestion_commande.Models.Reglement;
 
+import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.util.List;
 import java.util.Optional;

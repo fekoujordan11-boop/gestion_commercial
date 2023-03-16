@@ -1,6 +1,10 @@
-package gestion_magasin.Service.Implements;
+package  com.gestion_commerciale.gestion_magasin.Service.Implements;
 
 
+import com.gestion_commerciale.gestion_magasin.DTO.MagasinDTO;
+import com.gestion_commerciale.gestion_magasin.Entity.Magasin;
+import com.gestion_commerciale.gestion_magasin.Repository.MagasinRepository;
+import com.gestion_commerciale.gestion_magasin.Service.MagasinService;
 import com.itextpdf.kernel.color.Color;
 import com.itextpdf.kernel.color.DeviceRgb;
 import com.itextpdf.kernel.geom.PageSize;
@@ -13,13 +17,9 @@ import com.itextpdf.layout.element.Table;
 import com.itextpdf.layout.property.TextAlignment;
 import com.itextpdf.layout.property.VerticalAlignment;
 
-import gestion_magasin.DTO.MagasinDTO;
-import gestion_magasin.Entity.Magasin;
-import gestion_magasin.Repository.MagasinRepository;
-import gestion_magasin.Service.MagasinService;
-import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.stereotype.Service;
 
+import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.util.List;
 import java.util.Random;

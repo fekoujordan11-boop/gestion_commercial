@@ -1,4 +1,4 @@
-package purchase_management.Models;
+package com.gestion_commerciale.gestion_commande.Models;
 
 public enum Statut {
 

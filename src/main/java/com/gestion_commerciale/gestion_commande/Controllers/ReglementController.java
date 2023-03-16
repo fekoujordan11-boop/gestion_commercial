@@ -1,16 +1,18 @@
-package purchase_management.Controllers;
+package com.gestion_commerciale.gestion_commande.Controllers;
 
 
-import jakarta.servlet.http.HttpServletResponse;
+
+import com.gestion_commerciale.gestion_commande.DTO.ReglementDTO;
+import com.gestion_commerciale.gestion_commande.Models.Reglement;
+import com.gestion_commerciale.gestion_commande.Repository.ReglementRepository;
+import com.gestion_commerciale.gestion_commande.Service.ReglementService;
 import lombok.AllArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import purchase_management.DTO.ReglementDTO;
-import purchase_management.Models.Reglement;
-import purchase_management.Repository.ReglementRepository;
-import purchase_management.Service.ReglementService;
 
+
+import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.util.List;
 import java.util.Optional;

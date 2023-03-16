@@ -1,8 +1,8 @@
-package gestion_magasin.Repository;
+package com.gestion_commerciale.gestion_magasin.Repository;
 
 
-import gestion_magasin.DTO.Resultprintlev;
-import gestion_magasin.Entity.StoreLevel;
+import com.gestion_commerciale.gestion_magasin.DTO.Resultprintlev;
+import com.gestion_commerciale.gestion_magasin.Entity.StoreLevel;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
@@ -21,7 +21,7 @@ public interface StoreLevelRepository extends JpaRepository<StoreLevel,Integer> 
     List<Map<String, Object>> findbyprint();
 
 
-    @Query("SELECT new gestion_magasin.DTO.Resultprintlev " +
+    @Query("SELECT new com.gestion_commerciale.gestion_magasin.DTO.Resultprintlev " +
             "(l.stl_code, l.stl_datecreation,l.stl_description, l.stl_lastupdate,l.stl_nombre, c.col_code) " +
             "FROM StoreLevel l JOIN l.storeColumn c ")
     List<Resultprintlev> findbylevel();

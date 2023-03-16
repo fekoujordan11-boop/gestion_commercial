@@ -1,13 +1,14 @@
-package purchase_management.Controllers;
+package com.gestion_commerciale.gestion_commande.Controllers;
 
 
+import com.gestion_commerciale.gestion_commande.Models.Facture;
+import com.gestion_commerciale.gestion_commande.Repository.FactureRepository;
+import com.gestion_commerciale.gestion_commande.Service.FactureService;
+import com.gestion_commerciale.gestion_commande.Specification.FactureSpec;
 import lombok.AllArgsConstructor;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.web.bind.annotation.*;
-import purchase_management.Models.Facture;
-import purchase_management.Repository.FactureRepository;
-import purchase_management.Service.FactureService;
-import purchase_management.Specification.FactureSpec;
+
 
 import java.util.Date;
 import java.util.List;

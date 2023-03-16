@@ -3,8 +3,8 @@ package com.gestion_commerciale.gestion_produit.Repositories;
 
 import com.gestion_commerciale.gestion_produit.DTOS.SearchContext;
 import com.gestion_commerciale.gestion_produit.Models.Product;
-import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
 
 import javax.persistence.EntityManager;
 import javax.persistence.PersistenceContext;

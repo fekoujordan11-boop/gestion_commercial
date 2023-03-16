@@ -1,15 +1,16 @@
-package gestion_magasin.Controller;
+package  com.gestion_commerciale.gestion_magasin.Controller;
 
-import gestion_magasin.DTO.StoreLevelDTO;
-import gestion_magasin.Entity.StoreLevel;
-import gestion_magasin.Exception.ResourceNotFoundException;
-import gestion_magasin.Repository.StoreLevelRepository;
-import gestion_magasin.Service.StoreLevelService;
-import jakarta.servlet.http.HttpServletResponse;
+
+import com.gestion_commerciale.gestion_commande.Exception.ResourceNotFoundException;
+import com.gestion_commerciale.gestion_magasin.DTO.StoreLevelDTO;
+import com.gestion_commerciale.gestion_magasin.Entity.StoreLevel;
+import com.gestion_commerciale.gestion_magasin.Repository.StoreLevelRepository;
+import com.gestion_commerciale.gestion_magasin.Service.StoreLevelService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.util.List;
 

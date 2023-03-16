@@ -1,7 +1,7 @@
-package gestion_magasin.Specification;
+package  com.gestion_commerciale.gestion_magasin.Specification;
 
 
-import gestion_magasin.Entity.Magasin;
+import com.gestion_commerciale.gestion_magasin.Entity.Magasin;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Component;
 

@@ -1,5 +1,11 @@
-package purchase_management.Service.Implements;
+package com.gestion_commerciale.gestion_commande.Service.Implements;
 
+import com.gestion_commerciale.gestion_commande.DTO.ReglementDTO;
+import com.gestion_commerciale.gestion_commande.Exception.ResourceNotFoundException;
+import com.gestion_commerciale.gestion_commande.Models.Reglement;
+import com.gestion_commerciale.gestion_commande.Models.Statut;
+import com.gestion_commerciale.gestion_commande.Repository.ReglementRepository;
+import com.gestion_commerciale.gestion_commande.Service.ReglementService;
 import com.itextpdf.kernel.color.Color;
 import com.itextpdf.kernel.color.DeviceRgb;
 import com.itextpdf.kernel.geom.PageSize;
@@ -12,16 +18,11 @@ import com.itextpdf.layout.element.Table;
 import com.itextpdf.layout.property.TextAlignment;
 import com.itextpdf.layout.property.VerticalAlignment;
 
-import jakarta.servlet.http.HttpServletResponse;
+
 import org.springframework.stereotype.Service;
-import purchase_management.DTO.ReglementDTO;
-import purchase_management.Exception.ResourceNotFoundException;
-import purchase_management.Models.Reglement;
-import purchase_management.Models.Statut;
-import purchase_management.Repository.ReglementRepository;
-import purchase_management.Service.ReglementService;
 
 
+import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.util.List;
 import java.util.Optional;

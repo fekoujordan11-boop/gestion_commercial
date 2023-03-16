@@ -1,11 +1,12 @@
-package gestion_magasin.Controller;
+package  com.gestion_commerciale.gestion_magasin.Controller;
 
-import gestion_magasin.DTO.StoreColumnDTO;
-import gestion_magasin.Entity.StoreColumn;
-import gestion_magasin.Exception.ResourceNotFoundException;
-import gestion_magasin.Repository.StoreColumnRepository;
-import gestion_magasin.Service.StoreColumnService;
-import gestion_magasin.Specification.StoreColumnSpec;
+
+import com.gestion_commerciale.gestion_commande.Exception.ResourceNotFoundException;
+import com.gestion_commerciale.gestion_magasin.DTO.StoreColumnDTO;
+import com.gestion_commerciale.gestion_magasin.Entity.StoreColumn;
+import com.gestion_commerciale.gestion_magasin.Repository.StoreColumnRepository;
+import com.gestion_commerciale.gestion_magasin.Service.StoreColumnService;
+import com.gestion_commerciale.gestion_magasin.Specification.StoreColumnSpec;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

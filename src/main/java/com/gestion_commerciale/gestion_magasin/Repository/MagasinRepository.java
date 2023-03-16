@@ -1,6 +1,6 @@
-package gestion_magasin.Repository;
+package com.gestion_commerciale.gestion_magasin.Repository;
 
-import gestion_magasin.Entity.Magasin;
+import com.gestion_commerciale.gestion_magasin.Entity.Magasin;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 import org.springframework.stereotype.Repository;

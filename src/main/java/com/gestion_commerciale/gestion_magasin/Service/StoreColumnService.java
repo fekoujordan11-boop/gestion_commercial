@@ -1,8 +1,8 @@
-package gestion_magasin.Service;
+package  com.gestion_commerciale.gestion_magasin.Service;
 
 
-import gestion_magasin.DTO.StoreColumnDTO;
-import gestion_magasin.Entity.StoreColumn;
+import com.gestion_commerciale.gestion_magasin.DTO.StoreColumnDTO;
+import com.gestion_commerciale.gestion_magasin.Entity.StoreColumn;
 
 public interface StoreColumnService {
 

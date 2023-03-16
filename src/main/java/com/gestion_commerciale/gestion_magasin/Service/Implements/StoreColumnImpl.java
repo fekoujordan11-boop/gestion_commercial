@@ -1,15 +1,15 @@
-package gestion_magasin.Service.Implements;
+package  com.gestion_commerciale.gestion_magasin.Service.Implements;
 
 
-import gestion_magasin.DTO.StoreColumnDTO;
-import gestion_magasin.Entity.Section;
-import gestion_magasin.Entity.StoreColumn;
-import gestion_magasin.Repository.SectionRepository;
-import gestion_magasin.Repository.StoreColumnRepository;
-import gestion_magasin.Service.StoreColumnService;
-import jakarta.persistence.EntityNotFoundException;
+import com.gestion_commerciale.gestion_magasin.DTO.StoreColumnDTO;
+import com.gestion_commerciale.gestion_magasin.Entity.Section;
+import com.gestion_commerciale.gestion_magasin.Entity.StoreColumn;
+import com.gestion_commerciale.gestion_magasin.Repository.SectionRepository;
+import com.gestion_commerciale.gestion_magasin.Repository.StoreColumnRepository;
+import com.gestion_commerciale.gestion_magasin.Service.StoreColumnService;
 import org.springframework.stereotype.Service;
 
+import javax.persistence.EntityNotFoundException;
 import java.math.BigInteger;
 import java.util.Random;
 
