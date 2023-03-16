@@ -23,6 +23,6 @@ public interface StoreLevelRepository extends JpaRepository<StoreLevel,Integer> 
 
     @Query("SELECT new gestion_magasin.DTO.Resultprintlev " +
             "(l.stl_code, l.stl_datecreation,l.stl_description, l.stl_lastupdate,l.stl_nombre, c.col_code) " +
-            "FROM Storelevel l JOIN l.storeColumn c ")
+            "FROM StoreLevel l JOIN l.storeColumn c ")
     List<Resultprintlev> findbylevel();
 }
