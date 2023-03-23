@@ -19,7 +19,7 @@ import java.util.Set;
 @AllArgsConstructor
 public class ProductServiceImpl implements ProductService {
     private final ProductRepo productRepo;
-    private final CategoriesRepo categorieRepo;
+    private final CategoriesRepo categoryRepo;
     private final UnitRepo unitRepo;
     private final LevelRepo levelRepo;
     private final ProductLineRepo productLineRepo;
@@ -38,9 +38,9 @@ public class ProductServiceImpl implements ProductService {
         product.setReference(productDTO.getReference());
         product.setUnitPrice(productDTO.getUnitPrice());
         Productline productline=productLineRepo.findById(productDTO.getProductline()).orElseThrow(EntityNotFoundException::new);
-        product.setProductline(productline);
-        Category categorie=categorieRepo.findById(productDTO.getCategorie()).orElseThrow(EntityNotFoundException::new);
-        product.setCategorie(categorie);
+        product.setProductLine(productline);
+        Category category=categoryRepo.findById(productDTO.getCategorie()).orElseThrow(EntityNotFoundException::new);
+        product.setCategory(category);
         Unit unit = unitRepo.findById(productDTO.getUnit()).orElseThrow(EntityNotFoundException::new);
         product.setUnit(unit);
         Level level = levelRepo.findById(productDTO.getLevel()).orElseThrow(EntityNotFoundException::new);
@@ -83,7 +83,7 @@ public class ProductServiceImpl implements ProductService {
         product.setReference(productDTO.getReference());
         product.setUnitPrice(productDTO.getUnitPrice());
         if(productDTO.getCategorie() !=null){
-            product.setCategorie(categorieRepo.findById(productDTO.getCategorie()).orElseThrow(EntityNotFoundException::new));
+            product.setCategory(categoryRepo.findById(productDTO.getCategorie()).orElseThrow(EntityNotFoundException::new));
         }
         if(productDTO.getUnit()!=null){
             product.setUnit(unitRepo.findById(productDTO.getUnit()).orElseThrow(EntityNotFoundException::new));

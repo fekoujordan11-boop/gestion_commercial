@@ -29,13 +29,13 @@ public class Product {
     @Lob
     private Byte[] qrCode;
     @ManyToOne
-    private Category categorie;
+    private Category category;
     @ManyToOne
     private Level level;
     @ManyToOne
     private Unit unit;
     @ManyToOne
-    private Productline productline;
+    private Productline productLine;
     @ManyToOne
     private Iventory iventory;
 
