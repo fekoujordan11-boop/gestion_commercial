@@ -1,8 +1,6 @@
 package com.jas.erp.produit.Services.Impl;
 
 import com.jas.erp.produit.DTOS.ProductDTO;
-import com.gestion_commerciale.gestion_produit.Models.*;
-import com.gestion_commerciale.gestion_produit.Repositories.*;
 import com.jas.erp.produit.Models.Category;
 import com.jas.erp.produit.Models.Iventory;
 import com.jas.erp.produit.Models.Level;
