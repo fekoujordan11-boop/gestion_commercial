@@ -1,0 +1,51 @@
+package com.jas.erp.commande.Controllers;
+
+
+
+import com.jas.erp.commande.DTO.ReglementDTO;
+import com.jas.erp.commande.Models.Reglement;
+import com.jas.erp.commande.Repository.ReglementRepository;
+import com.jas.erp.commande.Service.ReglementService;
+import lombok.AllArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+
+import javax.servlet.http.HttpServletResponse;
+import java.io.IOException;
+import java.util.List;
+import java.util.Optional;
+
+
+@AllArgsConstructor
+@RestController
+@RequestMapping("/payment")
+public class ReglementController {
+
+    private final ReglementService reglementService;
+    private final ReglementRepository reglementRepository;
+
+
+    @GetMapping
+    public List<Reglement> findAll(){return reglementService.findAll();}
+
+    @GetMapping("/list/{id}")
+    public Optional<Reglement> getpayment(@PathVariable int id){return reglementService.getpayment(id);}
+
+    @PostMapping("/create")
+    public ResponseEntity<Reglement> create(@RequestBody ReglementDTO reglementDTO){
+        return  new ResponseEntity<>(reglementService.create(reglementDTO), HttpStatus.CREATED);
+    }
+
+    @GetMapping("/print")
+    public String printpdf(HttpServletResponse response) throws IOException {
+        response.setContentType("application/pdf");
+        return reglementService.printpdf(response,reglementRepository.findAll());
+    }
+    @PostMapping("/confirm/{id}")
+   public Optional<Reglement> confirm(@PathVariable int id){
+        return reglementService.confirmpayment(id);
+   }
+
+}

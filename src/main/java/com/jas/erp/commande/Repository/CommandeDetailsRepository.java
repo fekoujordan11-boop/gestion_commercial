@@ -1,0 +1,12 @@
+package com.jas.erp.commande.Repository;
+
+
+
+import com.jas.erp.commande.Models.CommandeDetails;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
+import org.springframework.stereotype.Repository;
+
+@Repository
+public interface CommandeDetailsRepository extends JpaRepository<CommandeDetails,Integer>, JpaSpecificationExecutor<CommandeDetails> {
+}
