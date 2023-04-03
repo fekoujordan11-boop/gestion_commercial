@@ -1,6 +1,7 @@
 package com.jas.erp.produit.Controllers;
 
 
+import com.jas.erp.produit.DTOS.ProductDTO;
 import com.jas.erp.produit.DTOS.ProductQRDTO;
 import com.jas.erp.produit.DTOS.QRcodeDTO;
 import com.jas.erp.produit.Models.QrCode;
@@ -21,15 +22,15 @@ public class QRcodeController {
     private final QrService qrService;
 
     @GetMapping("/generate")
-    public ResponseEntity<byte[]>getQrCode(@RequestBody ProductQRDTO productDTO){
-        ProductQRDTO contentToGenerateQrCode=productDTO;
+    public ResponseEntity<byte[]>getQrCode(@RequestBody ProductDTO productDTO){
+        ProductDTO contentToGenerateQrCode=productDTO;
         byte[] qrCode = qrService.generateQR(productDTO,WIDTH,HEIGHT);
         return ResponseEntity.ok().contentType(MediaType.IMAGE_PNG).body(qrCode);
     }
 
 
     @PostMapping("/save")
-    public ResponseEntity<QrCode> saveQr(@RequestParam QRcodeDTO qRcodeDTO, @RequestParam ProductQRDTO productQRDTO, @RequestParam  int width, @RequestParam  int height){
-        return new ResponseEntity<>(qrService.saveQrcode(qRcodeDTO, productQRDTO, width, height), HttpStatus.CREATED);
+    public ResponseEntity<QrCode> saveQr(@RequestParam QRcodeDTO qRcodeDTO, @RequestParam ProductDTO productDTO, @RequestParam  int width, @RequestParam  int height){
+        return new ResponseEntity<>(qrService.saveQrcode( productDTO, width, height), HttpStatus.CREATED);
     }
 }

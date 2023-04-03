@@ -27,7 +27,7 @@ public class Product {
     private int unitPrice;
     private String reference;
     @Lob
-    private Byte[] qrCode;
+    private byte[] qrCode;
     @ManyToOne
     private Category category;
     @ManyToOne

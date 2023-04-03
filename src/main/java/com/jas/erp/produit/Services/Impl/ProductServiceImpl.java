@@ -15,6 +15,7 @@ import com.jas.erp.produit.Repositories.ProductLineRepo;
 import com.jas.erp.produit.Repositories.ProductRepo;
 import com.jas.erp.produit.Repositories.UnitRepo;
 import com.jas.erp.produit.Services.ProductService;
+import com.jas.erp.produit.Services.QrService;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
@@ -35,9 +36,10 @@ public class ProductServiceImpl implements ProductService {
     private final LevelRepo levelRepo;
     private final ProductLineRepo productLineRepo;
     private final InventoryRepository inventoryRepository;
+    private final QrService qrService;
 
     @Override
-    public Product createProd(ProductDTO productDTO, MultipartFile[] file) {
+    public Product createProd(ProductDTO productDTO, MultipartFile[] file, int width, int height) {
         Product product = new Product();
         product.setDescription(productDTO.getDescription());
         product.setDesignation(productDTO.getDesignation());
@@ -58,6 +60,9 @@ public class ProductServiceImpl implements ProductService {
         product.setLevel(level);
         Iventory inv = inventoryRepository.findById(productDTO.getIventory()).orElseThrow(EntityNotFoundException::new);
         product.setIventory(inv);
+        byte[] qrcode = qrService.generateQR(productDTO,width,height);
+        product.setQrCode(qrcode);
+        qrService.saveQrcode(productDTO,width,height);
         try{
             Set<Media> img= uploadimg(file);
             product.setMedia(img);
