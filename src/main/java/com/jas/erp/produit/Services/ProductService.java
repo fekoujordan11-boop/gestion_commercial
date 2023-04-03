@@ -8,7 +8,7 @@ import java.util.List;
 import java.util.Optional;
 
 public interface ProductService {
-    Product createProd(ProductDTO productDTO, MultipartFile[] file);
+    Product createProd(ProductDTO productDTO, MultipartFile[] file, int width, int height);
     Product Update(ProductDTO productDTO);
     Optional<Product> getProd(Long pro_id);
     List<Product>Allproduct();

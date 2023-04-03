@@ -1,5 +1,6 @@
 package com.jas.erp.produit.Services.Impl;
 
+import com.jas.erp.produit.DTOS.ProductDTO;
 import com.jas.erp.produit.DTOS.ProductQRDTO;
 import com.jas.erp.produit.DTOS.QRcodeDTO;
 import com.jas.erp.produit.Models.QrCode;
@@ -27,7 +28,7 @@ public class QrServiceImpl implements QrService {
     }
 
     @Override
-    public byte[] generateQR(ProductQRDTO productDTO, int width, int height) {
+    public byte[] generateQR(ProductDTO productDTO, int width, int height) {
         QRCodeWriter qrCodeWriter = new QRCodeWriter();
         BitMatrix bitMatrix = null;
         try{
@@ -42,10 +43,10 @@ public class QrServiceImpl implements QrService {
     }
 
     @Override
-    public QrCode saveQrcode(QRcodeDTO qRcodeDTO, ProductQRDTO productQRDTO, int width, int height) {
+    public QrCode saveQrcode( ProductDTO productDTO, int width, int height) {
         QrCode qrCode = new QrCode();
-        qrCode.setCode_url(generateQR(productQRDTO,width,height));
-        qrCode.setProduct(productRepo.findById(qRcodeDTO.getProduct()).orElseThrow(EntityNotFoundException::new));
+        qrCode.setCode_url(generateQR(productDTO,width,height));
+       // qrCode.setProduct(productRepo.findById(qRcodeDTO.getProduct()).orElseThrow(EntityNotFoundException::new));
         return qrRepo.save(qrCode);
     }
 }

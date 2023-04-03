@@ -32,9 +32,9 @@ public class ProductControllers {
     }
 
     @PostMapping(value={"/create"},consumes = {MediaType.MULTIPART_FORM_DATA_VALUE})
-    public Product createProd(@RequestPart ProductDTO productDTO, @RequestPart MultipartFile[] file) {
+    public Product createProd(@RequestPart ProductDTO productDTO, @RequestPart MultipartFile[] file, int width, int height) {
         log.info("creating product..........");
-        return productService.createProd(productDTO,file);
+        return productService.createProd(productDTO,file,width,height);
         }
 
 

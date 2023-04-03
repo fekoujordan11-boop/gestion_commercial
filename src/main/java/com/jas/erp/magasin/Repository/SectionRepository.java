@@ -18,8 +18,6 @@ public interface SectionRepository extends JpaRepository<Section,Integer>, JpaSp
             "FROM section INNER JOIN magasin ON section.magasin = magasin.str_id",nativeQuery = true)
     List<Map<String, Object>> findbyprint();
 
-    @Query("SELECT new com.gestion_commerciale.gestion_magasin.DTO.ResultPrintsec " +
-            "(s.sec_code,s.sec_manager,m.str_nom,s.sec_description,s.sec_creationdate,s.sec_lastupdate) " +
-            "FROM Section s  JOIN  s.magasin m")
+    @Query("SELECT new com.jas.erp.magasin.DTO.ResultPrintsec(s.sec_code,s.sec_manager,m.str_nom,s.sec_description,s.sec_creationdate,s.sec_lastupdate) FROM Section s  JOIN  s.magasin m")
     List<ResultPrintsec> findbysection();
 }
