@@ -2,8 +2,10 @@ package com.jas.erp.commande.Service.Implements;
 
 import com.jas.erp.commande.DTO.ReglementDTO;
 import com.jas.erp.commande.Exception.ResourceNotFoundException;
+import com.jas.erp.commande.Models.Facture;
 import com.jas.erp.commande.Models.Reglement;
 import com.jas.erp.commande.Models.Statut;
+import com.jas.erp.commande.Repository.FactureRepository;
 import com.jas.erp.commande.Repository.ReglementRepository;
 import com.jas.erp.commande.Service.ReglementService;
 import com.itextpdf.kernel.color.Color;
@@ -19,23 +21,22 @@ import com.itextpdf.layout.property.TextAlignment;
 import com.itextpdf.layout.property.VerticalAlignment;
 
 
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 
+import javax.persistence.EntityNotFoundException;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 
-
+@RequiredArgsConstructor
 @Service
 public class ReglementImpl implements ReglementService {
-
-private  final ReglementRepository reglementRepository;
-
-    public ReglementImpl(ReglementRepository reglementRepository) {
-        this.reglementRepository = reglementRepository;
-    }
+    private  final ReglementRepository reglementRepository;
+    private final FactureRepository factureRepository;
 
     @Override
     public Reglement create(ReglementDTO reglementDTO) {
@@ -43,23 +44,48 @@ private  final ReglementRepository reglementRepository;
         Reglement pay = new Reglement();
 
         pay.setPay_amount(reglementDTO.getPay_amount());
-        pay.setPay_paymentdate(reglementDTO.getPay_paymentdate());
         pay.setPay_supplieraccountref(reglementDTO.getPay_supplieraccountref());
         pay.setPay_visa(reglementDTO.getPay_visa());
         pay.setPay_object(reglementDTO.getPay_object());
+        Facture facture = factureRepository.findById(reglementDTO.getFacture()).orElseThrow(EntityNotFoundException::new);
+        pay.setFacture(facture);
+        facture.getReglement().add(pay);
+        facture.setInv_lastreceiptcost(pay.getPay_amount());
+        double am = facture.getInv_totalamount();
+        facture.setInv_totalamount(am + facture.getInv_lastreceiptcost());
+        facture.setInv_remainingamount(facture.getCommande().getOrd_totaltaxe() - facture.getInv_totalamount());
+        if (facture.getInv_totalamount() >= facture.getCommande().getOrd_totaltaxe()){
+            facture.setInv_validationdate(LocalDate.now());
+            pay.setStatut(Statut.CONFIRMED);
+            facture.setStatut(Statut.pay);
+        }else{
+            pay.setStatut(Statut.UNFINISHED);
+            facture.setStatut(Statut.UNFINISHED);
+        }
         return reglementRepository.save(pay);
     }
 
     @Override
     public Reglement update(ReglementDTO reglementDTO) {
-        Reglement pay = new Reglement();
 
+        Reglement pay = new Reglement();
         pay.setPay_id(reglementDTO.getPay_id());
         pay.setPay_amount(reglementDTO.getPay_amount());
-        pay.setPay_paymentdate(reglementDTO.getPay_paymentdate());
         pay.setPay_supplieraccountref(reglementDTO.getPay_supplieraccountref());
         pay.setPay_visa(reglementDTO.getPay_visa());
         pay.setPay_object(reglementDTO.getPay_object());
+        Facture facture = factureRepository.findById(reglementDTO.getFacture()).orElseThrow(EntityNotFoundException::new);
+        pay.setFacture(facture);
+        facture.getReglement().add(pay);
+        facture.setInv_lastreceiptcost(pay.getPay_amount());
+        double am = facture.getInv_totalamount();
+        facture.setInv_totalamount(am + facture.getInv_lastreceiptcost());
+        facture.setInv_remainingamount(facture.getCommande().getOrd_totaltaxe() - facture.getInv_totalamount());
+        if (facture.getInv_totalamount() >= facture.getCommande().getOrd_totaltaxe()){
+            facture.setInv_validationdate(LocalDate.now());
+            pay.setStatut(Statut.CONFIRMED);
+            facture.setStatut(Statut.pay);
+        }
         return reglementRepository.save(pay);
     }
 

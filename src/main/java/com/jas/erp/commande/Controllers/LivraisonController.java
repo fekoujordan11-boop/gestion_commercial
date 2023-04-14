@@ -17,7 +17,6 @@ import java.util.List;
 @RestController
 @RequestMapping("/delivery")
 public class LivraisonController {
-
     private final LivraisonService livraisonService;
 
     public LivraisonController(LivraisonService livraisonService) {
@@ -41,10 +40,10 @@ public class LivraisonController {
         return  new ResponseEntity<>(livraisonService.update(livraisonDTO), HttpStatus.CREATED);
     }
 
-    @GetMapping("/print")
-    public String printpdf(HttpServletResponse response) throws IOException {
+    @GetMapping("/print/{id}")
+    public String printpdf(HttpServletResponse response,@PathVariable int id) throws IOException {
         response.setContentType("application/pdf");
-        return livraisonService.printpdf(response);
+        return livraisonService.printpdf(response,id);
     }
 
 }

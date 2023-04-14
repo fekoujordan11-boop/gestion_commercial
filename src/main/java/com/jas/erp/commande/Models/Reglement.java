@@ -1,9 +1,11 @@
 package com.jas.erp.commande.Models;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import org.hibernate.annotations.CreationTimestamp;
 
 import javax.persistence.*;
 import java.util.Date;
@@ -18,7 +20,7 @@ public class Reglement {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int pay_id;
     private Double pay_amount;
-    @JsonFormat(pattern = "yyyy-MM-dd")
+    @CreationTimestamp
     private Date pay_paymentdate;
     private int pay_supplieraccountref;
     private String pay_visa;
@@ -26,9 +28,10 @@ public class Reglement {
     @Enumerated(EnumType.STRING)
     private Statut statut;
 
-//    @OneToOne(mappedBy = "payment")
-//    private Invoice invoice;
-
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "facture_id", referencedColumnName = "inv_id")
+    @JsonBackReference
+    private Facture facture;
 
 
 }

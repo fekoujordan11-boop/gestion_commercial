@@ -26,9 +26,10 @@ public class LivraisonDetails {
     private String dld_unitsupply;
     private Double dld_quantityremain;
 
-    @OneToMany(mappedBy = "livraisonDetails")
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "liv_id", referencedColumnName = "del_id")
     @JsonBackReference
-    private List<Livraison> livraison;
+    private Livraison livraison;
 
 
 }

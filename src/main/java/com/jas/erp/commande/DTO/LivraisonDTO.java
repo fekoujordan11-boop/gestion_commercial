@@ -14,5 +14,4 @@ public class LivraisonDTO {
     private String del_supplier;
 
     private int order;
-    private int deliveryDetails;
 }

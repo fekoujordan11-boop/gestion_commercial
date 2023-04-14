@@ -1,12 +1,15 @@
 package com.jas.erp.commande.Controllers;
 
 
+import com.jas.erp.commande.DTO.CommandeDTO;
 import com.jas.erp.commande.Models.Commande;
 import com.jas.erp.commande.Repository.CommandeRepository;
 import com.jas.erp.commande.Service.CommandeService;
 import com.jas.erp.commande.Specification.CommandeSpec;
 import lombok.AllArgsConstructor;
 import org.springframework.data.jpa.domain.Specification;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import javax.servlet.http.HttpServletResponse;
@@ -47,10 +50,21 @@ public class CommandeController {
         return commandeRepository.findAll(specification);
     }
 
-    @GetMapping("/print")
-    public String printpdf(HttpServletResponse response) throws IOException {
+    @GetMapping("/print/{id}")
+    public String printpdf(HttpServletResponse response, @PathVariable int id) throws IOException {
         response.setContentType("application/pdf");
-        return commandeService.printpdf(response);
+        return commandeService.printpdf(response, id);
+    }
+
+
+    @PostMapping("create")
+    ResponseEntity<Commande> create(@RequestBody CommandeDTO commandeDTO){
+        return new ResponseEntity<>(commandeService.create(commandeDTO), HttpStatus.CREATED);
+    }
+
+    @PutMapping("update")
+    ResponseEntity<Commande> update(@RequestBody CommandeDTO commandeDTO){
+        return new ResponseEntity<>(commandeService.update(commandeDTO), HttpStatus.CREATED);
     }
 
 }
