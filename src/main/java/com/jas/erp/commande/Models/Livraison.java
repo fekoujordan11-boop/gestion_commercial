@@ -16,6 +16,7 @@ import java.util.Date;
 @Entity
 public class Livraison {
 
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int del_id;
@@ -25,10 +26,6 @@ public class Livraison {
     private String del_refrence;
     private String del_supplier;
 
-    @ManyToOne
-    @JoinColumn(name = "livraisonD", referencedColumnName = "dld_id")
-    @JsonManagedReference
-    private LivraisonDetails livraisonDetails;
 
     @OneToOne
     @JoinColumn(name = "commande", referencedColumnName = "ord_id")

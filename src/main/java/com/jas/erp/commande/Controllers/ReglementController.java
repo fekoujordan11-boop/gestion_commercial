@@ -38,14 +38,19 @@ public class ReglementController {
         return  new ResponseEntity<>(reglementService.create(reglementDTO), HttpStatus.CREATED);
     }
 
+    @PutMapping("/update")
+    public ResponseEntity<Reglement> update(@RequestBody ReglementDTO reglementDTO){
+        return  new ResponseEntity<>(reglementService.update(reglementDTO), HttpStatus.CREATED);
+    }
+
     @GetMapping("/print")
     public String printpdf(HttpServletResponse response) throws IOException {
         response.setContentType("application/pdf");
         return reglementService.printpdf(response,reglementRepository.findAll());
     }
     @PostMapping("/confirm/{id}")
-   public Optional<Reglement> confirm(@PathVariable int id){
+    public Optional<Reglement> confirm(@PathVariable int id){
         return reglementService.confirmpayment(id);
-   }
+    }
 
 }

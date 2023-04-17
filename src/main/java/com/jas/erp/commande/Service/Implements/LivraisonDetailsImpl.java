@@ -18,6 +18,7 @@ import com.itextpdf.layout.property.VerticalAlignment;
 
 
 import lombok.AllArgsConstructor;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 
@@ -26,10 +27,9 @@ import java.io.IOException;
 import java.util.List;
 
 
-@AllArgsConstructor
+@RequiredArgsConstructor
 @Service
 public class LivraisonDetailsImpl implements LivraisonDetailsService {
-
     private final LivraisonDetailsRepository livraisonDetailsRepository;
 
     @Override

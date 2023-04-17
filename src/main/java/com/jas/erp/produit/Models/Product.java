@@ -19,12 +19,12 @@ public class Product {
     private long pro_id ;
     private String description;
     private String designation;
-    private float currentQuantity;
+    private Double currentQuantity;
     private String mark;
     private boolean perishable;
     private int state;
     private float minimumThreshold;
-    private int unitPrice;
+    private Double unitPrice;
     private String reference;
     @Lob
     private byte[] qrCode;

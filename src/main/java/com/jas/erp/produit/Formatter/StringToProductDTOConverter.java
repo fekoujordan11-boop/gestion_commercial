@@ -24,9 +24,9 @@ public class StringToProductDTOConverter implements Converter<String, ProductDTO
             productDTO.setDesignation(jsonObject.get("designation")==null||jsonObject.get("designation").isJsonNull()?null:jsonObject.get("designation").getAsString());
             productDTO.setLevel(jsonObject.get("level")==null||jsonObject.get("level").isJsonNull()?null:jsonObject.get("level").getAsLong());
             productDTO.setPerishable(jsonObject.get("perishable")==null||jsonObject.get("perishable").isJsonNull()?null:jsonObject.get("perishable").getAsBoolean());
-            productDTO.setCurrentQuantity(jsonObject.get("currentQuantity")==null||jsonObject.get("currentQuantity").isJsonNull()?null:jsonObject.get("currentQuantity").getAsFloat());
+            productDTO.setCurrentQuantity(jsonObject.get("currentQuantity")==null||jsonObject.get("currentQuantity").isJsonNull()?null:jsonObject.get("currentQuantity").getAsDouble());
             productDTO.setMinimumThreshold(jsonObject.get("minimumThreshold")==null||jsonObject.get("minimumThreshold").isJsonNull()?null:jsonObject.get("minimumThreshold").getAsFloat());
-            productDTO.setUnitPrice(jsonObject.get("unitPrice")==null||jsonObject.get("unitPrice").isJsonNull()?null:jsonObject.get("unitPrice").getAsInt());
+            productDTO.setUnitPrice(jsonObject.get("unitPrice")==null||jsonObject.get("unitPrice").isJsonNull()?null:jsonObject.get("unitPrice").getAsDouble());
             productDTO.setUnit(jsonObject.get("unit")==null||jsonObject.get("unit").isJsonNull()?null:jsonObject.get("unit").getAsLong());
             return productDTO;
         }catch (Exception e){

@@ -5,18 +5,18 @@ import lombok.Data;
 @Data
 public class CommandeDetailDTO {
 
+
     private int ood_id;
-    private int ood_incometaxe;
-    private Float ood_quantity;
+    private Double ood_incometaxe;
+    private Double ood_quantity;
     private String ood_reference;
-    private  Float ood_unitprice;
-    private Float ood_totalprice;
-    private int ood_productreference;
-    private Float ood_pretaxtotal;
-    private Float ood_discountrate;
+    private  Double ood_unitprice;
+    private String ood_productreference;
+    private Double ood_pretaxtotal;
     private String ood_productdesignation;
-    private Float ood_valueaddtaxe;
-    private Float ood_discountamount;
+
+    private int commande;
+    private Long product;
 
 
 }

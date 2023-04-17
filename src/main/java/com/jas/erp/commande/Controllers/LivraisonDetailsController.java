@@ -38,7 +38,7 @@ public class LivraisonDetailsController {
         return new ResponseEntity<>(livraisonDetailsService.create(livraisonDetailsDTO), HttpStatus.CREATED);
     }
 
-      @PutMapping("/update")
+    @PutMapping("/update")
     public ResponseEntity<LivraisonDetails> update(@RequestBody LivraisonDetailsDTO livraisonDetailsDTO){
         return new ResponseEntity<>(livraisonDetailsService.update(livraisonDetailsDTO), HttpStatus.CREATED);
     }
@@ -50,8 +50,8 @@ public class LivraisonDetailsController {
             @RequestParam(value = "unitsupply", required = false) String dld_unitsupply) {
         Specification<LivraisonDetails> specification = Specification.
                 where(LivraisonDetailSpec.hasProductDesignation(dld_productdesignation).
-                or(LivraisonDetailSpec.hasUnitOrder(dld_unitorder)).
-                or(LivraisonDetailSpec.hasUnitSupply(dld_unitsupply)));
+                        or(LivraisonDetailSpec.hasUnitOrder(dld_unitorder)).
+                        or(LivraisonDetailSpec.hasUnitSupply(dld_unitsupply)));
         return livraisonDetailsRepository.findAll(specification);
     }
 
