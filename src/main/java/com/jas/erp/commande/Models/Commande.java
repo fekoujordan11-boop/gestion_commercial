@@ -6,7 +6,6 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
-
 import javax.persistence.*;
 import java.util.ArrayList;
 import java.util.Date;
@@ -17,6 +16,7 @@ import java.util.List;
 @NoArgsConstructor
 @Entity
 public class Commande {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int ord_id;
@@ -28,20 +28,20 @@ public class Commande {
     @UpdateTimestamp
     private Date ord_updatedate;
     private String ord_object;
+    @Column(updatable = false)
     private String ord_reference;
-    private Double ord_totaltaxe;
+    private double ord_totaltaxe;
+    private double ord_totaladdtaxe;
     private int ord_idcustomer;
-    private  Double ord_pretaxamount;
+    private  double ord_pretaxamount;
+    private double ord_totalincome;
     private String ord_totalamountletter;
-    private Double ord_totaldiscount;
     private String ord_typeorder;
-    private Double ord_discountrates;
     private int ord_idsupplier;
     private Date ord_deliverydatedesired;
     private String ord_ordercategory;
-    private Double ord_valueaddtaxe;
 
-    @OneToMany(mappedBy = "commande", cascade = CascadeType.ALL, fetch = FetchType.EAGER)
+    @OneToMany(mappedBy = "commande", cascade = CascadeType.ALL,fetch=FetchType.EAGER)
     @JsonManagedReference
     private List<CommandeDetails> commandedetails = new ArrayList<>();
 

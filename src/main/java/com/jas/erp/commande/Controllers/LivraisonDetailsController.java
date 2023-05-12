@@ -38,9 +38,9 @@ public class LivraisonDetailsController {
         return new ResponseEntity<>(livraisonDetailsService.create(livraisonDetailsDTO), HttpStatus.CREATED);
     }
 
-    @PutMapping("/update")
-    public ResponseEntity<LivraisonDetails> update(@RequestBody LivraisonDetailsDTO livraisonDetailsDTO){
-        return new ResponseEntity<>(livraisonDetailsService.update(livraisonDetailsDTO), HttpStatus.CREATED);
+    @PutMapping("/update/id/prod/ide")
+    public ResponseEntity<LivraisonDetails> update(@RequestBody LivraisonDetailsDTO livraisonDetailsDTO,@PathVariable int id ,@PathVariable  int ide){
+        return new ResponseEntity<>(livraisonDetailsService.update(livraisonDetailsDTO,id,ide), HttpStatus.CREATED);
     }
 
     @GetMapping("/search")

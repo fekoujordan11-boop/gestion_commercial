@@ -14,17 +14,16 @@ public class CommandeDTO {
     private Date ord_updatedate;
     private String ord_object;
     private String ord_reference;
-    private Double ord_totaltaxe;
+    private double ord_totaltaxe;
+    private double ord_totaladdtaxe;
     private int ord_idcustomer;
-    private  Double ord_pretaxamount;
+    private  double ord_pretaxamount;
+    private double ord_totalincome;
     private String ord_totalamountletter;
-    private Double ord_totaldiscount;
     private String ord_typeorder;
-    private Double ord_discountrates;
     private int ord_idsupplier;
     private Date ord_deliverydatedesired;
     private String ord_ordercategory;
-    private Double ord_valueaddtaxe;
 
     private List<CommandeDetailDTO> commandedetails = new ArrayList<>();
 }

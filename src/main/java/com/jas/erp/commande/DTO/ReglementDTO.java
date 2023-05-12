@@ -9,7 +9,7 @@ public class ReglementDTO {
 
 
     private int pay_id;
-    private Double pay_amount;
+    private double pay_amount;
     private Date pay_paymentdate;
     private int pay_supplieraccountref;
     private String pay_visa;

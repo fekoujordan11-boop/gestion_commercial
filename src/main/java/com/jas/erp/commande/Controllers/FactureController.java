@@ -56,10 +56,10 @@ public class FactureController {
         return new ResponseEntity<>(factureService.create(factureDTO), HttpStatus.CREATED);
     }
 
-    @PutMapping("update")
-    ResponseEntity<Facture> update(@RequestBody FactureDTO factureDTO){
-        return new ResponseEntity<>(factureService.update(factureDTO), HttpStatus.CREATED);
-    }
+//    @PutMapping("update")
+//    ResponseEntity<Facture> update(@RequestBody FactureDTO factureDTO){
+//        return new ResponseEntity<>(factureService.update(factureDTO), HttpStatus.CREATED);
+//    }
 
     @GetMapping("/print/{id}")
     public String printpdf(HttpServletResponse response, @PathVariable int id) throws IOException {

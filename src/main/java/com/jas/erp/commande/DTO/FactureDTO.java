@@ -11,17 +11,16 @@ import java.util.List;
 public class FactureDTO {
 
     private int inv_id;
-    private Double inv_totalamount;
+    private double inv_totalamount;
     private String inv_typeinvoice;
-    private Double inv_advanceamount;
+    private double inv_advanceamount;
     private String inv_customerref;
-    private Double inv_discountamount;
-    private Double inv_lastreceiptcost;
+    private double inv_lastreceiptcost;
     private LocalDate inv_paymentdeadline;
-    private Double inv_pretaxttotal;
+    private double inv_pretaxttotal;
     private String inv_reference;
     private Date inv_registereddate;
-    private Double inv_remainingamount;
+    private double inv_remainingamount;
     private String inv_supplierref;
     private String inv_totalamountletter;
     private String inv_typeorder;
