@@ -1,10 +1,16 @@
 package com.jas.erp.commande.Service.Implements;
 
+import com.itextpdf.io.image.ImageData;
+import com.itextpdf.io.image.ImageDataFactory;
+import com.itextpdf.layout.element.Image;
+import com.itextpdf.layout.property.HorizontalAlignment;
+import com.itextpdf.layout.property.VerticalAlignment;
 import com.jas.erp.commande.DTO.CommandeDTO;
 import com.jas.erp.commande.DTO.CommandeDetailDTO;
 import com.jas.erp.commande.Exception.ResourceNotFoundException;
 import com.jas.erp.commande.Models.Commande;
 import com.jas.erp.commande.Models.CommandeDetails;
+import com.jas.erp.commande.Repository.CommandeDetailsRepository;
 import com.jas.erp.commande.Repository.CommandeRepository;
 import com.jas.erp.commande.Service.CommandeService;
 import com.itextpdf.kernel.color.Color;
@@ -28,6 +34,7 @@ import org.springframework.stereotype.Service;
 import javax.persistence.EntityNotFoundException;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
+import java.text.NumberFormat;
 import java.text.SimpleDateFormat;
 import java.util.*;
 
@@ -36,6 +43,7 @@ import java.util.*;
 public class CommandeImpl implements CommandeService {
 
     private final CommandeRepository commandeRepository;
+    private  final CommandeDetailsRepository commandeDetailsRepository;
     private  final ProductRepo productRepo;
 
     @Override
@@ -43,11 +51,8 @@ public class CommandeImpl implements CommandeService {
         Commande com = new Commande();
 
         List<CommandeDetails> orderDetails = new ArrayList<>();
-
         for (CommandeDetailDTO commandeDetailDTO : commandeDTO.getCommandedetails()){
-
             CommandeDetails cmd = new CommandeDetails();
-
             Product product = productRepo.findById(commandeDetailDTO.getProduct()).orElseThrow(EntityNotFoundException::new);
             cmd.setOod_productdesignation(product.getDesignation());
             cmd.setOod_productreference(product.getReference());
@@ -57,31 +62,40 @@ public class CommandeImpl implements CommandeService {
             cmd.setOod_incometaxe(commandeDetailDTO.getOod_incometaxe());
             Double pht = cmd.getOod_quantity() * cmd.getOod_unitprice();
             cmd.setOod_pretaxtotal(pht);
-            product.setCurrentQuantity(product.getCurrentQuantity()-cmd.getOod_quantity());
+            cmd.setOod_valueaddtaxe(commandeDetailDTO.getOod_valueaddtaxe());
+            double ttc1 = 0;double ir = 0;double ttc = 0;
+            ir = cmd.getOod_pretaxtotal() * (cmd.getOod_incometaxe()/100);
+            cmd.setOod_incomeamount(ir);
+            if (cmd.getOod_valueaddtaxe() != 0){
+                ttc1 = cmd.getOod_pretaxtotal() * (cmd.getOod_valueaddtaxe()/100);
+                ttc = pht + ttc1 + cmd.getOod_incomeamount();
+                cmd.setOod_amountaddtaxe(ttc1);
+                cmd.setOod_totalprice(ttc);
+            }else {
+                ttc = pht +  cmd.getOod_incomeamount();
+                cmd.setOod_totalprice(ttc);
+            }
             cmd.setProduct(product);
             cmd.setCommande(com);
             orderDetails.add(cmd);
         }
         com.setCommandedetails(orderDetails);
-        com.setOrd_valueaddtaxe(commandeDTO.getOrd_valueaddtaxe());
-        com.setOrd_discountrates(commandeDTO.getOrd_discountrates());
 
         double tht = 0;
-        double tr = 0;
         double ttc = 0;
+        double tva = 0;
+        double ir = 0;
         for (CommandeDetails commandeDetails : orderDetails){
             tht += commandeDetails.getOod_pretaxtotal();
-        }
-
-        ttc = tht * (1+(com.getOrd_valueaddtaxe()/100));
-        if (com.getOrd_discountrates() != null){
-            tr = tht * (com.getOrd_discountrates()/100);
-            com.setOrd_totaldiscount(tht - tr);
-            ttc = com.getOrd_totaldiscount() * (1+(com.getOrd_valueaddtaxe()/100));
+            ir += commandeDetails.getOod_incomeamount();
+            ttc += commandeDetails.getOod_totalprice();
+            tva += commandeDetails.getOod_amountaddtaxe();
         }
 
         com.setOrd_pretaxamount(tht);
-        com.setOrd_totaltaxe((double) Math.round(ttc));
+        com.setOrd_totaltaxe(ttc);
+        com.setOrd_totalincome(ir);
+        com.setOrd_totaladdtaxe(tva);
         com.setOrd_totalamountletter(convert(com.getOrd_totaltaxe()));
         com.setOrd_reference(generateCommandeNumber());
         com.setOrd_idsupplier(commandeDTO.getOrd_idsupplier());
@@ -97,10 +111,9 @@ public class CommandeImpl implements CommandeService {
     @Override
     public Commande update(CommandeDTO commandeDTO) {
         Commande com = new Commande();
-        com.setOrd_id(commandeDTO.getOrd_id());
+        com.setOrd_id(commandeDTO.getOrd_idcustomer());
         List<CommandeDetails> orderDetails = new ArrayList<>();
         for (CommandeDetailDTO commandeDetailDTO : commandeDTO.getCommandedetails()){
-
             CommandeDetails cmd = new CommandeDetails();
             cmd.setOod_id(commandeDetailDTO.getOod_id());
             Product product = productRepo.findById(commandeDetailDTO.getProduct()).orElseThrow(EntityNotFoundException::new);
@@ -112,31 +125,39 @@ public class CommandeImpl implements CommandeService {
             cmd.setOod_incometaxe(commandeDetailDTO.getOod_incometaxe());
             Double pht = cmd.getOod_quantity() * cmd.getOod_unitprice();
             cmd.setOod_pretaxtotal(pht);
-            product.setCurrentQuantity(product.getCurrentQuantity()-cmd.getOod_quantity());
+            cmd.setOod_valueaddtaxe(commandeDetailDTO.getOod_valueaddtaxe());
+            double ttc1 = 0;double ir = 0;double ttc = 0;
+            ir = cmd.getOod_pretaxtotal() * (cmd.getOod_incometaxe()/100);
+            cmd.setOod_incomeamount(ir);
+            if (cmd.getOod_valueaddtaxe() != 0){
+                ttc1 = cmd.getOod_pretaxtotal() * (cmd.getOod_valueaddtaxe()/100);
+                ttc = pht + ttc1 + cmd.getOod_incomeamount();
+                cmd.setOod_amountaddtaxe(ttc1);
+                cmd.setOod_totalprice(ttc);
+            }else {
+                ttc = pht +  cmd.getOod_incomeamount();
+                cmd.setOod_totalprice(ttc);
+            }
             cmd.setProduct(product);
             cmd.setCommande(com);
             orderDetails.add(cmd);
         }
         com.setCommandedetails(orderDetails);
-        com.setOrd_valueaddtaxe(commandeDTO.getOrd_valueaddtaxe());
-        com.setOrd_discountrates(commandeDTO.getOrd_discountrates());
 
         double tht = 0;
-        double tr = 0;
         double ttc = 0;
+        double tva = 0;
+        double ir = 0;
         for (CommandeDetails commandeDetails : orderDetails){
             tht += commandeDetails.getOod_pretaxtotal();
+            ir += commandeDetails.getOod_incomeamount();
+            ttc += commandeDetails.getOod_totalprice();
+            tva += commandeDetails.getOod_amountaddtaxe();
         }
-
-        ttc = tht * (1+(com.getOrd_valueaddtaxe()/100));
-        if (com.getOrd_discountrates() != null){
-            tr = tht * (com.getOrd_discountrates()/100);
-            com.setOrd_totaldiscount(tht - tr);
-            ttc = com.getOrd_totaldiscount() * (1+(com.getOrd_valueaddtaxe()/100));
-        }
-
         com.setOrd_pretaxamount(tht);
-        com.setOrd_totaltaxe((double) Math.round(ttc));
+        com.setOrd_totaltaxe(ttc);
+        com.setOrd_totalincome(ir);
+        com.setOrd_totaladdtaxe(tva);
         com.setOrd_totalamountletter(convert(com.getOrd_totaltaxe()));
         com.setOrd_reference(generateCommandeNumber());
         com.setOrd_idsupplier(commandeDTO.getOrd_idsupplier());
@@ -172,12 +193,27 @@ public class CommandeImpl implements CommandeService {
         float col2=190f;
         float col = 285f;
         float col1 = col+150f;
-        float column[] = {col1};
+        float column[] = {100f,col1};
         float colm[]={col2*3};
 
-        Table table = new Table(column);
+        String imgpth = "https://www.emploi.cm/sites/emploi.cm/files/styles/medium/public/logo/jas.png?itok=kLWuUerN";
+        ImageData imgdata = ImageDataFactory.create(imgpth);
+        Image img = new Image(imgdata);
 
-        table.addCell(new Cell().add("ORDER FORM").setFontSize(30f).setBorder(Border.NO_BORDER).setBold().setTextAlignment(TextAlignment.CENTER).setPaddingLeft(10f));
+        String imgpath = "https://www.emploi.cm/sites/emploi.cm/files/styles/medium/public/logo/jas.png?itok=kLWuUerN";
+        ImageData imgdatas = ImageDataFactory.create(imgpath);
+        Image image = new Image(imgdatas);
+
+        float x = pdfDocument.getDefaultPageSize().getWidth()/2-115;
+        float y = pdfDocument.getDefaultPageSize().getHeight()/2-105;
+        image.setFixedPosition(x,y);
+        image.setOpacity(0.3f);
+
+
+        Table table = new Table(column);
+        table.addCell(new Cell().add(img).setBorder(Border.NO_BORDER));
+        table.addCell(new Cell().add("ORDER FORM").setFontSize(30f).setBorder(Border.NO_BORDER).setBold().setTextAlignment(TextAlignment.CENTER).setPaddingLeft(10f).setVerticalAlignment(VerticalAlignment.MIDDLE));
+
 
         float ordinfo[]={300,300};
 
@@ -199,9 +235,13 @@ public class CommandeImpl implements CommandeService {
 
         bilshi.addCell(new Cell().add("Name supplier").setTextAlignment(TextAlignment.CENTER).setBorder(Border.NO_BORDER).setBold());
         bilshi.addCell(new Cell().add("Reference").setTextAlignment(TextAlignment.CENTER).setBorder(Border.NO_BORDER).setBold());
-
         bilshi.addCell(new Cell().add("Name Customer").setTextAlignment(TextAlignment.CENTER).setBorder(Border.NO_BORDER).setBold());
         bilshi.addCell(new Cell().add("Date pour livraison").setTextAlignment(TextAlignment.CENTER).setBorder(Border.NO_BORDER).setBold());
+
+         bilshi.addCell(new Cell().add(String.valueOf(commande.getOrd_idsupplier())).setTextAlignment(TextAlignment.CENTER).setBorder(Border.NO_BORDER));
+        bilshi.addCell(new Cell().add("commande").setTextAlignment(TextAlignment.CENTER).setBorder(Border.NO_BORDER));
+        bilshi.addCell(new Cell().add(String.valueOf(commande.getOrd_idcustomer())).setTextAlignment(TextAlignment.CENTER).setBorder(Border.NO_BORDER));
+        bilshi.addCell(new Cell().add(String.valueOf(commande.getOrd_deliverydatedesired())).setTextAlignment(TextAlignment.CENTER).setBorder(Border.NO_BORDER));
 
         Border bor = new SolidBorder(Color.GRAY,2f);
         Table divider = new Table(colm);
@@ -212,41 +252,47 @@ public class CommandeImpl implements CommandeService {
 
         Paragraph product = new Paragraph("Produits");
 
-        float Infocol[]={140,140,140,140};
+        float Infocol[]={170,100,100,100,100,100,100,100};
         Table threecol = new Table(Infocol);
 
         threecol.addCell(new Cell().add("Description").setBold().setFontColor(Color.WHITE).setBorder(Border.NO_BORDER).setTextAlignment(TextAlignment.CENTER).setBackgroundColor(Color.BLACK, 0.7f));
         threecol.addCell(new Cell().add("Quantity").setBold().setFontColor(Color.WHITE).setTextAlignment(TextAlignment.CENTER).setBorder(Border.NO_BORDER).setBackgroundColor(Color.BLACK, 0.7f));
-        threecol.addCell(new Cell().add("Price").setBold().setFontColor(Color.WHITE).setTextAlignment(TextAlignment.CENTER).setBorder(Border.NO_BORDER).setBackgroundColor(Color.BLACK, 0.7f));
-        threecol.addCell(new Cell().add("Total").setBold().setFontColor(Color.WHITE).setTextAlignment(TextAlignment.CENTER).setBorder(Border.NO_BORDER).setBackgroundColor(Color.BLACK, 0.7f));
-
+        threecol.addCell(new Cell().add("Unite").setBold().setFontColor(Color.WHITE).setTextAlignment(TextAlignment.CENTER).setBorder(Border.NO_BORDER).setBackgroundColor(Color.BLACK, 0.7f));
+        threecol.addCell(new Cell().add("Prix.U").setBold().setFontColor(Color.WHITE).setTextAlignment(TextAlignment.CENTER).setBorder(Border.NO_BORDER).setBackgroundColor(Color.BLACK, 0.7f));
+        threecol.addCell(new Cell().add("HT").setBold().setFontColor(Color.WHITE).setTextAlignment(TextAlignment.CENTER).setBorder(Border.NO_BORDER).setBackgroundColor(Color.BLACK, 0.7f));
+        threecol.addCell(new Cell().add("IR(%)").setBold().setFontColor(Color.WHITE).setTextAlignment(TextAlignment.CENTER).setBorder(Border.NO_BORDER).setBackgroundColor(Color.BLACK, 0.7f));
+        threecol.addCell(new Cell().add("TVA(%)").setBold().setFontColor(Color.WHITE).setTextAlignment(TextAlignment.CENTER).setBorder(Border.NO_BORDER).setBackgroundColor(Color.BLACK, 0.7f));
+        threecol.addCell(new Cell().add("TTC").setBold().setFontColor(Color.WHITE).setTextAlignment(TextAlignment.CENTER).setBorder(Border.NO_BORDER).setBackgroundColor(Color.BLACK, 0.7f));
+        NumberFormat numberFormat = NumberFormat.getNumberInstance(Locale.UK);
         for (CommandeDetails commandeDetails : commande.getCommandedetails()){
             threecol.addCell(new Cell().add(commandeDetails.getOod_productdesignation()).setTextAlignment(TextAlignment.CENTER));
-            threecol.addCell(new Cell().add(String.valueOf(commandeDetails.getOod_quantity())).setTextAlignment(TextAlignment.CENTER));
-            threecol.addCell(new Cell().add(String.valueOf(commandeDetails.getOod_unitprice())).setTextAlignment(TextAlignment.CENTER));
-            threecol.addCell(new Cell().add(String.valueOf(commandeDetails.getOod_pretaxtotal())).setTextAlignment(TextAlignment.CENTER));
-        }
-        threecol.addCell(new Cell().add("").setBold().setFontColor(Color.WHITE).setTextAlignment(TextAlignment.CENTER).setBorder(Border.NO_BORDER));
-        threecol.addCell(new Cell().add("").setBold().setFontColor(Color.WHITE).setTextAlignment(TextAlignment.CENTER).setBorder(Border.NO_BORDER));
-        threecol.addCell(new Cell().add("Total HT").setBold().setFontColor(Color.WHITE).setTextAlignment(TextAlignment.CENTER).setBorder(Border.NO_BORDER).setBackgroundColor(Color.BLACK, 0.7f));
-        threecol.addCell(new Cell().add(String.valueOf(commande.getOrd_pretaxamount())).setTextAlignment(TextAlignment.CENTER).setFontColor(Color.WHITE).setBackgroundColor(Color.BLACK, 0.7f));
-
-        if (commande.getOrd_totaldiscount() != 0 ){
-            threecol.addCell(new Cell().add("").setBold().setFontColor(Color.WHITE).setTextAlignment(TextAlignment.CENTER).setBorder(Border.NO_BORDER));
-            threecol.addCell(new Cell().add("").setBold().setFontColor(Color.WHITE).setTextAlignment(TextAlignment.CENTER).setBorder(Border.NO_BORDER));
-            threecol.addCell(new Cell().add("Remise").setBold().setFontColor(Color.WHITE).setTextAlignment(TextAlignment.CENTER).setBorder(Border.NO_BORDER).setBackgroundColor(Color.BLACK, 0.7f));
-            threecol.addCell(new Cell().add(String.valueOf(commande.getOrd_discountrates()+"%")).setTextAlignment(TextAlignment.CENTER).setFontColor(Color.WHITE).setBackgroundColor(Color.BLACK, 0.7f));
+            threecol.addCell(new Cell().add(String.valueOf(numberFormat.format(commandeDetails.getOod_quantity()))).setTextAlignment(TextAlignment.CENTER));
+            threecol.addCell(new Cell().add(commandeDetails.getProduct().getUnit().getSymbol()).setTextAlignment(TextAlignment.CENTER));
+            threecol.addCell(new Cell().add(String.valueOf(numberFormat.format(commandeDetails.getOod_unitprice()))).setTextAlignment(TextAlignment.CENTER));
+            threecol.addCell(new Cell().add(String.valueOf(numberFormat.format(commandeDetails.getOod_pretaxtotal()))).setTextAlignment(TextAlignment.CENTER));
+            threecol.addCell(new Cell().add(String.valueOf(numberFormat.format(commandeDetails.getOod_incometaxe()))).setTextAlignment(TextAlignment.CENTER));
+            threecol.addCell(new Cell().add(String.valueOf(numberFormat.format(commandeDetails.getOod_valueaddtaxe()))).setTextAlignment(TextAlignment.CENTER));
+            threecol.addCell(new Cell().add(String.valueOf(numberFormat.format(commandeDetails.getOod_totalprice()))).setTextAlignment(TextAlignment.CENTER));
         }
 
-        threecol.addCell(new Cell().add("").setBold().setFontColor(Color.WHITE).setTextAlignment(TextAlignment.CENTER).setBorder(Border.NO_BORDER));
-        threecol.addCell(new Cell().add("").setBold().setFontColor(Color.WHITE).setTextAlignment(TextAlignment.CENTER).setBorder(Border.NO_BORDER));
-        threecol.addCell(new Cell().add("TTC").setBold().setFontColor(Color.WHITE).setTextAlignment(TextAlignment.CENTER).setBorder(Border.NO_BORDER).setBackgroundColor(Color.BLACK, 0.7f));
-        threecol.addCell(new Cell().add(String.valueOf(commande.getOrd_totaltaxe())).setTextAlignment(TextAlignment.CENTER).setFontColor(Color.WHITE).setBackgroundColor(Color.BLACK, 0.7f));
+        float bilan[] = {100,120};
+        Table bil = new Table(bilan);
+        bil.setHorizontalAlignment(HorizontalAlignment.RIGHT);
+        bil.setMarginTop(4f);
+        bil.addCell(new Cell().add("Hors Taxe").setBold().setFontColor(Color.WHITE).setTextAlignment(TextAlignment.CENTER).setBorder(Border.NO_BORDER).setBackgroundColor(Color.BLACK, 0.7f));
+        bil.addCell(new Cell().add(String.valueOf(numberFormat.format(commande.getOrd_pretaxamount()))).setTextAlignment(TextAlignment.CENTER));
+        bil.addCell(new Cell().add("Total IR").setBold().setFontColor(Color.WHITE).setTextAlignment(TextAlignment.CENTER).setBorder(Border.NO_BORDER).setBackgroundColor(Color.BLACK, 0.7f));
+        bil.addCell(new Cell().add(String.valueOf(numberFormat.format(commande.getOrd_totalincome()))).setTextAlignment(TextAlignment.CENTER));
+        bil.addCell(new Cell().add("TVA").setBold().setFontColor(Color.WHITE).setTextAlignment(TextAlignment.CENTER).setBorder(Border.NO_BORDER).setBackgroundColor(Color.BLACK, 0.7f));
+        bil.addCell(new Cell().add(String.valueOf(numberFormat.format(commande.getOrd_totaladdtaxe()))).setTextAlignment(TextAlignment.CENTER));
+        bil.addCell(new Cell().add("Net à payer").setBold().setFontColor(Color.WHITE).setTextAlignment(TextAlignment.CENTER).setBorder(Border.NO_BORDER).setBackgroundColor(Color.BLACK, 0.7f));
+        bil.addCell(new Cell().add(String.valueOf(numberFormat.format(commande.getOrd_totaltaxe()))).setTextAlignment(TextAlignment.CENTER));
+
 
         float wordletter[]={300,300};
         Table letter = new Table(wordletter);
-        letter.addCell(new Cell().add("Arrêtée la presente facture a la somme de:").setBold().setBorder(Border.NO_BORDER));
-        letter.addCell(new Cell().add(commande.getOrd_totalamountletter()).setBold().setBorder(Border.NO_BORDER));
+        letter.addCell(new Cell().add("Arrêtée le present bon de commande a la somme de:").setBold().setBorder(Border.NO_BORDER));
+        letter.addCell(new Cell().add(commande.getOrd_totalamountletter()).setBorder(Border.NO_BORDER).setItalic());
 
         Paragraph merci = new Paragraph("Nous vous remercions de votre confiance").setTextAlignment(TextAlignment.CENTER);
 
@@ -262,7 +308,9 @@ public class CommandeImpl implements CommandeService {
         document.add(new Paragraph("\n"));
         document.add(divide.setBorder(bord));
         document.add(product.setBold());
+        document.add(image);
         document.add(threecol);
+        document.add(bil);
         document.add(new Paragraph("\n"));
         document.add(letter);
         document.add(new Paragraph("\n"));
@@ -275,23 +323,15 @@ public class CommandeImpl implements CommandeService {
     }
 
     public String generateCommandeNumber(){
-        long randomId = 0;
-        Random rand = new Random();
-        randomId = rand.nextLong()/10000000;
-        randomId=randomId/100000;
-        if(randomId<0) {randomId=-randomId;}
-
-        return "COM-"+ new SimpleDateFormat("yyyyMMdd").format(new Date())+ "-" +randomId;
+        int last = commandeRepository.lastId()+1;
+        String reference = String.format("%05d", last);
+        return "DEL-"+ new SimpleDateFormat("yyyyMMdd").format(new Date())+"-"+reference;
     }
 
     private String generateComDetailsNumber() {
-        long randomId = 0;
-        Random rand = new Random();
-        randomId = rand.nextLong()/10000000;
-        randomId=randomId/100000;
-        if(randomId<0) {randomId=-randomId;}
-
-        return "COMDE-"+ new SimpleDateFormat("yyyyMMdd").format(new Date())+ "-" +randomId;
+        int last = commandeDetailsRepository.lastId()+1;
+        String reference = String.format("%05d", last);
+        return "DEL-"+ new SimpleDateFormat("yyyyMMdd").format(new Date())+"-"+reference;
     }
 
     private final String[] units = {"zéro", "un", "deux", "trois", "quatre", "cinq", "six", "sept", "huit", "neuf","dix", "onze", "douze", "treize", "quatorze", "quinze", "seize", "dix-sept", "dix-huit", "dix-neuf"};
@@ -332,9 +372,11 @@ public class CommandeImpl implements CommandeService {
         if (number < 1000) {
             int hundred = number / 100;
             int rest = number % 100;
-            String result = units[hundred] + " cent";
+            String result = "";
             if (hundred > 1) {
-                result += "s";
+                result = units[hundred] + " cent";
+            } else {
+                result = "cent";
             }
             if (rest > 0) {
                 result += " " + convertNumber(rest);
@@ -344,9 +386,11 @@ public class CommandeImpl implements CommandeService {
         if (number < 1000000) {
             int thousand = number / 1000;
             int rest = number % 1000;
-            String result = convertNumber(thousand) + " mille";
+            String result = "";
             if (thousand > 1) {
-                result += "s";
+                result = convertNumber(thousand) + " mille";
+            } else {
+                result = "mille";
             }
             if (rest > 0) {
                 result += " " + convertNumber(rest);
@@ -356,9 +400,11 @@ public class CommandeImpl implements CommandeService {
         if (number < 1000000000) {
             int million = number / 1000000;
             int rest = number % 1000000;
-            String result = convertNumber(million) + " million";
+            String result = "";
             if (million > 1) {
-                result += "s";
+                result = convertNumber(million) + " million";
+            } else {
+                result = "million";
             }
             if (rest > 0) {
                 result += " " + convertNumber(rest);
@@ -367,5 +413,6 @@ public class CommandeImpl implements CommandeService {
         }
         throw new IllegalArgumentException("Le montant est trop grand !");
     }
+
 
 }

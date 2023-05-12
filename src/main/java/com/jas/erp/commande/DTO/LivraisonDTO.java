@@ -2,7 +2,9 @@ package com.jas.erp.commande.DTO;
 
 import lombok.Data;
 
+import java.util.ArrayList;
 import java.util.Date;
+import java.util.List;
 
 @Data
 public class LivraisonDTO {
@@ -14,4 +16,5 @@ public class LivraisonDTO {
     private String del_supplier;
 
     private int order;
+    private List<LivraisonDetailsDTO> livraisonDetails = new ArrayList<>();
 }

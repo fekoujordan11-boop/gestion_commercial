@@ -13,7 +13,7 @@ import java.util.List;
 public interface CommandeDetailsService {
 
     CommandeDetails create(CommandeDetailDTO commandeDetailDTO);
-    CommandeDetails update(CommandeDetailDTO commandeDetailDTO);
+    CommandeDetails update(CommandeDetailDTO commandeDetailDTO,int id,int ide);
     void delete(int id);
     List<CommandeDetails> findAll();
     String printpdf(HttpServletResponse response)throws IOException;

@@ -31,6 +31,7 @@ import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.List;
 import java.util.Random;
+import java.util.UUID;
 
 
 @RequiredArgsConstructor
@@ -49,54 +50,71 @@ public class CommandedetailsImpl implements CommandeDetailsService {
         cmd.setOod_productdesignation(product.getDesignation());
         cmd.setOod_productreference(product.getReference());
         cmd.setOod_unitprice(product.getUnitPrice());
-        cmd.setOod_quantity(commandeDetailDTO.getOod_quantity());
         cmd.setOod_reference(generateComDetailsNumber());
-        cmd.setOod_incometaxe(commandeDetailDTO.getOod_incometaxe()/100);
+        cmd.setOod_quantity(commandeDetailDTO.getOod_quantity());
+        cmd.setOod_incometaxe(commandeDetailDTO.getOod_incometaxe());
         Double pht = cmd.getOod_quantity() * cmd.getOod_unitprice();
         cmd.setOod_pretaxtotal(pht);
-        product.setCurrentQuantity(product.getCurrentQuantity()-cmd.getOod_quantity());
+        cmd.setOod_valueaddtaxe(commandeDetailDTO.getOod_valueaddtaxe());
+        double ttc1 = 0;double ir = 0;double ttc = 0;
+        ir = cmd.getOod_pretaxtotal() * (cmd.getOod_incometaxe()/100);
+        cmd.setOod_incomeamount(ir);
+        if (cmd.getOod_valueaddtaxe() != 0){
+            ttc1 = cmd.getOod_pretaxtotal() * (cmd.getOod_valueaddtaxe()/100);
+            ttc = pht + ttc1 + cmd.getOod_incomeamount();
+            cmd.setOod_amountaddtaxe(ttc1);
+            cmd.setOod_totalprice(ttc);
+        }else {
+            ttc = pht +  cmd.getOod_incomeamount();
+            cmd.setOod_totalprice(ttc);
+        }
         cmd.setProduct(product);
         Commande commande = commandeRepository.findById(commandeDetailDTO.getCommande()).orElseThrow(EntityNotFoundException::new);
         cmd.setCommande(commande);
         commande.getCommandedetails().add(cmd);
         commande.setOrd_pretaxamount(commande.getOrd_pretaxamount() + cmd.getOod_pretaxtotal());
-        if (commande.getOrd_discountrates() != null){
-            double  tr = commande.getOrd_pretaxamount() * (commande.getOrd_discountrates()/100);
-            commande.setOrd_totaldiscount(commande.getOrd_pretaxamount() - tr);
-            commande.setOrd_totaltaxe((double) Math.round(commande.getOrd_totaldiscount() * (1+(commande.getOrd_valueaddtaxe()/100))));
-        }else {
-            commande.setOrd_totaltaxe((double) Math.round(commande.getOrd_pretaxamount() * (1+(commande.getOrd_valueaddtaxe()/100))));
-        }
+        commande.setOrd_totaltaxe(commande.getOrd_totaltaxe() + cmd.getOod_totalprice());
+        commande.setOrd_totalincome(commande.getOrd_totalincome() + cmd.getOod_incomeamount());
         commande.setOrd_totalamountletter(convert(commande.getOrd_totaltaxe()));
-        return  commandeDetailsRepository.save(cmd);
+
+            return    commandeDetailsRepository.save(cmd);
+
     }
 
-
     @Override
-    public CommandeDetails update(CommandeDetailDTO commandeDetailDTO) {
-        CommandeDetails cmd = new CommandeDetails();
-        cmd.setOod_id(commandeDetailDTO.getOod_id());
+    public CommandeDetails update(CommandeDetailDTO commandeDetailDTO,int id,int ide) {
+        CommandeDetails cmd = commandeDetailsRepository.findById(id).orElseThrow(EntityNotFoundException::new);
         Product product = productRepo.findById(commandeDetailDTO.getProduct()).orElseThrow(EntityNotFoundException::new);
         cmd.setOod_productdesignation(product.getDesignation());
         cmd.setOod_productreference(product.getReference());
         cmd.setOod_unitprice(product.getUnitPrice());
         cmd.setOod_reference(generateComDetailsNumber());
-        cmd.setOod_incometaxe(commandeDetailDTO.getOod_incometaxe()/100);
+        cmd.setOod_quantity(commandeDetailDTO.getOod_quantity());
+        cmd.setOod_incometaxe(commandeDetailDTO.getOod_incometaxe());
         Double pht = cmd.getOod_quantity() * cmd.getOod_unitprice();
         cmd.setOod_pretaxtotal(pht);
-        product.setCurrentQuantity(product.getCurrentQuantity()-cmd.getOod_quantity());
+        cmd.setOod_valueaddtaxe(commandeDetailDTO.getOod_valueaddtaxe());
+        double ttc1 = 0;double ir = 0;double ttc = 0;
+        ir = cmd.getOod_pretaxtotal() * (cmd.getOod_incometaxe()/100);
+        cmd.setOod_incomeamount(ir);
+        if (cmd.getOod_valueaddtaxe() != 0){
+            ttc1 = cmd.getOod_pretaxtotal() * (cmd.getOod_valueaddtaxe()/100);
+            ttc = pht + ttc1 + cmd.getOod_incomeamount();
+            cmd.setOod_amountaddtaxe(ttc1);
+            cmd.setOod_totalprice(ttc);
+        }else {
+            ttc = pht +  cmd.getOod_incomeamount();
+            cmd.setOod_totalprice(ttc);
+        }
         cmd.setProduct(product);
-        Commande commande = commandeRepository.findById(commandeDetailDTO.getCommande()).orElseThrow(EntityNotFoundException::new);
+        Commande commande = commandeRepository.findById(ide).orElseThrow(EntityNotFoundException::new);
         cmd.setCommande(commande);
         commande.getCommandedetails().add(cmd);
         commande.setOrd_pretaxamount(commande.getOrd_pretaxamount() + cmd.getOod_pretaxtotal());
-        if (commande.getOrd_discountrates() != null){
-            double  tr = commande.getOrd_pretaxamount() * (commande.getOrd_discountrates()/100);
-            commande.setOrd_totaldiscount(commande.getOrd_pretaxamount() - tr);
-            commande.setOrd_totaltaxe((double) Math.round(commande.getOrd_totaldiscount() * (1+(commande.getOrd_valueaddtaxe()/100))));
-        }else {
-            commande.setOrd_totaltaxe((double) Math.round(commande.getOrd_pretaxamount() * (1+(commande.getOrd_valueaddtaxe()/100))));
-        }
+        commande.setOrd_totaltaxe(commande.getOrd_totaltaxe() + cmd.getOod_totalprice());
+        commande.setOrd_totalincome(commande.getOrd_totalincome() + cmd.getOod_incomeamount());
+        commande.setOrd_totalamountletter(convert(commande.getOrd_totaltaxe()));
+
         return  commandeDetailsRepository.save(cmd);
     }
 
@@ -159,14 +177,9 @@ public class CommandedetailsImpl implements CommandeDetailsService {
     }
 
     private String generateComDetailsNumber() {
-        long randomId = 0;
-        Random rand = new Random();
-        randomId = rand.nextLong()/10000000;
-        randomId=randomId/100000;
-
-        if(randomId<0) {randomId=-randomId;}
-
-        return "COMDE-"+ new SimpleDateFormat("yyyyMMdd").format(new Date())+ "-" +randomId;
+        int last = commandeDetailsRepository.lastId()+1;
+        String reference = String.format("%05d", last);
+        return "DEL-"+ new SimpleDateFormat("yyyyMMdd").format(new Date())+"-"+reference;
     }
 
     private final String[] units = {"zéro", "un", "deux", "trois", "quatre", "cinq", "six", "sept", "huit", "neuf","dix", "onze", "douze", "treize", "quatorze", "quinze", "seize", "dix-sept", "dix-huit", "dix-neuf"};
@@ -207,9 +220,11 @@ public class CommandedetailsImpl implements CommandeDetailsService {
         if (number < 1000) {
             int hundred = number / 100;
             int rest = number % 100;
-            String result = units[hundred] + " cent";
+            String result = "";
             if (hundred > 1) {
-                result += "s";
+                result = units[hundred] + " cent";
+            } else {
+                result = "cent";
             }
             if (rest > 0) {
                 result += " " + convertNumber(rest);
@@ -219,9 +234,11 @@ public class CommandedetailsImpl implements CommandeDetailsService {
         if (number < 1000000) {
             int thousand = number / 1000;
             int rest = number % 1000;
-            String result = convertNumber(thousand) + " mille";
+            String result = "";
             if (thousand > 1) {
-                result += "s";
+                result = convertNumber(thousand) + " mille";
+            } else {
+                result = "mille";
             }
             if (rest > 0) {
                 result += " " + convertNumber(rest);
@@ -231,9 +248,11 @@ public class CommandedetailsImpl implements CommandeDetailsService {
         if (number < 1000000000) {
             int million = number / 1000000;
             int rest = number % 1000000;
-            String result = convertNumber(million) + " million";
+            String result = "";
             if (million > 1) {
-                result += "s";
+                result = convertNumber(million) + " million";
+            } else {
+                result = "million";
             }
             if (rest > 0) {
                 result += " " + convertNumber(rest);

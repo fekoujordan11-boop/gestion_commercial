@@ -19,7 +19,7 @@ public class Reglement {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int pay_id;
-    private Double pay_amount;
+    private double pay_amount;
     @CreationTimestamp
     private Date pay_paymentdate;
     private int pay_supplieraccountref;

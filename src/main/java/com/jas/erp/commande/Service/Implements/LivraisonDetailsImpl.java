@@ -1,8 +1,11 @@
 package com.jas.erp.commande.Service.Implements;
 
 import com.jas.erp.commande.DTO.LivraisonDetailsDTO;
+import com.jas.erp.commande.Models.CommandeDetails;
+import com.jas.erp.commande.Models.Livraison;
 import com.jas.erp.commande.Models.LivraisonDetails;
 import com.jas.erp.commande.Repository.LivraisonDetailsRepository;
+import com.jas.erp.commande.Repository.LivraisonRepository;
 import com.jas.erp.commande.Service.LivraisonDetailsService;
 import com.itextpdf.kernel.color.Color;
 import com.itextpdf.kernel.color.DeviceRgb;
@@ -17,11 +20,13 @@ import com.itextpdf.layout.property.TextAlignment;
 import com.itextpdf.layout.property.VerticalAlignment;
 
 
-import lombok.AllArgsConstructor;
+import com.jas.erp.produit.Models.Product;
+import com.jas.erp.produit.Repositories.ProductRepo;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 
+import javax.persistence.EntityNotFoundException;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.util.List;
@@ -31,39 +36,53 @@ import java.util.List;
 @Service
 public class LivraisonDetailsImpl implements LivraisonDetailsService {
     private final LivraisonDetailsRepository livraisonDetailsRepository;
+    private  final ProductRepo productRepo;
+    private final LivraisonRepository livraisonRepository;
 
     @Override
     public LivraisonDetails create(LivraisonDetailsDTO livraisonDetailsDTO) {
 
         LivraisonDetails ld = new LivraisonDetails();
 
-        ld.setDld_productdesignation(livraisonDetailsDTO.getDld_productdesignation());
-        ld.setDld_productreference(livraisonDetailsDTO.getDld_productreference());
-        ld.setDld_quantityorder(livraisonDetailsDTO.getDld_quantityorder());
-        ld.setDld_quantitysupply(livraisonDetailsDTO.getDld_quantitysupply());
-        ld.setDld_quantityremain(calculateRemaining(livraisonDetailsDTO.getDld_quantityorder(),livraisonDetailsDTO.getDld_quantitysupply()));
-        ld.setDld_unitorder(livraisonDetailsDTO.getDld_unitorder());
-        ld.setDld_unitsupply(livraisonDetailsDTO.getDld_unitsupply());
+        Livraison livraison = livraisonRepository.findById(livraisonDetailsDTO.getLivraison()).orElseThrow(EntityNotFoundException::new);
+        Product product = productRepo.findById(livraisonDetailsDTO.getProd()).orElseThrow(EntityNotFoundException::new);
 
+            ld.setDld_productdesignation(product.getDesignation());
+            ld.setDld_productreference(product.getReference());
+            for (CommandeDetails cmd : livraison.getCommande().getCommandedetails()){
+                if (livraisonDetailsDTO.getProd() == cmd.getProduct().getPro_id()){
+                    ld.setDld_quantityorder(cmd.getOod_quantity());
+                }
+            }
+            ld.setDld_quantitysupply(livraisonDetailsDTO.getDld_quantitysupply());
+            ld.setDld_quantityremain(ld.getDld_quantityorder() - ld.getDld_quantitysupply());
+//            ld.setDld_unitorder(livraisonDetailsDTO.getDld_unitorder());
+//            ld.setDld_unitsupply(livraisonDetailsDTO.getDld_unitsupply());
+            ld.setLivraison(livraison);
+            ld.setProduct(product);
         return livraisonDetailsRepository.save(ld);
     }
 
-    public Double calculateRemaining(Double qo, Double qs){Double rest = qo - qs;return rest;}
-
     @Override
-    public LivraisonDetails update(LivraisonDetailsDTO livraisonDetailsDTO) {
+    public LivraisonDetails update(LivraisonDetailsDTO livraisonDetailsDTO,int id,int ide) {
 
-        LivraisonDetails ld = new LivraisonDetails();
 
-        ld.setDld_id(livraisonDetailsDTO.getDld_id());
-        ld.setDld_productdesignation(livraisonDetailsDTO.getDld_productdesignation());
-        ld.setDld_productreference(livraisonDetailsDTO.getDld_productreference());
-        ld.setDld_quantityorder(livraisonDetailsDTO.getDld_quantityorder());
+        LivraisonDetails ld = livraisonDetailsRepository.findById(id).orElseThrow(EntityNotFoundException::new);
+        Livraison livraison = livraisonRepository.findById(ide).orElseThrow(EntityNotFoundException::new);
+        Product product = productRepo.findById(livraisonDetailsDTO.getProd()).orElseThrow(EntityNotFoundException::new);
+        ld.setDld_productdesignation(product.getDesignation());
+        ld.setDld_productreference(product.getReference());
+        for (CommandeDetails cmd : livraison.getCommande().getCommandedetails()){
+            if (livraisonDetailsDTO.getProd() == cmd.getProduct().getPro_id()){
+                ld.setDld_quantityorder(cmd.getOod_quantity());
+            }
+        }
         ld.setDld_quantitysupply(livraisonDetailsDTO.getDld_quantitysupply());
-        ld.setDld_quantityremain(calculateRemaining(livraisonDetailsDTO.getDld_quantityorder(),livraisonDetailsDTO.getDld_quantitysupply()));
-        ld.setDld_unitorder(livraisonDetailsDTO.getDld_unitorder());
-        ld.setDld_unitsupply(livraisonDetailsDTO.getDld_unitsupply());
-
+        ld.setDld_quantityremain(ld.getDld_quantityorder() - ld.getDld_quantitysupply());
+//            ld.setDld_unitorder(livraisonDetailsDTO.getDld_unitorder());
+//            ld.setDld_unitsupply(livraisonDetailsDTO.getDld_unitsupply());
+        ld.setLivraison(livraison);
+        ld.setProduct(product);
         return livraisonDetailsRepository.save(ld);
     }
 

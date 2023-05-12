@@ -57,7 +57,7 @@ public class ReglementImpl implements ReglementService {
         if (facture.getInv_totalamount() >= facture.getCommande().getOrd_totaltaxe()){
             facture.setInv_validationdate(LocalDate.now());
             pay.setStatut(Statut.CONFIRMED);
-            facture.setStatut(Statut.pay);
+            facture.setStatut(Statut.PAY);
         }else{
             pay.setStatut(Statut.UNFINISHED);
             facture.setStatut(Statut.UNFINISHED);
@@ -84,7 +84,7 @@ public class ReglementImpl implements ReglementService {
         if (facture.getInv_totalamount() >= facture.getCommande().getOrd_totaltaxe()){
             facture.setInv_validationdate(LocalDate.now());
             pay.setStatut(Statut.CONFIRMED);
-            facture.setStatut(Statut.pay);
+            facture.setStatut(Statut.PAY);
         }
         return reglementRepository.save(pay);
     }

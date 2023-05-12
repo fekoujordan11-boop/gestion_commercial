@@ -53,8 +53,8 @@ public class CommandeDetailsController {
         return new ResponseEntity<>(commandeDetailsService.create(commandeDetailDTO), HttpStatus.CREATED);
     }
 
-    @PutMapping("update")
-    ResponseEntity<CommandeDetails> update(@RequestBody CommandeDetailDTO commandeDetailDTO){
-        return new ResponseEntity<>(commandeDetailsService.update(commandeDetailDTO), HttpStatus.CREATED);
+    @PutMapping("update/{id}/prod/{ide}")
+    ResponseEntity<CommandeDetails> update(@RequestBody CommandeDetailDTO commandeDetailDTO,@PathVariable int id ,@PathVariable  int ide){
+        return new ResponseEntity<>(commandeDetailsService.update(commandeDetailDTO,id,ide), HttpStatus.CREATED);
     }
 }

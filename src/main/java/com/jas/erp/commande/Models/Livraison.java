@@ -8,7 +8,9 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import javax.persistence.*;
+import java.util.ArrayList;
 import java.util.Date;
+import java.util.List;
 
 @Data
 @AllArgsConstructor
@@ -26,9 +28,11 @@ public class Livraison {
     private String del_refrence;
     private String del_supplier;
 
-
-    @OneToOne
+    @ManyToOne
     @JoinColumn(name = "commande", referencedColumnName = "ord_id")
     private Commande commande;
 
+    @OneToMany(mappedBy = "livraison", cascade = CascadeType.ALL)
+    @JsonManagedReference
+    private List<LivraisonDetails> livraisonDetails = new ArrayList<>();
 }
