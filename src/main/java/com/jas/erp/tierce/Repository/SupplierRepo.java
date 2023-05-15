@@ -1,0 +1,4 @@
+package com.jas.erp.tierce.Repository;
+
+public interface SupplierRepo {
+}
