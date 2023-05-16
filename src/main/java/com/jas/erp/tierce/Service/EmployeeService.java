@@ -11,4 +11,5 @@ public interface EmployeeService {
     Employee create(EmployeeDTO employeeDTO);
     Employee update(EmployeeDTO employeeDTO);
     List<Employee> Allemploye();
+    void delete(long id);
 }

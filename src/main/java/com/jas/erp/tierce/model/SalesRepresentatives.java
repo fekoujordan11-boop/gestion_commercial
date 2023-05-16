@@ -1,4 +1,23 @@
 package com.jas.erp.tierce.model;
 
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+import javax.persistence.*;
+
+@Entity
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
 public class SalesRepresentatives {
+
+    @Id
+    @Column(nullable = false)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private long id;
+    private float commissionRate;
+    private String description;
+    private String idcard_file;
+    private int reference;
 }

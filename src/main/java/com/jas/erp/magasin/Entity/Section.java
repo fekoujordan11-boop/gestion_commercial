@@ -23,6 +23,7 @@ public class Section {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int sec_id;
+    @Column(updatable = false)
     private String sec_code;
     private String sec_manager;
     @Column(length = 1000)

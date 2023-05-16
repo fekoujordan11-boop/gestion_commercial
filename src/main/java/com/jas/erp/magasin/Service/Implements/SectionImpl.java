@@ -23,6 +23,8 @@ import org.springframework.stereotype.Service;
 import javax.persistence.EntityNotFoundException;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
+import java.text.SimpleDateFormat;
+import java.util.Date;
 import java.util.List;
 import java.util.Random;
 
@@ -52,26 +54,12 @@ public class SectionImpl implements SectionService {
         return sec;
     }
 
-
-
-    public String generateId(String nom){
-        long randomId = 0;
-        Random rand = new Random();
-        String d=nom.substring(0,3);
-        randomId = rand.nextLong()/1000000000;
-        randomId=randomId/10000000;
-
-        if(randomId<0) {randomId=-randomId;}
-
-        return d+randomId;
-    }
-
     @Override
     public Section updatesection(SectionDTO sectionDTO) {
         Section sec = new Section();
 
         sec.setSec_id(sectionDTO.getSec_id());
-        sec.setSec_code(sectionDTO.getSec_code());
+        sec.setSec_code(generateId(sectionDTO.getSec_description()));
         sec.setSec_manager(sectionDTO.getSec_manager());
         sec.setSec_description(sectionDTO.getSec_description());
 
@@ -153,5 +141,11 @@ public class SectionImpl implements SectionService {
         document.add(tables);
         document.close();
         return "edition faite avec succes";
+    }
+
+    public String generateId(String nom){
+        int last = sectionRepository.lastId() + 1;
+        String reference = String.format("%05d", last);
+        return nom + new SimpleDateFormat("yyyyMMdd").format(new Date())+"-"+reference;
     }
 }

@@ -10,8 +10,8 @@ import com.jas.erp.magasin.Service.StoreColumnService;
 import org.springframework.stereotype.Service;
 
 import javax.persistence.EntityNotFoundException;
-import java.math.BigInteger;
-import java.util.Random;
+import java.text.SimpleDateFormat;
+import java.util.Date;
 
 @Service
 public class StoreColumnImpl implements StoreColumnService {
@@ -35,24 +35,12 @@ public class StoreColumnImpl implements StoreColumnService {
         return storeColumnRepository.save(stcol);
     }
 
-    public int generateId(){
-
-        Random rand = new Random();
-        int rnum = rand.nextInt(100);
-        String snum = String.valueOf(rnum);
-        BigInteger cg = new BigInteger(snum);
-        String cd;
-        cd = cg.toString();
-
-        return Integer.parseInt(cd);
-    }
-
     @Override
     public StoreColumn updatestcol(StoreColumnDTO storeColumnDTO) {
         StoreColumn stcol = new StoreColumn();
 
         stcol.setCol_id(storeColumnDTO.getCol_id());
-        stcol.setCol_code(storeColumnDTO.getCol_code());
+        stcol.setCol_code(generateId());
         stcol.setCol_description(storeColumnDTO.getCol_description());
         Section sec = sectionRepository.findById(storeColumnDTO.getSection()).orElseThrow(EntityNotFoundException::new);
         stcol.setSection(sec);
@@ -60,7 +48,11 @@ public class StoreColumnImpl implements StoreColumnService {
     }
 
     @Override
-    public void deletestcol(int id) {
-        storeColumnRepository.deleteById(id);
+    public void deletestcol(int id) {storeColumnRepository.deleteById(id);}
+
+    public int generateId(){
+        int last = storeColumnRepository.lastId() + 1;
+        String reference = String.format("%05d", last);
+        return Integer.parseInt(reference+"-"+new SimpleDateFormat("yyyyMMdd").format(new Date()));
     }
 }

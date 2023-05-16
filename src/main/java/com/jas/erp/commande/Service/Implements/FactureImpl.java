@@ -226,9 +226,9 @@ public class FactureImpl implements FactureService {
     }
 
     private String generateInvoiceNumber() {
-        int last = factureRepository.lastId()+1;
+        int last = factureRepository.lastId();
         String reference = String.format("%05d", last);
-        return "DEL-"+ new SimpleDateFormat("yyyyMMdd").format(new Date())+"-"+reference;
+        return "INV-"+ new SimpleDateFormat("yyyyMMdd").format(new Date())+"-"+reference;
     }
 
 }

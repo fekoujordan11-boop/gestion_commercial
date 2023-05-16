@@ -272,8 +272,8 @@ public class LivraisonImpl implements LivraisonService {
     }
 
     private String generateDeliveryNumber() {
-        UUID uuid = UUID.randomUUID();
-        String reference = uuid.toString().substring(0, 5);
+        int last = livraisonRepository.lastId() + 1;
+        String reference = String.format("%05d", last);
         return "DEL-"+ new SimpleDateFormat("yyyyMMdd").format(new Date())+"-"+reference;
     }
 }

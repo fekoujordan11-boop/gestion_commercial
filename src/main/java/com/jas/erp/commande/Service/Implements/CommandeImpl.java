@@ -325,13 +325,13 @@ public class CommandeImpl implements CommandeService {
     public String generateCommandeNumber(){
         int last = commandeRepository.lastId()+1;
         String reference = String.format("%05d", last);
-        return "DEL-"+ new SimpleDateFormat("yyyyMMdd").format(new Date())+"-"+reference;
+        return "ORD-"+ new SimpleDateFormat("yyyyMMdd").format(new Date())+"-"+reference;
     }
 
     private String generateComDetailsNumber() {
         int last = commandeDetailsRepository.lastId()+1;
         String reference = String.format("%05d", last);
-        return "DEL-"+ new SimpleDateFormat("yyyyMMdd").format(new Date())+"-"+reference;
+        return "COMD-"+ new SimpleDateFormat("yyyyMMdd").format(new Date())+"-"+reference;
     }
 
     private final String[] units = {"zéro", "un", "deux", "trois", "quatre", "cinq", "six", "sept", "huit", "neuf","dix", "onze", "douze", "treize", "quatorze", "quinze", "seize", "dix-sept", "dix-huit", "dix-neuf"};
