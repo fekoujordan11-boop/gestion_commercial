@@ -3,6 +3,7 @@ package com.jas.erp.tierce.model;
 import com.jas.erp.tierce.Enums.CompanyCategory;
 import com.jas.erp.tierce.Enums.CompanyType;
 import com.jas.erp.tierce.Enums.Devise;
+import com.jas.erp.tierce.Enums.Statuts;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -42,5 +43,6 @@ public class MoralPerson {
     private Devise devise;
     private CompanyCategory companyCategory;
     private CompanyType companyType;
+    private Statuts statuts;
 
 }

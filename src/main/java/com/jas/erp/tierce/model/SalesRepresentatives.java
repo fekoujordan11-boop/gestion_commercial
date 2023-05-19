@@ -1,5 +1,6 @@
 package com.jas.erp.tierce.model;
 
+import com.jas.erp.tierce.Enums.Statuts;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -20,4 +21,5 @@ public class SalesRepresentatives {
     private String description;
     private String idcard_file;
     private int reference;
+    private Statuts statuts;
 }

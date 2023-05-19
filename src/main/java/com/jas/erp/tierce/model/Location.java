@@ -1,6 +1,7 @@
 package com.jas.erp.tierce.model;
 
 import com.jas.erp.tierce.Enums.GeographicalArea;
+import com.jas.erp.tierce.Enums.Statuts;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -19,7 +20,11 @@ public class Location {
     private  long id;
     private String adress;
     private String city;
+    private String country;
     private int phoneindicator;
     private String postalcode;
     private GeographicalArea geographicalArea;
+    private Statuts statuts;
+    @ManyToOne @JoinColumn(name="id", nullable=false)
+    private Person user_id;
 }

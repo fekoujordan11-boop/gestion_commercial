@@ -14,4 +14,6 @@ public class ContractDTO {
     private Date startDate;
     private String reference;
 
+    private long emp_id;
+
 }

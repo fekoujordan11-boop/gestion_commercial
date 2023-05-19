@@ -1,7 +1,5 @@
 package com.jas.erp.tierce.DTO;
 
-import com.jas.erp.tierce.Enums.Statut;
-
 import java.util.Date;
 
 public class PersonDTO {

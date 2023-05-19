@@ -1,5 +1,5 @@
 package com.jas.erp.tierce.Enums;
 
-public enum Statut {
+public enum Statuts {
     ACTIVE,DISABLED
 }

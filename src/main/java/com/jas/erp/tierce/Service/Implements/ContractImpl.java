@@ -2,11 +2,14 @@ package com.jas.erp.tierce.Service.Implements;
 
 import com.jas.erp.tierce.DTO.ContractDTO;
 import com.jas.erp.tierce.Repository.ContractRepo;
+import com.jas.erp.tierce.Repository.EmployeeRepo;
 import com.jas.erp.tierce.Service.Contractservice;
 import com.jas.erp.tierce.model.Contract;
+import com.jas.erp.tierce.model.Employee;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import javax.persistence.EntityNotFoundException;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 
@@ -14,6 +17,7 @@ import java.util.Date;
 @AllArgsConstructor
 public class ContractImpl implements Contractservice {
     private final ContractRepo contractRepo;
+    private final EmployeeRepo employeeRepo;
 
     @Override
     public Contract create(ContractDTO contractDTO) {
@@ -21,6 +25,8 @@ public class ContractImpl implements Contractservice {
         con.setAmount(contractDTO.getAmount());
         con.setEndDate(contractDTO.getEndDate());
         con.setReference(generateContractref());
+        Employee employee = employeeRepo.findById(contractDTO.getEmp_id()).orElseThrow(EntityNotFoundException::new);
+        con.setEmployee_id(employee);
         return contractRepo.save(con);
     }
 
@@ -31,6 +37,8 @@ public class ContractImpl implements Contractservice {
         con.setAmount(contractDTO.getAmount());
         con.setEndDate(contractDTO.getEndDate());
         con.setReference(generateContractref());
+        Employee employee = employeeRepo.findById(contractDTO.getEmp_id()).orElseThrow(EntityNotFoundException::new);
+        con.setEmployee_id(employee);
         return contractRepo.save(con);
     }
 

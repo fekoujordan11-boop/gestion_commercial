@@ -1,6 +1,6 @@
 package com.jas.erp.tierce.model;
 
-import com.jas.erp.tierce.Enums.Statut;
+import com.jas.erp.tierce.Enums.Statuts;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -8,7 +8,9 @@ import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
 import javax.persistence.*;
+import java.util.ArrayList;
 import java.util.Date;
+import java.util.List;
 
 @Entity
 @Data
@@ -39,5 +41,7 @@ public class Person {
     private String name;
     @Column(nullable = false)
     private String pseudo;
-    private Statut statut;
+    private Statuts statuts;
+    @OneToMany(targetEntity = Location.class, mappedBy = "user_id")
+    private List<Location> adress = new ArrayList<>();
 }

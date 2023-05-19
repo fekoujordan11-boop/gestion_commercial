@@ -1,6 +1,6 @@
 package com.jas.erp.tierce.model;
 
-import com.jas.erp.tierce.Enums.Statut;
+import com.jas.erp.tierce.Enums.Statuts;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -25,7 +25,6 @@ public class Employee {
     private String qualite;
     private String service;
     private String socialnumber;
-    private Statut statut;
-
+    private Statuts statuts;
 
 }
