@@ -17,12 +17,34 @@ public class EmployeeImpl implements EmployeeService {
 
     @Override
     public Employee create(EmployeeDTO employeeDTO) {
-        return null;
+
+        Employee em = new Employee();
+        em.setBirthday(employeeDTO.getBirthday());
+        em.setFunction(employeeDTO.getFunction());
+        em.setMonthsalary(employeeDTO.getMonthsalary());
+        em.setNetsalary(employeeDTO.getNetsalary());
+        em.setQualite(employeeDTO.getQualite());
+        em.setService(employeeDTO.getService());
+        em.setSocialnumber(employeeDTO.getSocialnumber());
+
+        return employeeRepo.save(em);
     }
 
     @Override
     public Employee update(EmployeeDTO employeeDTO) {
-        return null;
+
+        Employee em = new Employee();
+
+        em.setId(employeeDTO.getId());
+        em.setBirthday(employeeDTO.getBirthday());
+        em.setFunction(employeeDTO.getFunction());
+        em.setMonthsalary(employeeDTO.getMonthsalary());
+        em.setNetsalary(employeeDTO.getNetsalary());
+        em.setQualite(employeeDTO.getQualite());
+        em.setService(employeeDTO.getService());
+        em.setSocialnumber(employeeDTO.getSocialnumber());
+
+        return employeeRepo.save(em);
     }
 
     @Override

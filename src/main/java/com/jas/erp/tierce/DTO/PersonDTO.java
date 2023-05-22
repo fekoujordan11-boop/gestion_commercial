@@ -1,7 +1,14 @@
 package com.jas.erp.tierce.DTO;
 
-import java.util.Date;
+import com.jas.erp.tierce.Enums.Statuts;
+import com.jas.erp.tierce.model.Location;
+import lombok.Data;
 
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
+
+@Data
 public class PersonDTO {
 
     private long id;
@@ -20,4 +27,6 @@ public class PersonDTO {
     private Date last_update;
     private String name;
     private String pseudo;
+    private List<LocationDTO> adress = new ArrayList<>();
+    private Statuts statuts;
 }

@@ -1,5 +1,8 @@
 package com.jas.erp.tierce.DTO;
 
+import com.jas.erp.tierce.Enums.CompanyCategory;
+import com.jas.erp.tierce.Enums.CompanyType;
+import com.jas.erp.tierce.Enums.Statuts;
 import lombok.Data;
 
 import java.util.Date;
@@ -18,4 +21,7 @@ public class MoralPersonDTO {
     private double tva;
     private String website;
     private String  description;
+    private CompanyCategory companyCategory;
+    private CompanyType companyType;
+    private Statuts statuts;
 }

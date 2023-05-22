@@ -15,7 +15,6 @@ import java.util.Date;
 public class Employee {
 
     @Id
-    @Column(nullable = false)
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long id;
     private Date birthday;

@@ -11,6 +11,7 @@ import org.springframework.stereotype.Service;
 
 import javax.persistence.EntityNotFoundException;
 import java.text.SimpleDateFormat;
+import java.time.LocalDate;
 import java.util.Date;
 
 @Service
@@ -23,8 +24,10 @@ public class ContractImpl implements Contractservice {
     public Contract create(ContractDTO contractDTO) {
         Contract con = new Contract();
         con.setAmount(contractDTO.getAmount());
+        con.setStartDate(contractDTO.getStartDate());
         con.setEndDate(contractDTO.getEndDate());
         con.setReference(generateContractref());
+        con.setContractType(contractDTO.getContractType());
         Employee employee = employeeRepo.findById(contractDTO.getEmp_id()).orElseThrow(EntityNotFoundException::new);
         con.setEmployee_id(employee);
         return contractRepo.save(con);
@@ -35,6 +38,7 @@ public class ContractImpl implements Contractservice {
         Contract con = new Contract();
         con.setId(contractDTO.getId());
         con.setAmount(contractDTO.getAmount());
+        con.setStartDate(contractDTO.getStartDate());
         con.setEndDate(contractDTO.getEndDate());
         con.setReference(generateContractref());
         Employee employee = employeeRepo.findById(contractDTO.getEmp_id()).orElseThrow(EntityNotFoundException::new);
@@ -46,8 +50,9 @@ public class ContractImpl implements Contractservice {
     public void delete(long id) {contractRepo.deleteById(id);}
 
     private String generateContractref() {
-        int last = contractRepo.lastId() +1;
-        String reference = String.format("%05d", last);
+        Long last = contractRepo.lastId() ;
+        long las = (last != null) ? last + 1 : 1;
+        String reference = String.format("%05d", las);
         return "CON-"+ new SimpleDateFormat("yyyyMMdd").format(new Date())+"-"+reference;
     }
 }

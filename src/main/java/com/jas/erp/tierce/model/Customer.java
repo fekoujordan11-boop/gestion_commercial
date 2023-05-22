@@ -20,7 +20,7 @@ public class Customer {
     private Boolean isdefault;
     private Statuts statut;
     @OneToOne
-    @JoinColumn( name="id" )
+    @JoinColumn( name="mp_id" )
     private MoralPerson moral_person;
 
 

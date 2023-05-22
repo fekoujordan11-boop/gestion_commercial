@@ -13,7 +13,7 @@ public class ContractDTO {
     private Date endDate;
     private Date startDate;
     private String reference;
-
+    private ContractType contractType;
     private long emp_id;
 
 }

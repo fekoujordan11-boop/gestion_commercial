@@ -1,6 +1,7 @@
 package com.jas.erp.tierce.model;
 
 import com.jas.erp.commande.Models.Statut;
+import com.jas.erp.tierce.Enums.Statuts;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -19,13 +20,10 @@ public class Supplier {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long id ;
-    @Column(nullable =false)
     private Boolean isdefault;
-    @OneToOne  @JoinColumn( name="id" )
-    private MoralPerson moralPerson;
-    private Statut statut;
-    @UpdateTimestamp
-    private Date last_update;
-    @CreationTimestamp
-    private Date creation_date;
+    private Statuts statut;
+    @OneToOne
+    @JoinColumn( name="mp_id" )
+    private MoralPerson moral_person;
+
 }

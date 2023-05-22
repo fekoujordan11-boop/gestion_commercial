@@ -15,7 +15,6 @@ import javax.persistence.*;
 public class Location {
 
     @Id
-    @Column(nullable = false)
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private  long id;
     private String adress;
@@ -25,6 +24,6 @@ public class Location {
     private String postalcode;
     private GeographicalArea geographicalArea;
     private Statuts statuts;
-    @ManyToOne @JoinColumn(name="id", nullable=false)
+    @ManyToOne @JoinColumn(name="u_id", nullable=false)
     private Person user_id;
 }

@@ -17,12 +17,25 @@ public class SalesRepresentativesImpl implements SalesRepresentativesService {
 
     @Override
     public SalesRepresentatives create(SalesRepresentativesDTO salesRepresentativesDTO) {
-        return null;
+        SalesRepresentatives sp = new SalesRepresentatives();
+        sp.setCommissionRate(salesRepresentativesDTO.getCommissionRate());
+        sp.setDescription(salesRepresentativesDTO.getDescription());
+        sp.setIdcard_file(salesRepresentativesDTO.getIdcard_file());
+        sp.setReference(generateref());
+        sp.setStatuts(salesRepresentativesDTO.getStatuts());
+        return salesreprentativesRepo.save(sp);
     }
 
     @Override
     public SalesRepresentatives update(SalesRepresentativesDTO salesRepresentativesDTO) {
-        return null;
+        SalesRepresentatives sp = new SalesRepresentatives();
+        sp.setId(salesRepresentativesDTO.getId());
+        sp.setCommissionRate(salesRepresentativesDTO.getCommissionRate());
+        sp.setDescription(salesRepresentativesDTO.getDescription());
+        sp.setIdcard_file(salesRepresentativesDTO.getIdcard_file());
+        sp.setReference(generateref());
+        sp.setStatuts(salesRepresentativesDTO.getStatuts());
+        return salesreprentativesRepo.save(sp);
     }
 
     @Override
@@ -30,4 +43,10 @@ public class SalesRepresentativesImpl implements SalesRepresentativesService {
 
     @Override
     public List<SalesRepresentatives> liste() {return salesreprentativesRepo.findAll();}
+
+    public int generateref(){
+        int last = salesreprentativesRepo.lastId() + 1;
+        String reference = String.format("%05d", last);
+        return Integer.parseInt(reference);
+    }
 }

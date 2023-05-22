@@ -6,6 +6,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import javax.persistence.*;
+import java.time.LocalDate;
 import java.util.Date;
 
 @Entity
@@ -23,6 +24,6 @@ public class Contract {
     private Date startDate;
     private String reference;
     private ContractType contractType;
-    @ManyToOne @JoinColumn(name="id", nullable=false)
+    @ManyToOne @JoinColumn(name="eid", nullable=false)
     private Employee employee_id;
 }
