@@ -19,6 +19,17 @@ public class PaymentServiceImpl implements PaymentService{
     @Override
     public Payment createPayment(PaymentDTO paymentDTO) {
         Payment payment = new Payment();
+        return getPayment(paymentDTO, payment);
+    }
+
+    @Override
+    public Payment UpdatePayment(PaymentDTO paymentDTO) {
+        Payment payment = new Payment();
+        payment.setPay_id(paymentDTO.getPay_id());
+        return getPayment(paymentDTO, payment);
+    }
+
+    private Payment getPayment(PaymentDTO paymentDTO, Payment payment) {
         payment.setPaymentMode(paymentDTO.getPaymentMode());
         payment.setPay_VISA(paymentDTO.getPay_VISA());
         payment.setPay_amount(paymentDTO.getPay_amount());
@@ -32,4 +43,11 @@ public class PaymentServiceImpl implements PaymentService{
     public List<Payment> getAllPayment() {
         return paymentRepository.findAll();
     }
+
+    @Override
+    public void  deletePayment(Long id) {
+         paymentRepository.deleteById(id);
+    }
+
+
 }
