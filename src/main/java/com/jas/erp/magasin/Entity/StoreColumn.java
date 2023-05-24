@@ -23,6 +23,7 @@ public class StoreColumn {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int col_id;
+    @Column(updatable = false)
     private int col_code;
     @Column(length = 1000)
     private String col_description;

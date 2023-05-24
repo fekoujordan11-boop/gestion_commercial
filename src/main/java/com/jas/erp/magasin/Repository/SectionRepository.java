@@ -20,4 +20,8 @@ public interface SectionRepository extends JpaRepository<Section,Integer>, JpaSp
 
     @Query("SELECT new com.jas.erp.magasin.DTO.ResultPrintsec(s.sec_code,s.sec_manager,m.str_nom,s.sec_description,s.sec_creationdate,s.sec_lastupdate) FROM Section s  JOIN  s.magasin m")
     List<ResultPrintsec> findbysection();
+
+
+    @Query("SELECT MAX(s.sec_id) FROM Section s")
+    int lastId();
 }

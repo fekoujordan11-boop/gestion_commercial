@@ -19,6 +19,7 @@ public class StoreLevel {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int stl_id;
+    @Column(updatable = false)
     private int stl_code;
     private int stl_nombre;
     @Column(length = 1000)

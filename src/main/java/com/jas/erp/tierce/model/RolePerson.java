@@ -1,0 +1,25 @@
+package com.jas.erp.tierce.model;
+
+import com.jas.erp.tierce.Enums.Roles;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+import javax.persistence.*;
+
+@Entity
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
+public class RolePerson {
+    @Id
+    // @Column(nullable = false)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private long id ;
+    @OneToOne
+    @JoinColumn( name="p_id" )
+    private Person person;
+    private Roles role;
+    private long role_id;
+
+}

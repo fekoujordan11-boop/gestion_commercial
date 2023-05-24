@@ -21,6 +21,8 @@ import org.springframework.stereotype.Service;
 
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
+import java.text.SimpleDateFormat;
+import java.util.Date;
 import java.util.List;
 import java.util.Random;
 
@@ -39,7 +41,7 @@ public class MagasinImpl implements MagasinService {
 
         Magasin mag = new Magasin();
 
-        mag.setStr_code(generateId(magasinDTO.getStr_location()));
+        mag.setStr_code(generateId(magasinDTO.getStr_nom()));
         mag.setStr_nom(magasinDTO.getStr_nom());
         mag.setStr_manager(magasinDTO.getStr_manager());
         mag.setStr_location(magasinDTO.getStr_location());
@@ -48,24 +50,12 @@ public class MagasinImpl implements MagasinService {
         return mag;
     }
 
-    public String generateId(String nom){
-        long randomId = 0;
-        Random rand = new Random();
-        String d=nom.substring(0,3);
-        randomId = rand.nextLong()/1000000000;
-        randomId=randomId/10000000;
-
-        if(randomId<0) {randomId=-randomId;}
-
-        return d+randomId;
-    }
-
     @Override
     public Magasin updatemagasin(MagasinDTO magasinDTO) {
         Magasin mag = new Magasin();
 
         mag.setStr_id(magasinDTO.getStr_id());
-        mag.setStr_code(magasinDTO.getStr_code());
+        mag.setStr_code(generateId(magasinDTO.getStr_nom()));
         mag.setStr_nom(magasinDTO.getStr_nom());
         mag.setStr_manager(magasinDTO.getStr_manager());
         mag.setStr_location(magasinDTO.getStr_location());
@@ -142,6 +132,12 @@ for (Magasin mag: magasin){
         document.add(tables);
         document.close();
         return "edition faite avec succes";
+    }
+
+    public String generateId(String nom){
+        int last = magasinRepository.lastId() + 1;
+        String reference = String.format("%05d", last);
+        return nom + new SimpleDateFormat("yyyyMMdd").format(new Date())+"-"+reference;
     }
 
 }

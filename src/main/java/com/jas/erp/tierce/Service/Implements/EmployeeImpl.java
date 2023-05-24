@@ -1,0 +1,55 @@
+package com.jas.erp.tierce.Service.Implements;
+
+import com.jas.erp.tierce.DTO.EmployeeDTO;
+import com.jas.erp.tierce.Repository.EmployeeRepo;
+import com.jas.erp.tierce.Service.EmployeeService;
+import com.jas.erp.tierce.model.Employee;
+import lombok.AllArgsConstructor;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+@Service
+@AllArgsConstructor
+public class EmployeeImpl implements EmployeeService {
+
+    private final EmployeeRepo employeeRepo;
+
+    @Override
+    public Employee create(EmployeeDTO employeeDTO) {
+
+        Employee em = new Employee();
+        em.setBirthday(employeeDTO.getBirthday());
+        em.setFunction(employeeDTO.getFunction());
+        em.setMonthsalary(employeeDTO.getMonthsalary());
+        em.setNetsalary(employeeDTO.getNetsalary());
+        em.setQualite(employeeDTO.getQualite());
+        em.setService(employeeDTO.getService());
+        em.setSocialnumber(employeeDTO.getSocialnumber());
+
+        return employeeRepo.save(em);
+    }
+
+    @Override
+    public Employee update(EmployeeDTO employeeDTO) {
+
+        Employee em = new Employee();
+
+        em.setId(employeeDTO.getId());
+        em.setBirthday(employeeDTO.getBirthday());
+        em.setFunction(employeeDTO.getFunction());
+        em.setMonthsalary(employeeDTO.getMonthsalary());
+        em.setNetsalary(employeeDTO.getNetsalary());
+        em.setQualite(employeeDTO.getQualite());
+        em.setService(employeeDTO.getService());
+        em.setSocialnumber(employeeDTO.getSocialnumber());
+
+        return employeeRepo.save(em);
+    }
+
+    @Override
+    public List<Employee> Allemploye() {return employeeRepo.findAll();}
+
+    @Override
+    public void delete(long id) {employeeRepo.deleteById(id);}
+}

@@ -1,0 +1,52 @@
+package com.jas.erp.tierce.Service.Implements;
+
+import com.jas.erp.tierce.DTO.SalesRepresentativesDTO;
+import com.jas.erp.tierce.Repository.SalesreprentativesRepo;
+import com.jas.erp.tierce.Service.SalesRepresentativesService;
+import com.jas.erp.tierce.model.SalesRepresentatives;
+import lombok.AllArgsConstructor;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+@Service
+@AllArgsConstructor
+public class SalesRepresentativesImpl implements SalesRepresentativesService {
+
+   private final SalesreprentativesRepo salesreprentativesRepo;
+
+    @Override
+    public SalesRepresentatives create(SalesRepresentativesDTO salesRepresentativesDTO) {
+        SalesRepresentatives sp = new SalesRepresentatives();
+        sp.setCommissionRate(salesRepresentativesDTO.getCommissionRate());
+        sp.setDescription(salesRepresentativesDTO.getDescription());
+        sp.setIdcard_file(salesRepresentativesDTO.getIdcard_file());
+        sp.setReference(generateref());
+        sp.setStatuts(salesRepresentativesDTO.getStatuts());
+        return salesreprentativesRepo.save(sp);
+    }
+
+    @Override
+    public SalesRepresentatives update(SalesRepresentativesDTO salesRepresentativesDTO) {
+        SalesRepresentatives sp = new SalesRepresentatives();
+        sp.setId(salesRepresentativesDTO.getId());
+        sp.setCommissionRate(salesRepresentativesDTO.getCommissionRate());
+        sp.setDescription(salesRepresentativesDTO.getDescription());
+        sp.setIdcard_file(salesRepresentativesDTO.getIdcard_file());
+        sp.setReference(generateref());
+        sp.setStatuts(salesRepresentativesDTO.getStatuts());
+        return salesreprentativesRepo.save(sp);
+    }
+
+    @Override
+    public void delete(long id) {salesreprentativesRepo.deleteById(id);}
+
+    @Override
+    public List<SalesRepresentatives> liste() {return salesreprentativesRepo.findAll();}
+
+    public int generateref(){
+        int last = salesreprentativesRepo.lastId() + 1;
+        String reference = String.format("%05d", last);
+        return Integer.parseInt(reference);
+    }
+}

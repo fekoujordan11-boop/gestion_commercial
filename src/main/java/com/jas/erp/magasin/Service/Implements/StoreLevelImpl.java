@@ -24,6 +24,8 @@ import javax.persistence.EntityNotFoundException;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.math.BigInteger;
+import java.text.SimpleDateFormat;
+import java.util.Date;
 import java.util.List;
 import java.util.Random;
 
@@ -51,24 +53,12 @@ public class StoreLevelImpl implements StoreLevelService {
         return storeLevelRepository.save(level);
     }
 
-    public int generateId(){
-
-        Random rand = new Random();
-        int rnum = rand.nextInt(100);
-        String snum = String.valueOf(rnum);
-        BigInteger cg = new BigInteger(snum);
-        String cd;
-        cd = cg.toString();
-
-        return Integer.parseInt(cd);
-    }
-
     @Override
     public StoreLevel updatestorelvl(StoreLevelDTO storeLevelDTO) {
         StoreLevel level = new StoreLevel();
 
         level.setStl_id(storeLevelDTO.getStl_id());
-        level.setStl_code(storeLevelDTO.getStl_code());
+        level.setStl_code(generateId());
         level.setStl_nombre(storeLevelDTO.getStl_nombre());
         level.setStl_description(storeLevelDTO.getStl_description());
         StoreColumn col = storeColumnRepository.findById(storeLevelDTO.getStoreColumn()).orElseThrow(EntityNotFoundException::new);
@@ -143,5 +133,11 @@ public class StoreLevelImpl implements StoreLevelService {
         document.add(tables);
         document.close();
         return "edition faite avec succes";
+    }
+
+    public int generateId(){
+        int last = storeColumnRepository.lastId() + 1;
+        String reference = String.format("%05d", last);
+        return Integer.parseInt(reference+"-"+new SimpleDateFormat("yyyyMMdd").format(new Date()));
     }
 }

@@ -21,6 +21,7 @@ public class Magasin {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int str_id;
+    @Column(updatable = false)
     private String str_code;
     private String str_nom;
     private String str_manager;
