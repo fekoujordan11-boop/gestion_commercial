@@ -13,5 +13,5 @@ import java.util.Date;
 public interface SalesreprentativesRepo extends JpaRepository<SalesRepresentatives,Long> {
 
     @Query("SELECT MAX(sp.id) FROM SalesRepresentatives sp")
-    int lastId();
+    Long lastId();
 }

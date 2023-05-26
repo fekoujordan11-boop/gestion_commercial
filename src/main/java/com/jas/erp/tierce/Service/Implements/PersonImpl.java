@@ -3,6 +3,7 @@ package com.jas.erp.tierce.Service.Implements;
 import com.jas.erp.tierce.DTO.LocationDTO;
 import com.jas.erp.tierce.DTO.PersonDTO;
 import com.jas.erp.tierce.Repository.Personrepo;
+import com.jas.erp.tierce.Service.LocationService;
 import com.jas.erp.tierce.Service.PersonService;
 import com.jas.erp.tierce.model.Location;
 import com.jas.erp.tierce.model.Person;
@@ -17,6 +18,7 @@ import java.util.List;
 public class PersonImpl implements PersonService {
 
     private final Personrepo personrepo;
+    private final LocationService locationService;
 
     @Override
     public Person create(PersonDTO personDTO) {
@@ -24,7 +26,7 @@ public class PersonImpl implements PersonService {
         pers.setBankAccountNumber(personDTO.getBankAccountNumber());
         pers.setBankName(personDTO.getBankName());
         pers.setCon_email(personDTO.getCon_email());
-        pers.setCon_fixedPhonenumber(personDTO.getCon_fixedPhonenumber());
+        pers.setCon_fixedPhoneNumber(personDTO.getCon_fixedPhoneNumber());
         pers.setCon_mobilePhoneNumber(personDTO.getCon_mobilePhoneNumber());
         pers.setCon_mobilePhoneNumber2(personDTO.getCon_mobilePhoneNumber2());
         pers.setProfessionnalEmail(personDTO.getProfessionnalEmail());
@@ -37,18 +39,12 @@ public class PersonImpl implements PersonService {
         pers.setStatuts(personDTO.getStatuts());
 
         List<Location> adress = new ArrayList<>();
-        for (LocationDTO loc : personDTO.getAdress()){
-            Location lo = new Location();
-            lo.setAdress(loc.getAdress());
-            lo.setCity(loc.getCity());
-            lo.setPhoneindicator(loc.getPhoneindicator());
-            lo.setPostalcode(loc.getPostalcode());
-            lo.setGeographicalArea(loc.getGeographicalArea());
-            lo.setStatuts(loc.getStatuts());
+        for (LocationDTO loc : personDTO.getAdres()){
+            Location lo = locationService.create(loc);
             lo.setUser_id(pers);
-                adress.add(lo);
+            adress.add(lo);
         }
-        pers.setAdress(adress);
+        pers.setAdres(adress);
         return personrepo.save(pers);
     }
 
@@ -59,7 +55,7 @@ public class PersonImpl implements PersonService {
         pers.setBankAccountNumber(personDTO.getBankAccountNumber());
         pers.setBankName(personDTO.getBankName());
         pers.setCon_email(personDTO.getCon_email());
-        pers.setCon_fixedPhonenumber(personDTO.getCon_fixedPhonenumber());
+        pers.setCon_fixedPhoneNumber(personDTO.getCon_fixedPhoneNumber());
         pers.setCon_mobilePhoneNumber(personDTO.getCon_mobilePhoneNumber());
         pers.setCon_mobilePhoneNumber2(personDTO.getCon_mobilePhoneNumber2());
         pers.setProfessionnalEmail(personDTO.getProfessionnalEmail());
@@ -72,7 +68,7 @@ public class PersonImpl implements PersonService {
         pers.setStatuts(personDTO.getStatuts());
 
         List<Location> adress = new ArrayList<>();
-        for (LocationDTO loc : personDTO.getAdress()){
+        for (LocationDTO loc : personDTO.getAdres()){
             Location lo = new Location();
             lo.setId(loc.getId());
             lo.setAdress(loc.getAdress());
@@ -84,7 +80,7 @@ public class PersonImpl implements PersonService {
             lo.setUser_id(pers);
             adress.add(lo);
         }
-        pers.setAdress(adress);
+        pers.setAdres(adress);
         return personrepo.save(pers);
     }
 

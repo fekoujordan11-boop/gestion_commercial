@@ -2,6 +2,7 @@ package com.jas.erp.tierce.Controller;
 
 import com.jas.erp.tierce.DTO.CustomerDTO;
 import com.jas.erp.tierce.DTO.EmployeeDTO;
+import com.jas.erp.tierce.DTO.MoralPersonDTO;
 import com.jas.erp.tierce.Service.CustomerService;
 import com.jas.erp.tierce.Service.MoralPersonService;
 import com.jas.erp.tierce.model.Contract;
@@ -23,13 +24,13 @@ public class CustomerController {
     public void delete(@PathVariable long id){customerService.delete(id);}
 
     @PostMapping("/create")
-    public ResponseEntity<Customer> create(@RequestBody CustomerDTO customerDTO){
-        return new ResponseEntity<>(customerService.create(customerDTO), HttpStatus.CREATED);
+    public ResponseEntity<Customer> create(@RequestBody CustomerDTO customerDTO, MoralPersonDTO moralPersonDTO){
+        return new ResponseEntity<>(customerService.create(customerDTO,moralPersonDTO),HttpStatus.CREATED);
     }
 
     @PutMapping("/update")
-    public ResponseEntity<Customer> update(@RequestBody CustomerDTO customerDTO){
-        return new ResponseEntity<>(customerService.update(customerDTO), HttpStatus.CREATED);
+    public ResponseEntity<Customer> update(@RequestBody CustomerDTO customerDTO,  MoralPersonDTO moralPersonDTO){
+        return new ResponseEntity<>(customerService.update(customerDTO,moralPersonDTO), HttpStatus.CREATED);
     }
 
 }

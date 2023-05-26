@@ -6,13 +6,14 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import javax.persistence.*;
+import java.io.Serializable;
 
 
 @Entity
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-public class Customer {
+public class Customer{
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -20,7 +21,7 @@ public class Customer {
     private Boolean isdefault;
     private Statuts statut;
     @OneToOne
-    @JoinColumn( name="mp_id" )
+    @JoinColumn( name="moralperson_id" )
     private MoralPerson moral_person;
 
 

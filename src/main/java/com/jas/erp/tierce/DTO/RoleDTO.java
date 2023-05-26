@@ -13,5 +13,5 @@ public class RoleDTO {
     private long id ;
     private Roles role;
     private long role_id;
-    private long person;
+    private PersonDTO person;
 }

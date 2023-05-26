@@ -23,7 +23,7 @@ public class Supplier {
     private Boolean isdefault;
     private Statuts statut;
     @OneToOne
-    @JoinColumn( name="mp_id" )
+    @JoinColumn( name="moralperson_id" )
     private MoralPerson moral_person;
 
 }

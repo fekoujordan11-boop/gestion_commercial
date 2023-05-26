@@ -12,6 +12,7 @@ import org.hibernate.annotations.UpdateTimestamp;
 import org.springframework.data.annotation.CreatedDate;
 
 import javax.persistence.*;
+import java.io.Serializable;
 import java.util.Date;
 
 @Entity
@@ -24,18 +25,18 @@ public class MoralPerson {
     @Column(nullable = false)
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long id;
-    private String taxpayernumber;
+    private String taxPayerNumber;
     private String acronym;
     @CreationTimestamp
     @Temporal(TemporalType.DATE)
     @Column(updatable = false)
-    private Date creatuionDate;
+    private Date creationDate;
     @UpdateTimestamp
     @Temporal(TemporalType.DATE)
-    private Date lastupdateDate;
+    private Date lastUpdateDate;
     private String logo;
     private String NUI;
-    private String traderegister;
+    private String tradeRegister;
     private double tva;
     private String website;
     private String  description;

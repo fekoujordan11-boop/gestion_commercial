@@ -45,8 +45,13 @@ public class SalesRepresentativesImpl implements SalesRepresentativesService {
     public List<SalesRepresentatives> liste() {return salesreprentativesRepo.findAll();}
 
     public int generateref(){
-        int last = salesreprentativesRepo.lastId() + 1;
-        String reference = String.format("%05d", last);
+        long lastId;
+        if (salesreprentativesRepo.lastId() == null) {
+            lastId = 1;
+        } else {
+            lastId = salesreprentativesRepo.lastId() +1;
+        }
+        String reference = String.format("%05d", lastId);
         return Integer.parseInt(reference);
     }
 }

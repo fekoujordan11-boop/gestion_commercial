@@ -1,5 +1,6 @@
 package com.jas.erp.tierce.model;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import com.jas.erp.tierce.Enums.GeographicalArea;
 import com.jas.erp.tierce.Enums.Statuts;
 import lombok.AllArgsConstructor;
@@ -24,6 +25,8 @@ public class Location {
     private String postalcode;
     private GeographicalArea geographicalArea;
     private Statuts statuts;
-    @ManyToOne @JoinColumn(name="u_id", nullable=false)
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "person_id",referencedColumnName = "id")
+    @JsonBackReference
     private Person user_id;
 }
