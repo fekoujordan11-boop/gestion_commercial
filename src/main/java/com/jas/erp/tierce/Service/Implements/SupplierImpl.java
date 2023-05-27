@@ -21,24 +21,24 @@ public class SupplierImpl implements SupplierService {
     private final SupplierRepo supplierRepo;
 
     @Override
-    public Supplier create(SupplierDTO supplierDTO, MoralPersonDTO moralPersonDTO) {
+    public Supplier create(SupplierDTO supplierDTO) {
 
         Supplier sp = new Supplier();
         sp.setIsdefault(supplierDTO.getIsdefault());
         sp.setStatut(supplierDTO.getStatuts());
-        MoralPerson mp = mpservice.create(moralPersonDTO);
+        MoralPerson mp = mpservice.create(supplierDTO.getMoral_person());
         sp.setMoral_person(mp);
         return supplierRepo.save(sp);
     }
 
     @Override
-    public Supplier update(SupplierDTO supplierDTO,MoralPersonDTO moralPersonDTO) {
+    public Supplier update(SupplierDTO supplierDTO) {
 
         Supplier sp = new Supplier();
-        sp.setId(moralPersonDTO.getId());
+        sp.setId(supplierDTO.getId());
         sp.setIsdefault(supplierDTO.getIsdefault());
         sp.setStatut(supplierDTO.getStatuts());
-        MoralPerson mp = mpservice.update(moralPersonDTO);
+        MoralPerson mp = mpservice.update(supplierDTO.getMoral_person());
         sp.setMoral_person(mp);
         return supplierRepo.save(sp);
     }

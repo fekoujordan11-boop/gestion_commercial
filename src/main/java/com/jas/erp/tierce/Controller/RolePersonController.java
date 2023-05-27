@@ -20,8 +20,8 @@ public class RolePersonController {
     private final RoleService roleService;
 
     @PostMapping("/create")
-    public ResponseEntity<RolePerson> create(@RequestBody RoleDTO roleDTO, PersonDTO personDTO){
-        return new ResponseEntity<>(roleService.create(roleDTO,personDTO), HttpStatus.CREATED);
+    public ResponseEntity<RolePerson> create(@RequestBody RoleDTO roleDTO){
+        return new ResponseEntity<>(roleService.create(roleDTO), HttpStatus.CREATED);
     }
 
 }

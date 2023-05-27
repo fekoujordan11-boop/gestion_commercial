@@ -19,6 +19,12 @@ public class RolePerson {
     @OneToOne
     @JoinColumn( name="person_id" )
     private Person  person;
+     @OneToOne
+    @JoinColumn( name="employe_id" )
+    private Employee job;
+     @OneToOne
+    @JoinColumn( name="sales_id" )
+    private SalesRepresentatives  sales;
     private Roles role;
     private long role_id;
 

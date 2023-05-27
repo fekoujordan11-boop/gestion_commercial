@@ -1,5 +1,6 @@
 package com.jas.erp.tierce.Controller;
 
+import com.jas.erp.tierce.DTO.CustomerDTO;
 import com.jas.erp.tierce.DTO.MoralPersonDTO;
 import com.jas.erp.tierce.Service.MoralPersonService;
 import com.jas.erp.tierce.model.MoralPerson;
@@ -26,6 +27,7 @@ public class MoralPersonController {
     public ResponseEntity<MoralPerson> create(@RequestBody MoralPersonDTO moralPersonDTO){
         return new ResponseEntity<>(moralPersonService.create(moralPersonDTO), HttpStatus.CREATED);
     }
+
     @PutMapping("/update")
      public ResponseEntity<MoralPerson> update(@RequestBody MoralPersonDTO moralPersonDTO){
         return new ResponseEntity<>(moralPersonService.update(moralPersonDTO), HttpStatus.CREATED);

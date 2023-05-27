@@ -22,7 +22,7 @@ public class Supplier {
     private long id ;
     private Boolean isdefault;
     private Statuts statut;
-    @OneToOne
+    @OneToOne(cascade = CascadeType.ALL)
     @JoinColumn( name="moralperson_id" )
     private MoralPerson moral_person;
 

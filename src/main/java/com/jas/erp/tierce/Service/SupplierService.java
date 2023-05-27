@@ -6,6 +6,6 @@ import com.jas.erp.tierce.model.Supplier;
 
 public interface SupplierService {
 
-    Supplier create(SupplierDTO supplierDTO, MoralPersonDTO moralPersonDTO);
-    Supplier update(SupplierDTO supplierDTO,MoralPersonDTO moralPersonDTO);
+    Supplier create(SupplierDTO supplierDTO);
+    Supplier update(SupplierDTO supplierDTO);
 }

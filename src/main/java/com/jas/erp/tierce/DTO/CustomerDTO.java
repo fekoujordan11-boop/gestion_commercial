@@ -14,5 +14,5 @@ public class CustomerDTO {
     private long id ;
     private Boolean isdefault;
     private Statuts statuts;
-//    private MoralPersonDTO moral_person;
+    private MoralPersonDTO moral_person;
 }

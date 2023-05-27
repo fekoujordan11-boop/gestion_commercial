@@ -6,8 +6,8 @@ import com.jas.erp.tierce.model.Customer;
 
 public interface CustomerService {
 
-    Customer create(CustomerDTO customerDTO, MoralPersonDTO moralPersonDTO);
-    Customer update(CustomerDTO customerDTO, MoralPersonDTO moralPersonDTO);
+    Customer create(CustomerDTO customerDTO);
+    Customer update(CustomerDTO customerDTO);
     void delete(long id);
 
 }

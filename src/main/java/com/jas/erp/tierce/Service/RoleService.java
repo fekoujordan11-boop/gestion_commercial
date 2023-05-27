@@ -6,5 +6,5 @@ import com.jas.erp.tierce.DTO.RoleDTO;
 import com.jas.erp.tierce.model.RolePerson;
 
 public interface RoleService {
-    RolePerson create(RoleDTO roleDTO, PersonDTO personDTO);
+    RolePerson create(RoleDTO roleDTO);
 }

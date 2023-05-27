@@ -44,7 +44,7 @@ public class SalesRepresentativesImpl implements SalesRepresentativesService {
     @Override
     public List<SalesRepresentatives> liste() {return salesreprentativesRepo.findAll();}
 
-    public int generateref(){
+    public Integer generateref(){
         long lastId;
         if (salesreprentativesRepo.lastId() == null) {
             lastId = 1;
@@ -52,6 +52,6 @@ public class SalesRepresentativesImpl implements SalesRepresentativesService {
             lastId = salesreprentativesRepo.lastId() +1;
         }
         String reference = String.format("%05d", lastId);
-        return Integer.parseInt(reference);
+        return Integer.valueOf(reference);
     }
 }

@@ -45,5 +45,4 @@ public class MoralPerson {
     private CompanyCategory companyCategory;
     private CompanyType companyType;
     private Statuts statuts;
-
 }

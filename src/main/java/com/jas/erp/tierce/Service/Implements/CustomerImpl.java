@@ -18,28 +18,26 @@ public class CustomerImpl implements CustomerService {
 
     private final CustomerRepo customerRepo;
     private final MoralPersonService mpservice;
-    private final MoralPersonRepo mpRepo;
-
 
     @Override
-    public Customer create(CustomerDTO customerDTO, MoralPersonDTO moralPersonDTO) {
+    public Customer create(CustomerDTO customerDTO) {
 
         Customer cus = new Customer();
         cus.setIsdefault(customerDTO.getIsdefault());
         cus.setStatut(customerDTO.getStatuts());
-        MoralPerson mp = new MoralPerson();
+        MoralPerson mp = mpservice.create(customerDTO.getMoral_person());
         cus.setMoral_person(mp);
         return customerRepo.saveAndFlush(cus);
 
     }
 
     @Override
-    public Customer update(CustomerDTO customerDTO, MoralPersonDTO moralPersonDTO) {
+    public Customer update(CustomerDTO customerDTO) {
         Customer cus = new Customer();
         cus.setId(customerDTO.getId());
         cus.setIsdefault(customerDTO.getIsdefault());
         cus.setStatut(customerDTO.getStatuts());
-        MoralPerson mp = mpservice.update(moralPersonDTO);
+        MoralPerson mp = mpservice.update(customerDTO.getMoral_person());
         cus.setMoral_person(mp);
         return customerRepo.save(cus);
     }
