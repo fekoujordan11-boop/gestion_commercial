@@ -35,17 +35,17 @@ public class CommandeDetailsController {
     @GetMapping("/search")
     public List<CommandeDetails> search(
             @RequestParam(value = "reference", required = false) String ood_reference,
-            @RequestParam(value = "productname", required = false) String ood_productdesignation) {
+            @RequestParam(value = "productName", required = false) String ood_productDesignation) {
         Specification<CommandeDetails> specification = Specification.
                 where(CommandeDetailsSpec.hasReference(ood_reference).
-                        or(CommandeDetailsSpec.hasProductName(ood_productdesignation)));
+                        or(CommandeDetailsSpec.hasProductName(ood_productDesignation)));
         return commandeDetailsRepository.findAll(specification);
     }
 
     @GetMapping("/print")
-    public String printpdf(HttpServletResponse response) throws IOException {
+    public String printPdf(HttpServletResponse response) throws IOException {
         response.setContentType("application/pdf");
-        return commandeDetailsService.printpdf(response);
+        return commandeDetailsService.printPdf(response);
     }
 
     @PostMapping("create")

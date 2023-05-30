@@ -20,14 +20,15 @@ public class LocationImpl implements LocationService {
     @Override
     public Location create(LocationDTO locationDTO) {
         Location lo = new Location();
-        lo.setAdress(locationDTO.getAdress());
+        lo.setAddress(locationDTO.getAddress());
         lo.setCity(locationDTO.getCity());
-        lo.setPhoneindicator(locationDTO.getPhoneindicator());
-        lo.setPostalcode(locationDTO.getPostalcode());
+        lo.setCountry(locationDTO.getCountry());
+        lo.setPhoneIndicator(locationDTO.getPhoneIndicator());
+        lo.setPostalCode(locationDTO.getPostcode());
         lo.setGeographicalArea(locationDTO.getGeographicalArea());
         lo.setStatuts(locationDTO.getStatuts());
-//        Person per = personrepo.findById(locationDTO.getUser_id()).orElseThrow(EntityNotFoundException::new);
-//        lo.setUser_id(per);
+        Person per = personrepo.findById(locationDTO.getUser_id()).orElseThrow(EntityNotFoundException::new);
+        lo.setUser_id(per);
         return locationRepo.save(lo);
     }
 }

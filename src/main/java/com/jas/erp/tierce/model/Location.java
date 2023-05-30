@@ -18,11 +18,11 @@ public class Location {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private  long id;
-    private String adress;
+    private String address;
     private String city;
     private String country;
-    private int phoneindicator;
-    private String postalcode;
+    private int phoneIndicator;
+    private String postalCode;
     private GeographicalArea geographicalArea;
     private Statuts statuts;
     @ManyToOne(fetch = FetchType.LAZY)

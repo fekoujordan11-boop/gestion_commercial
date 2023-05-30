@@ -21,11 +21,11 @@ public class EmployeeImpl implements EmployeeService {
         Employee em = new Employee();
         em.setBirthday(employeeDTO.getBirthday());
         em.setFunction(employeeDTO.getFunction());
-        em.setMonthsalary(employeeDTO.getMonthsalary());
-        em.setNetsalary(employeeDTO.getNetsalary());
-        em.setQualite(employeeDTO.getQualite());
+        em.setMonthSalary(employeeDTO.getMonthSalary());
+        em.setNetSalary(employeeDTO.getNetSalary());
+        em.setQualité(employeeDTO.getQualite());
         em.setService(employeeDTO.getService());
-        em.setSocialnumber(employeeDTO.getSocialnumber());
+        em.setSocialNumber(employeeDTO.getSocialNumber());
 
         return employeeRepo.save(em);
     }
@@ -38,11 +38,11 @@ public class EmployeeImpl implements EmployeeService {
         em.setId(employeeDTO.getId());
         em.setBirthday(employeeDTO.getBirthday());
         em.setFunction(employeeDTO.getFunction());
-        em.setMonthsalary(employeeDTO.getMonthsalary());
-        em.setNetsalary(employeeDTO.getNetsalary());
-        em.setQualite(employeeDTO.getQualite());
+        em.setMonthSalary(employeeDTO.getMonthSalary());
+        em.setNetSalary(employeeDTO.getNetSalary());
+        em.setQualité(employeeDTO.getQualite());
         em.setService(employeeDTO.getService());
-        em.setSocialnumber(employeeDTO.getSocialnumber());
+        em.setSocialNumber(employeeDTO.getSocialNumber());
 
         return employeeRepo.save(em);
     }

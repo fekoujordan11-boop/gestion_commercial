@@ -47,15 +47,15 @@ public class LivraisonDetailsImpl implements LivraisonDetailsService {
         Livraison livraison = livraisonRepository.findById(livraisonDetailsDTO.getLivraison()).orElseThrow(EntityNotFoundException::new);
         Product product = productRepo.findById(livraisonDetailsDTO.getProd()).orElseThrow(EntityNotFoundException::new);
 
-            ld.setDld_productdesignation(product.getDesignation());
-            ld.setDld_productreference(product.getReference());
-            for (CommandeDetails cmd : livraison.getCommande().getCommandedetails()){
+            ld.setDld_productDesignation(product.getDesignation());
+            ld.setDld_productReference(product.getReference());
+            for (CommandeDetails cmd : livraison.getCommande().getCommandeDetails()){
                 if (livraisonDetailsDTO.getProd() == cmd.getProduct().getPro_id()){
-                    ld.setDld_quantityorder(cmd.getOod_quantity());
+                    ld.setDld_quantityOrder(cmd.getOod_quantity());
                 }
             }
-            ld.setDld_quantitysupply(livraisonDetailsDTO.getDld_quantitysupply());
-            ld.setDld_quantityremain(ld.getDld_quantityorder() - ld.getDld_quantitysupply());
+            ld.setDld_quantitySupply(livraisonDetailsDTO.getDld_quantitatively());
+            ld.setDld_quantityRemain(ld.getDld_quantityOrder() - ld.getDld_quantitySupply());
 //            ld.setDld_unitorder(livraisonDetailsDTO.getDld_unitorder());
 //            ld.setDld_unitsupply(livraisonDetailsDTO.getDld_unitsupply());
             ld.setLivraison(livraison);
@@ -70,15 +70,15 @@ public class LivraisonDetailsImpl implements LivraisonDetailsService {
         LivraisonDetails ld = livraisonDetailsRepository.findById(id).orElseThrow(EntityNotFoundException::new);
         Livraison livraison = livraisonRepository.findById(ide).orElseThrow(EntityNotFoundException::new);
         Product product = productRepo.findById(livraisonDetailsDTO.getProd()).orElseThrow(EntityNotFoundException::new);
-        ld.setDld_productdesignation(product.getDesignation());
-        ld.setDld_productreference(product.getReference());
-        for (CommandeDetails cmd : livraison.getCommande().getCommandedetails()){
+        ld.setDld_productDesignation(product.getDesignation());
+        ld.setDld_productReference(product.getReference());
+        for (CommandeDetails cmd : livraison.getCommande().getCommandeDetails()){
             if (livraisonDetailsDTO.getProd() == cmd.getProduct().getPro_id()){
-                ld.setDld_quantityorder(cmd.getOod_quantity());
+                ld.setDld_quantityOrder(cmd.getOod_quantity());
             }
         }
-        ld.setDld_quantitysupply(livraisonDetailsDTO.getDld_quantitysupply());
-        ld.setDld_quantityremain(ld.getDld_quantityorder() - ld.getDld_quantitysupply());
+        ld.setDld_quantitySupply(livraisonDetailsDTO.getDld_quantitatively());
+        ld.setDld_quantityRemain(ld.getDld_quantityOrder() - ld.getDld_quantitySupply());
 //            ld.setDld_unitorder(livraisonDetailsDTO.getDld_unitorder());
 //            ld.setDld_unitsupply(livraisonDetailsDTO.getDld_unitsupply());
         ld.setLivraison(livraison);
@@ -129,13 +129,13 @@ public class LivraisonDetailsImpl implements LivraisonDetailsService {
 
 
         for (LivraisonDetails ld: Lld){
-            tables.addCell(new Cell().add(ld.getDld_productdesignation()).setTextAlignment(TextAlignment.CENTER));
-            tables.addCell(new Cell().add(String.valueOf(ld.getDld_productreference())).setTextAlignment(TextAlignment.CENTER));
-            tables.addCell(new Cell().add(String.valueOf(ld.getDld_quantityorder())).setTextAlignment(TextAlignment.CENTER));
-            tables.addCell(new Cell().add(String.valueOf(ld.getDld_quantitysupply())).setTextAlignment(TextAlignment.CENTER));
-            tables.addCell(new Cell().add(String.valueOf(ld.getDld_quantityremain())).setTextAlignment(TextAlignment.CENTER));
-            tables.addCell(new Cell().add(ld.getDld_unitorder()).setTextAlignment(TextAlignment.CENTER));
-            tables.addCell(new Cell().add(ld.getDld_unitsupply()).setTextAlignment(TextAlignment.CENTER));
+            tables.addCell(new Cell().add(ld.getDld_productDesignation()).setTextAlignment(TextAlignment.CENTER));
+            tables.addCell(new Cell().add(String.valueOf(ld.getDld_productReference())).setTextAlignment(TextAlignment.CENTER));
+            tables.addCell(new Cell().add(String.valueOf(ld.getDld_quantityOrder())).setTextAlignment(TextAlignment.CENTER));
+            tables.addCell(new Cell().add(String.valueOf(ld.getDld_quantitySupply())).setTextAlignment(TextAlignment.CENTER));
+            tables.addCell(new Cell().add(String.valueOf(ld.getDld_quantityRemain())).setTextAlignment(TextAlignment.CENTER));
+            tables.addCell(new Cell().add(ld.getDld_unitOrder()).setTextAlignment(TextAlignment.CENTER));
+            tables.addCell(new Cell().add(ld.getDld_unitSupply()).setTextAlignment(TextAlignment.CENTER));
         }
 
         Document document = new Document(pdfDocument);

@@ -41,17 +41,17 @@ public class CommandeController {
     @GetMapping("/search")
     public List<Commande> search(@RequestParam(value = "object", required = false) String ord_object,
                                  @RequestParam(value = "reference", required = false) String ord_reference,
-                                 @RequestParam(value = "typeorder", required = false) String ord_typeorder,
-                                 @RequestParam(value = "ordercategory", required = false) Date ord_ordercategory) {
+                                 @RequestParam(value = "TypeOrder", required = false) String ord_TypeOrder,
+                                 @RequestParam(value = "OrderCategory", required = false) String ord_OrderCategory) {
         Specification<Commande> specification = Specification.where(CommandeSpec.hasObject(ord_object).
                 or(CommandeSpec.hasReference(ord_reference)).
-                or(CommandeSpec.hasTypeOrder(ord_typeorder)).
-                or(CommandeSpec.hasOrderCategory( ord_ordercategory)));
+                or(CommandeSpec.hasTypeOrder(ord_TypeOrder)).
+                or(CommandeSpec.hasOrderCategory(ord_OrderCategory)));
         return commandeRepository.findAll(specification);
     }
 
     @GetMapping("/print/{id}")
-    public String printpdf(HttpServletResponse response, @PathVariable int id) throws IOException {
+    public String printPdf(HttpServletResponse response, @PathVariable int id) throws IOException {
         response.setContentType("application/pdf");
         return commandeService.printpdf(response, id);
     }

@@ -19,11 +19,11 @@ public class Employee {
     private long id;
     private Date birthday;
     private String function;
-    private double monthsalary;
-    private double netsalary;
-    private String qualite;
+    private double monthSalary;
+    private double netSalary;
+    private String qualité;
     private String service;
-    private String socialnumber;
+    private String socialNumber;
     private Statuts statuts;
 
 }

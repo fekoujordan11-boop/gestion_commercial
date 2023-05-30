@@ -52,30 +52,30 @@ public class FactureImpl implements FactureService {
 
         List<Reglement> paie = new ArrayList<>();
 
-        facture.setInv_typeinvoice(commande.getOrd_typeorder());
-        facture.setInv_customerref(String.valueOf(commande.getOrd_idcustomer()));
-        facture.setInv_typeorder(commande.getOrd_typeorder());
+        facture.setInv_TypeInvoice(commande.getOrd_TypeOrder());
+        facture.setInv_CustomerRef(String.valueOf(commande.getOrd_IdCustomer()));
+        facture.setInv_TypeOrder(commande.getOrd_TypeOrder());
         facture.setInv_reference(generateInvoiceNumber());
-        facture.setInv_supplierref(String.valueOf(commande.getOrd_idsupplier()));
-        facture.setInv_validationdate(LocalDate.now().plusDays(30));
+        facture.setInv_SupplierRef(String.valueOf(commande.getOrd_IdSupplier()));
+        facture.setInv_ValidationDate(LocalDate.now().plusDays(30));
         facture.setStatut(Statut.ON_HOLD);
 
         for (Reglement paies : paie){
-            if (paies.getPay_amount() < commande.getOrd_totaltaxe()){
-                facture.setInv_advanceamount(paies.getPay_amount());
-                facture.setInv_remainingamount(commande.getOrd_totaltaxe() - facture.getInv_advanceamount());
-                facture.setInv_lastreceiptcost(facture.getInv_advanceamount());
-                facture.setInv_totalamount(facture.getInv_advanceamount());
+            if (paies.getPay_amount() < commande.getOrd_TotalTAxe()){
+                facture.setInv_AdvanceAmount(paies.getPay_amount());
+                facture.setInv_RemainingAmount(commande.getOrd_TotalTAxe() - facture.getInv_AdvanceAmount());
+                facture.setInv_LastReceiptCost(facture.getInv_AdvanceAmount());
+                facture.setInv_TotalAmount(facture.getInv_AdvanceAmount());
             }
-            if (paies.getPay_amount() == commande.getOrd_totaltaxe()){
-                facture.setInv_validationdate(LocalDate.now());
-                facture.setInv_totalamount(paies.getPay_amount());
+            if (paies.getPay_amount() == commande.getOrd_TotalTAxe()){
+                facture.setInv_ValidationDate(LocalDate.now());
+                facture.setInv_TotalAmount(paies.getPay_amount());
             }
         }
 
-        facture.setInv_totalamountletter(commande.getOrd_totalamountletter());
-        facture.setInv_paymentdeadline(LocalDate.now().plusDays(30));
-        facture.setInv_pretaxttotal(commande.getOrd_pretaxamount());
+        facture.setInv_TotalAmountLetter(commande.getOrd_TotalAmountLetter());
+        facture.setInv_PaymentDeadline(LocalDate.now().plusDays(30));
+        facture.setInv_PreTAxtTotal(commande.getOrd_PreTAxAmount());
         return factureRepository.save(facture);
     }
 
@@ -127,7 +127,7 @@ public class FactureImpl implements FactureService {
         tables.addCell(new Cell().add("Invoice N°").setBorder(Border.NO_BORDER).setBold().setTextAlignment(TextAlignment.CENTER));
         tables.addCell(new Cell().add(facture.getInv_reference()).setBorder(Border.NO_BORDER).setTextAlignment(TextAlignment.CENTER));
         tables.addCell(new Cell().add("Invoice Date").setBorder(Border.NO_BORDER).setTextAlignment(TextAlignment.CENTER).setBold());
-        tables.addCell(new Cell().add(String.valueOf(facture.getInv_registereddate())).setBorder(Border.NO_BORDER).setTextAlignment(TextAlignment.CENTER));
+        tables.addCell(new Cell().add(String.valueOf(facture.getInv_RegisteredDate())).setBorder(Border.NO_BORDER).setTextAlignment(TextAlignment.CENTER));
         tables.addCell(new Cell().add("N° Commande").setBorder(Border.NO_BORDER).setBold().setTextAlignment(TextAlignment.CENTER));
         tables.addCell(new Cell().add(facture.getCommande().getOrd_reference()).setBorder(Border.NO_BORDER).setTextAlignment(TextAlignment.CENTER));
 
@@ -167,15 +167,15 @@ public class FactureImpl implements FactureService {
         threecol.addCell(new Cell().add("TVA(%)").setBold().setFontColor(Color.WHITE).setTextAlignment(TextAlignment.CENTER).setBorder(Border.NO_BORDER).setBackgroundColor(Color.BLACK, 0.7f));
         threecol.addCell(new Cell().add("TTC").setBold().setFontColor(Color.WHITE).setTextAlignment(TextAlignment.CENTER).setBorder(Border.NO_BORDER).setBackgroundColor(Color.BLACK, 0.7f));
         NumberFormat numberFormat = NumberFormat.getNumberInstance(Locale.UK);
-        for (CommandeDetails commandeDetails : facture.getCommande().getCommandedetails()){
-            threecol.addCell(new Cell().add(commandeDetails.getOod_productdesignation()).setTextAlignment(TextAlignment.CENTER));
+        for (CommandeDetails commandeDetails : facture.getCommande().getCommandeDetails()){
+            threecol.addCell(new Cell().add(commandeDetails.getOod_productDesignation()).setTextAlignment(TextAlignment.CENTER));
             threecol.addCell(new Cell().add(String.valueOf(numberFormat.format(commandeDetails.getOod_quantity()))).setTextAlignment(TextAlignment.CENTER));
             threecol.addCell(new Cell().add(commandeDetails.getProduct().getUnit().getSymbol()).setTextAlignment(TextAlignment.CENTER));
-            threecol.addCell(new Cell().add(String.valueOf(numberFormat.format(commandeDetails.getOod_unitprice()))).setTextAlignment(TextAlignment.CENTER));
-            threecol.addCell(new Cell().add(String.valueOf(numberFormat.format(commandeDetails.getOod_pretaxtotal()))).setTextAlignment(TextAlignment.CENTER));
-            threecol.addCell(new Cell().add(String.valueOf(numberFormat.format(commandeDetails.getOod_incometaxe()))).setTextAlignment(TextAlignment.CENTER));
-            threecol.addCell(new Cell().add(String.valueOf(numberFormat.format(commandeDetails.getOod_valueaddtaxe()))).setTextAlignment(TextAlignment.CENTER));
-            threecol.addCell(new Cell().add(String.valueOf(numberFormat.format(commandeDetails.getOod_totalprice()))).setTextAlignment(TextAlignment.CENTER));
+            threecol.addCell(new Cell().add(String.valueOf(numberFormat.format(commandeDetails.getOod_unitPrice()))).setTextAlignment(TextAlignment.CENTER));
+            threecol.addCell(new Cell().add(String.valueOf(numberFormat.format(commandeDetails.getOod_pretaxTotal()))).setTextAlignment(TextAlignment.CENTER));
+            threecol.addCell(new Cell().add(String.valueOf(numberFormat.format(commandeDetails.getOod_incomeTAxe()))).setTextAlignment(TextAlignment.CENTER));
+            threecol.addCell(new Cell().add(String.valueOf(numberFormat.format(commandeDetails.getOod_valueAddTAxe()))).setTextAlignment(TextAlignment.CENTER));
+            threecol.addCell(new Cell().add(String.valueOf(numberFormat.format(commandeDetails.getOod_TotalPrice()))).setTextAlignment(TextAlignment.CENTER));
         }
 
         float bilan[] = {110,110};
@@ -183,19 +183,19 @@ public class FactureImpl implements FactureService {
         bil.setHorizontalAlignment(HorizontalAlignment.RIGHT);
         bil.setMarginTop(4f);
         bil.addCell(new Cell().add("Hors Taxe").setBold().setFontColor(Color.WHITE).setTextAlignment(TextAlignment.CENTER).setBorder(Border.NO_BORDER).setBackgroundColor(Color.BLACK, 0.7f));
-        bil.addCell(new Cell().add(String.valueOf(numberFormat.format(facture.getCommande().getOrd_pretaxamount()))).setTextAlignment(TextAlignment.CENTER));
+        bil.addCell(new Cell().add(String.valueOf(numberFormat.format(facture.getCommande().getOrd_PreTAxAmount()))).setTextAlignment(TextAlignment.CENTER));
         bil.addCell(new Cell().add("Total IR").setBold().setFontColor(Color.WHITE).setTextAlignment(TextAlignment.CENTER).setBorder(Border.NO_BORDER).setBackgroundColor(Color.BLACK, 0.7f));
-        bil.addCell(new Cell().add(String.valueOf(numberFormat.format(facture.getCommande().getOrd_totalincome()))).setTextAlignment(TextAlignment.CENTER));
+        bil.addCell(new Cell().add(String.valueOf(numberFormat.format(facture.getCommande().getOrd_TotalIncome()))).setTextAlignment(TextAlignment.CENTER));
         bil.addCell(new Cell().add("TVA").setBold().setFontColor(Color.WHITE).setTextAlignment(TextAlignment.CENTER).setBorder(Border.NO_BORDER).setBackgroundColor(Color.BLACK, 0.7f));
-        bil.addCell(new Cell().add(String.valueOf(numberFormat.format(facture.getCommande().getOrd_totaladdtaxe()))).setTextAlignment(TextAlignment.CENTER));
+        bil.addCell(new Cell().add(String.valueOf(numberFormat.format(facture.getCommande().getOrd_TotalAddTAxe()))).setTextAlignment(TextAlignment.CENTER));
         bil.addCell(new Cell().add("Net à payer").setBold().setFontColor(Color.WHITE).setTextAlignment(TextAlignment.CENTER).setBorder(Border.NO_BORDER).setBackgroundColor(Color.BLACK, 0.7f));
-        bil.addCell(new Cell().add(String.valueOf(numberFormat.format(facture.getCommande().getOrd_totaltaxe()))).setTextAlignment(TextAlignment.CENTER));
+        bil.addCell(new Cell().add(String.valueOf(numberFormat.format(facture.getCommande().getOrd_TotalTAxe()))).setTextAlignment(TextAlignment.CENTER));
 
 
         float wordletter[]={300,300};
         Table letter = new Table(wordletter);
         letter.addCell(new Cell().add("Arrêtée la presente facture a la somme de:").setBorder(Border.NO_BORDER).setBold().setUnderline());
-        letter.addCell(new Cell().add(facture.getInv_totalamountletter()).setBorder(Border.NO_BORDER).setItalic());
+        letter.addCell(new Cell().add(facture.getInv_TotalAmountLetter()).setBorder(Border.NO_BORDER).setItalic());
 
         Paragraph merci = new Paragraph("****** Nous vous remercions de votre confiance ******").setTextAlignment(TextAlignment.CENTER).setBold();
 

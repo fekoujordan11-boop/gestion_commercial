@@ -20,8 +20,8 @@ public class SalesRepresentativesImpl implements SalesRepresentativesService {
         SalesRepresentatives sp = new SalesRepresentatives();
         sp.setCommissionRate(salesRepresentativesDTO.getCommissionRate());
         sp.setDescription(salesRepresentativesDTO.getDescription());
-        sp.setIdcard_file(salesRepresentativesDTO.getIdcard_file());
-        sp.setReference(generateref());
+        sp.setIdCard_file(salesRepresentativesDTO.getSdcard_file());
+        sp.setReference(generateRef());
         sp.setStatuts(salesRepresentativesDTO.getStatuts());
         return salesreprentativesRepo.save(sp);
     }
@@ -32,8 +32,8 @@ public class SalesRepresentativesImpl implements SalesRepresentativesService {
         sp.setId(salesRepresentativesDTO.getId());
         sp.setCommissionRate(salesRepresentativesDTO.getCommissionRate());
         sp.setDescription(salesRepresentativesDTO.getDescription());
-        sp.setIdcard_file(salesRepresentativesDTO.getIdcard_file());
-        sp.setReference(generateref());
+        sp.setIdCard_file(salesRepresentativesDTO.getSdcard_file());
+        sp.setReference(generateRef());
         sp.setStatuts(salesRepresentativesDTO.getStatuts());
         return salesreprentativesRepo.save(sp);
     }
@@ -44,7 +44,7 @@ public class SalesRepresentativesImpl implements SalesRepresentativesService {
     @Override
     public List<SalesRepresentatives> liste() {return salesreprentativesRepo.findAll();}
 
-    public Integer generateref(){
+    public String generateRef(){
         long lastId;
         if (salesreprentativesRepo.lastId() == null) {
             lastId = 1;
@@ -52,6 +52,6 @@ public class SalesRepresentativesImpl implements SalesRepresentativesService {
             lastId = salesreprentativesRepo.lastId() +1;
         }
         String reference = String.format("%05d", lastId);
-        return Integer.valueOf(reference);
+        return reference;
     }
 }

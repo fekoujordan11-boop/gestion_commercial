@@ -20,8 +20,8 @@ public class Supplier {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long id ;
-    private Boolean isdefault;
-    private Statuts statut;
+    private Boolean isDefault;
+    private Statuts statuts;
     @OneToOne(cascade = CascadeType.ALL)
     @JoinColumn( name="moralperson_id" )
     private MoralPerson moral_person;

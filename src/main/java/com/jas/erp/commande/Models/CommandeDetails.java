@@ -9,7 +9,6 @@ import lombok.NoArgsConstructor;
 
 
 import javax.persistence.*;
-import java.util.List;
 
 @Data
 @NoArgsConstructor
@@ -20,18 +19,18 @@ public class CommandeDetails {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int ood_id;
-    private double ood_incometaxe;
+    private double ood_incomeTAxe;
     private double ood_quantity;
     @Column(updatable = false)
     private String ood_reference;
-    private  double ood_unitprice;
-    private double ood_totalprice;
-    private String ood_productreference;
-    private double ood_pretaxtotal;
-    private String ood_productdesignation;
-    private double ood_valueaddtaxe;
-    private double ood_amountaddtaxe;
-    private double ood_incomeamount;
+    private  double ood_unitPrice;
+    private double ood_TotalPrice;
+    private String ood_productReference;
+    private double ood_pretaxTotal;
+    private String ood_productDesignation;
+    private double ood_valueAddTAxe;
+    private double ood_amountAddTAxe;
+    private double ood_incomeAmount;
 
 
     @ManyToOne(fetch=FetchType.LAZY)

@@ -1,7 +1,6 @@
 package com.jas.erp.commande.Models;
 
 import com.fasterxml.jackson.annotation.JsonBackReference;
-import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -21,8 +20,8 @@ public class Reglement {
     private int pay_id;
     private double pay_amount;
     @CreationTimestamp
-    private Date pay_paymentdate;
-    private int pay_supplieraccountref;
+    private Date pay_PaymentDate;
+    private int pay_SupplierAccountRef;
     private String pay_visa;
     private String pay_object;
     @Enumerated(EnumType.STRING)

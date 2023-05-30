@@ -23,9 +23,9 @@ public class Livraison {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int del_id;
     @JsonFormat(pattern = "yyyy-MM-dd")
-    private Date del_deliverydate;
+    private Date del_deliveryDate;
     private String del_order;
-    private String del_refrence;
+    private String del_reference;
     private String del_supplier;
 
     @ManyToOne

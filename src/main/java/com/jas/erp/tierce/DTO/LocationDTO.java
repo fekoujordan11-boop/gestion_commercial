@@ -9,11 +9,11 @@ import lombok.Data;
 public class LocationDTO {
 
     private  long id;
-    private String adress;
+    private String address;
     private String city;
     private String country;
-    private int phoneindicator;
-    private String postalcode;
+    private int phoneIndicator;
+    private String postcode;
     private long user_id;
     private GeographicalArea geographicalArea;
     private Statuts statuts;

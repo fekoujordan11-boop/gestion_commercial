@@ -10,9 +10,9 @@ public class EmployeeDTO {
     private long id;
     private Date birthday;
     private String function;
-    private double monthsalary;
-    private double netsalary;
+    private double monthSalary;
+    private double netSalary;
     private String qualite;
     private String service;
-    private String socialnumber;
+    private String socialNumber;
 }

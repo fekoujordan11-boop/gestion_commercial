@@ -45,18 +45,18 @@ public class LivraisonDetailsController {
 
     @GetMapping("/search")
     public List<LivraisonDetails> search(
-            @RequestParam(value = "productdesignation", required = false) String dld_productdesignation,
-            @RequestParam(value = "unitorder", required = false) String dld_unitorder,
-            @RequestParam(value = "unitsupply", required = false) String dld_unitsupply) {
+            @RequestParam(value = "productDesignation", required = false) String dld_productDesignation,
+            @RequestParam(value = "unitOrder", required = false) String dld_unitOrder,
+            @RequestParam(value = "unitSupply", required = false) String dld_unitSupply) {
         Specification<LivraisonDetails> specification = Specification.
-                where(LivraisonDetailSpec.hasProductDesignation(dld_productdesignation).
-                        or(LivraisonDetailSpec.hasUnitOrder(dld_unitorder)).
-                        or(LivraisonDetailSpec.hasUnitSupply(dld_unitsupply)));
+                where(LivraisonDetailSpec.hasProductDesignation(dld_productDesignation).
+                        or(LivraisonDetailSpec.hasUnitOrder(dld_unitOrder)).
+                        or(LivraisonDetailSpec.hasUnitSupply(dld_unitSupply)));
         return livraisonDetailsRepository.findAll(specification);
     }
 
     @GetMapping("/print")
-    public String printpdf(HttpServletResponse response) throws IOException {
+    public String printPdf(HttpServletResponse response) throws IOException {
         response.setContentType("application/pdf");
         return livraisonDetailsService.printpdf(response,livraisonDetailsRepository.findAll());
     }
