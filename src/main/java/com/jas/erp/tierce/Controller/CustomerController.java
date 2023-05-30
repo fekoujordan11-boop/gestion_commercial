@@ -2,6 +2,7 @@ package com.jas.erp.tierce.Controller;
 
 import com.jas.erp.tierce.DTO.CustomerDTO;
 import com.jas.erp.tierce.DTO.EmployeeDTO;
+import com.jas.erp.tierce.DTO.MoralPersonDTO;
 import com.jas.erp.tierce.Service.CustomerService;
 import com.jas.erp.tierce.Service.MoralPersonService;
 import com.jas.erp.tierce.model.Contract;
@@ -24,7 +25,7 @@ public class CustomerController {
 
     @PostMapping("/create")
     public ResponseEntity<Customer> create(@RequestBody CustomerDTO customerDTO){
-        return new ResponseEntity<>(customerService.create(customerDTO), HttpStatus.CREATED);
+        return new ResponseEntity<>(customerService.create(customerDTO),HttpStatus.CREATED);
     }
 
     @PutMapping("/update")

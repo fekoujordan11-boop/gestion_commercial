@@ -15,7 +15,7 @@ public class PersonDTO {
     private String  bankAccountNumber;
     private String bankName ;
     private String con_email;
-    private Double con_fixedPhonenumber;
+    private Double con_fixedPhoneNumber;
     private Double con_mobilePhoneNumber;
     private Double con_mobilePhoneNumber2;
     private String professionnalEmail;
@@ -27,6 +27,6 @@ public class PersonDTO {
     private Date last_update;
     private String name;
     private String pseudo;
-    private List<LocationDTO> adress = new ArrayList<>();
+    private List<LocationDTO> adres = new ArrayList<>();
     private Statuts statuts;
 }

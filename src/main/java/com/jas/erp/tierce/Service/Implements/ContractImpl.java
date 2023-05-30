@@ -50,9 +50,13 @@ public class ContractImpl implements Contractservice {
     public void delete(long id) {contractRepo.deleteById(id);}
 
     private String generateContractref() {
-        Long last = contractRepo.lastId() ;
-        long las = (last != null) ? last + 1 : 1;
-        String reference = String.format("%05d", las);
+        long lastId;
+        if (contractRepo.lastId() == null) {
+            lastId = 1;
+        } else {
+            lastId = contractRepo.lastId() +1;
+        }
+        String reference = String.format("%05d", lastId);
         return "CON-"+ new SimpleDateFormat("yyyyMMdd").format(new Date())+"-"+reference;
     }
 }

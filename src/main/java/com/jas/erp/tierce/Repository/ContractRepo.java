@@ -9,7 +9,6 @@ import org.springframework.stereotype.Repository;
 public interface ContractRepo extends JpaRepository<Contract,Long> {
 
     @Query("SELECT MAX(c.id) FROM Contract c")
-    long lastId();
-    @Query("select c.id from Contract c where c.id=1")
-    long first();
+    Long lastId();
+
 }

@@ -11,6 +11,7 @@ public class LocationDTO {
     private  long id;
     private String adress;
     private String city;
+    private String country;
     private int phoneindicator;
     private String postalcode;
     private long user_id;

@@ -17,8 +17,14 @@ public class RolePerson {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long id ;
     @OneToOne
-    @JoinColumn( name="p_id" )
-    private Person person;
+    @JoinColumn( name="person_id" )
+    private Person  person;
+     @OneToOne
+    @JoinColumn( name="employe_id" )
+    private Employee job;
+     @OneToOne
+    @JoinColumn( name="sales_id" )
+    private SalesRepresentatives  sales;
     private Roles role;
     private long role_id;
 

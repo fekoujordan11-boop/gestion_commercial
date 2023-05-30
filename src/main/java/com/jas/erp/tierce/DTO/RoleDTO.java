@@ -1,7 +1,9 @@
 package com.jas.erp.tierce.DTO;
 
 import com.jas.erp.tierce.Enums.Roles;
+import com.jas.erp.tierce.model.Employee;
 import com.jas.erp.tierce.model.Person;
+import com.jas.erp.tierce.model.SalesRepresentatives;
 import lombok.Data;
 
 import javax.persistence.JoinColumn;
@@ -13,5 +15,7 @@ public class RoleDTO {
     private long id ;
     private Roles role;
     private long role_id;
-    private long person;
+    private PersonDTO person;
+    private SalesRepresentativesDTO sales;
+    private EmployeeDTO job;
 }

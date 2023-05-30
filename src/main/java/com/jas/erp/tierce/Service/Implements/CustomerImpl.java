@@ -1,34 +1,34 @@
 package com.jas.erp.tierce.Service.Implements;
 
 import com.jas.erp.tierce.DTO.CustomerDTO;
-import com.jas.erp.tierce.Enums.Statuts;
+import com.jas.erp.tierce.DTO.MoralPersonDTO;
+import com.jas.erp.tierce.Enums.Devise;
 import com.jas.erp.tierce.Repository.CustomerRepo;
 import com.jas.erp.tierce.Repository.MoralPersonRepo;
 import com.jas.erp.tierce.Service.CustomerService;
+import com.jas.erp.tierce.Service.MoralPersonService;
 import com.jas.erp.tierce.model.Customer;
 import com.jas.erp.tierce.model.MoralPerson;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
-
-import javax.persistence.EntityExistsException;
 
 @Service
 @AllArgsConstructor
 public class CustomerImpl implements CustomerService {
 
     private final CustomerRepo customerRepo;
-    private final MoralPersonRepo moralPersonRepo;
-
+    private final MoralPersonService mpservice;
 
     @Override
     public Customer create(CustomerDTO customerDTO) {
 
         Customer cus = new Customer();
         cus.setIsdefault(customerDTO.getIsdefault());
-        cus.setStatut(Statuts.ACTIVE);
-        MoralPerson mp = moralPersonRepo.findById(customerDTO.getMoral_person()).orElseThrow(EntityExistsException::new);
+        cus.setStatut(customerDTO.getStatuts());
+        MoralPerson mp = mpservice.create(customerDTO.getMoral_person());
         cus.setMoral_person(mp);
-        return customerRepo.save(cus);
+        return customerRepo.saveAndFlush(cus);
+
     }
 
     @Override
@@ -36,8 +36,8 @@ public class CustomerImpl implements CustomerService {
         Customer cus = new Customer();
         cus.setId(customerDTO.getId());
         cus.setIsdefault(customerDTO.getIsdefault());
-        cus.setStatut(Statuts.ACTIVE);
-        MoralPerson mp = moralPersonRepo.findById(customerDTO.getMoral_person()).orElseThrow(EntityExistsException::new);
+        cus.setStatut(customerDTO.getStatuts());
+        MoralPerson mp = mpservice.update(customerDTO.getMoral_person());
         cus.setMoral_person(mp);
         return customerRepo.save(cus);
     }

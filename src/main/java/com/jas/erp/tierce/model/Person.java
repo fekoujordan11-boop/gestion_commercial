@@ -1,5 +1,6 @@
 package com.jas.erp.tierce.model;
 
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import com.jas.erp.tierce.Enums.Statuts;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -25,7 +26,7 @@ public class Person {
     private String  bankAccountNumber;
     private String bankName ;
     private String con_email;
-    private Double con_fixedPhonenumber;
+    private Double con_fixedPhoneNumber;
     private Double con_mobilePhoneNumber;
     private Double con_mobilePhoneNumber2;
     private String professionnalEmail;
@@ -37,11 +38,10 @@ public class Person {
     private Date creation_date;
     @UpdateTimestamp
     private Date last_update;
-    @Column(nullable = false)
     private String name;
-    @Column(nullable = false)
     private String pseudo;
     private Statuts statuts;
-    @OneToMany(targetEntity = Location.class, mappedBy = "user_id")
-    private List<Location> adress = new ArrayList<>();
+    @OneToMany(mappedBy = "user_id", cascade = CascadeType.ALL)
+    @JsonManagedReference
+    private List<Location> adres = new ArrayList<>();
 }
