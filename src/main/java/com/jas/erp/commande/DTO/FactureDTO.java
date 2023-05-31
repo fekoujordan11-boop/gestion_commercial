@@ -11,20 +11,20 @@ import java.util.List;
 public class FactureDTO {
 
     private int inv_id;
-    private double inv_totalamount;
-    private String inv_typeinvoice;
-    private double inv_advanceamount;
-    private String inv_customerref;
-    private double inv_lastreceiptcost;
-    private LocalDate inv_paymentdeadline;
-    private double inv_pretaxttotal;
+    private double inv_TotalAmount;
+    private String inv_TypeInvoice;
+    private double inv_AdvanceAmount;
+    private String inv_CustomerRef;
+    private double inv_LastReceiptCost;
+    private LocalDate inv_PaymentDeadline;
+    private double inv_PreTAxtTotal;
     private String inv_reference;
-    private Date inv_registereddate;
-    private double inv_remainingamount;
-    private String inv_supplierref;
-    private String inv_totalamountletter;
-    private String inv_typeorder;
-    private LocalDate inv_validationdate;
+    private Date inv_RegisteredDate;
+    private double inv_RemainingAmount;
+    private String inv_SupplierRef;
+    private String inv_TotalAmountLetter;
+    private String inv_TypeOrder;
+    private LocalDate inv_ValidationDate;
 
     private List<ReglementDTO> reglement = new ArrayList<>();
     private int commande;

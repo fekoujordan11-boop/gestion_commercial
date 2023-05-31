@@ -12,7 +12,7 @@ public class CommandeDetailsSpec {
         return (root, query, criteriaBuilder) -> criteriaBuilder.like(root.get("ood_reference"),"%"+ood_reference+"%");
     }
 
-    public static Specification<CommandeDetails> hasProductName(String ood_productdesignation){
-        return (root, query, criteriaBuilder) -> criteriaBuilder.like(root.get("ood_productdesignation"),"%"+ood_productdesignation+"%");
+    public static Specification<CommandeDetails> hasProductName(String ood_productDesignation){
+        return (root, query, criteriaBuilder) -> criteriaBuilder.like(root.get("ood_productDesignation"),"%"+ood_productDesignation+"%");
     }
 }

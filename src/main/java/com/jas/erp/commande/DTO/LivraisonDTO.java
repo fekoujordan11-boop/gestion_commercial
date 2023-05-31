@@ -10,9 +10,9 @@ import java.util.List;
 public class LivraisonDTO {
 
     private int del_id;
-    private Date del_deliverydate;
+    private Date del_delivery;
     private String del_order;
-    private String del_refrence;
+    private String del_reference;
     private String del_supplier;
 
     private int order;

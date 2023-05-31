@@ -12,7 +12,7 @@ import java.io.Serializable;
 @Data
 public class CustomerDTO {
     private long id ;
-    private Boolean isdefault;
+    private Boolean isDefault;
     private Statuts statuts;
     private MoralPersonDTO moral_person;
 }

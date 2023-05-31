@@ -16,6 +16,6 @@ public interface CommandeDetailsService {
     CommandeDetails update(CommandeDetailDTO commandeDetailDTO,int id,int ide);
     void delete(int id);
     List<CommandeDetails> findAll();
-    String printpdf(HttpServletResponse response)throws IOException;
+    String printPdf(HttpServletResponse response)throws IOException;
 
 }

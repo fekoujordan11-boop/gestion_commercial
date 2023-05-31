@@ -24,6 +24,6 @@ public class Contract {
     private Date startDate;
     private String reference;
     private ContractType contractType;
-    @ManyToOne @JoinColumn(name="emlloyee_id", nullable=false)
+    @ManyToOne @JoinColumn(name="employee_id", nullable=false)
     private Employee employee_id;
 }

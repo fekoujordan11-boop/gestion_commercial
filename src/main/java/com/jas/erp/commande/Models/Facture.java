@@ -21,25 +21,25 @@ public class Facture {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int inv_id;
-    private double inv_totalamount;
-    private String inv_typeinvoice;
-    private double inv_advanceamount;
-    private String inv_customerref;
-    private double inv_lastreceiptcost;
+    private double inv_TotalAmount;
+    private String inv_TypeInvoice;
+    private double inv_AdvanceAmount;
+    private String inv_CustomerRef;
+    private double inv_LastReceiptCost;
     @JsonFormat(pattern="yyyy-MM-dd")
-    private LocalDate inv_paymentdeadline;
-    private double inv_pretaxttotal;
+    private LocalDate inv_PaymentDeadline;
+    private double inv_PreTAxtTotal;
     private String inv_reference;
     @Temporal(TemporalType.DATE)
     @CreationTimestamp
     @Column(updatable = false)
-    private Date inv_registereddate;
-    private double inv_remainingamount;
-    private String inv_supplierref;
-    private String inv_totalamountletter;
-    private String inv_typeorder;
+    private Date inv_RegisteredDate;
+    private double inv_RemainingAmount;
+    private String inv_SupplierRef;
+    private String inv_TotalAmountLetter;
+    private String inv_TypeOrder;
     @JsonFormat(pattern="yyyy-MM-dd")
-    private LocalDate inv_validationdate;
+    private LocalDate inv_ValidationDate;
     @Enumerated(EnumType.STRING)
     private Statut statut;
 

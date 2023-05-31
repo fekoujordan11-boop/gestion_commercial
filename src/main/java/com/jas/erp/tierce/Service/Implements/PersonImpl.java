@@ -29,18 +29,25 @@ public class PersonImpl implements PersonService {
         pers.setCon_fixedPhoneNumber(personDTO.getCon_fixedPhoneNumber());
         pers.setCon_mobilePhoneNumber(personDTO.getCon_mobilePhoneNumber());
         pers.setCon_mobilePhoneNumber2(personDTO.getCon_mobilePhoneNumber2());
-        pers.setProfessionnalEmail(personDTO.getProfessionnalEmail());
+        pers.setProfessionnalEmail(personDTO.getProfessionalEmail());
         pers.setDescription(personDTO.getDescription());
         pers.setGender(personDTO.getGender());
-        pers.setId_cardDelivranceDate(personDTO.getId_cardDelivranceDate());
+        pers.setId_CardDelivranceDate(personDTO.getId_cardDeliveranceDate());
         pers.setIdCardDumber(personDTO.getIdCardDumber());
         pers.setName(personDTO.getName());
         pers.setPseudo(personDTO.getPseudo());
         pers.setStatuts(personDTO.getStatuts());
 
         List<Location> adress = new ArrayList<>();
-        for (LocationDTO loc : personDTO.getAdres()){
-            Location lo = locationService.create(loc);
+        for (LocationDTO loc : personDTO.getAres()){
+            Location lo = new Location();
+            lo.setAddress(loc.getAddress());
+            lo.setCity(loc.getCity());
+            lo.setCountry(loc.getCountry());
+            lo.setPhoneIndicator(loc.getPhoneIndicator());
+            lo.setPostalCode(loc.getPostcode());
+            lo.setGeographicalArea(loc.getGeographicalArea());
+            lo.setStatuts(loc.getStatuts());
             lo.setUser_id(pers);
             adress.add(lo);
         }
@@ -58,23 +65,24 @@ public class PersonImpl implements PersonService {
         pers.setCon_fixedPhoneNumber(personDTO.getCon_fixedPhoneNumber());
         pers.setCon_mobilePhoneNumber(personDTO.getCon_mobilePhoneNumber());
         pers.setCon_mobilePhoneNumber2(personDTO.getCon_mobilePhoneNumber2());
-        pers.setProfessionnalEmail(personDTO.getProfessionnalEmail());
+        pers.setProfessionnalEmail(personDTO.getProfessionalEmail());
         pers.setDescription(personDTO.getDescription());
         pers.setGender(personDTO.getGender());
-        pers.setId_cardDelivranceDate(personDTO.getId_cardDelivranceDate());
+        pers.setId_CardDelivranceDate(personDTO.getId_cardDeliveranceDate());
         pers.setIdCardDumber(personDTO.getIdCardDumber());
         pers.setName(personDTO.getName());
         pers.setPseudo(personDTO.getPseudo());
         pers.setStatuts(personDTO.getStatuts());
 
         List<Location> adress = new ArrayList<>();
-        for (LocationDTO loc : personDTO.getAdres()){
+        for (LocationDTO loc : personDTO.getAres()){
             Location lo = new Location();
             lo.setId(loc.getId());
-            lo.setAdress(loc.getAdress());
+            lo.setAddress(loc.getAddress());
             lo.setCity(loc.getCity());
-            lo.setPhoneindicator(loc.getPhoneindicator());
-            lo.setPostalcode(loc.getPostalcode());
+            lo.setCountry(loc.getCountry());
+            lo.setPhoneIndicator(loc.getPhoneIndicator());
+            lo.setPostalCode(loc.getPostcode());
             lo.setGeographicalArea(loc.getGeographicalArea());
             lo.setStatuts(loc.getStatuts());
             lo.setUser_id(pers);

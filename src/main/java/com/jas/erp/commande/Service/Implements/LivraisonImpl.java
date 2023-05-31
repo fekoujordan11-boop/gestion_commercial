@@ -14,7 +14,6 @@ import com.jas.erp.commande.Models.CommandeDetails;
 import com.jas.erp.commande.Models.Livraison;
 import com.jas.erp.commande.Models.LivraisonDetails;
 import com.jas.erp.commande.Repository.CommandeRepository;
-import com.jas.erp.commande.Repository.LivraisonDetailsRepository;
 import com.jas.erp.commande.Repository.LivraisonRepository;
 import com.jas.erp.commande.Service.LivraisonService;
 import com.itextpdf.kernel.color.Color;
@@ -56,24 +55,24 @@ public class LivraisonImpl implements LivraisonService {
         Livraison del = new Livraison();
         Commande ord =  commandeRepository.findById(livraisonDTO.getOrder()).orElseThrow(EntityNotFoundException::new);
         del.setCommande(ord);
-        del.setDel_order(ord.getOrd_typeorder());
-        del.setDel_refrence(generateDeliveryNumber());
+        del.setDel_order(ord.getOrd_TypeOrder());
+        del.setDel_reference(generateDeliveryNumber());
         del.setDel_supplier(livraisonDTO.getDel_supplier());
-        del.setDel_deliverydate(livraisonDTO.getDel_deliverydate());
+        del.setDel_deliveryDate(livraisonDTO.getDel_delivery());
 
             List<LivraisonDetails> livraisonDetails = new ArrayList<>();
             for (LivraisonDetailsDTO cmd : livraisonDTO.getLivraisonDetails()){
                 LivraisonDetails lide = new LivraisonDetails();
                 Product product = productRepo.findById(cmd.getProd()).orElseThrow(EntityNotFoundException::new);
-                lide.setDld_productdesignation(product.getDesignation());
-                lide.setDld_productreference(product.getReference());
-                for (CommandeDetails com : ord.getCommandedetails()){
+                lide.setDld_productDesignation(product.getDesignation());
+                lide.setDld_productReference(product.getReference());
+                for (CommandeDetails com : ord.getCommandeDetails()){
                     if (cmd.getProd() == com.getProduct().getPro_id()){
-                        lide.setDld_quantityorder(com.getOod_quantity());
+                        lide.setDld_quantityOrder(com.getOod_quantity());
                     }
                 }
-                lide.setDld_quantitysupply(cmd.getDld_quantitysupply());
-                lide.setDld_quantityremain(lide.getDld_quantityorder() - lide.getDld_quantitysupply());
+                lide.setDld_quantitySupply(cmd.getDld_quantitatively());
+                lide.setDld_quantityRemain(lide.getDld_quantityOrder() - lide.getDld_quantitySupply());
                 lide.setLivraison(del);
                 lide.setProduct(product);
                 livraisonDetails.add(lide);
@@ -88,36 +87,36 @@ public class LivraisonImpl implements LivraisonService {
         del.setDel_id(livraisonDTO.getDel_id());
         Commande ord =  commandeRepository.findById(livraisonDTO.getOrder()).orElseThrow(EntityNotFoundException::new);
         del.setCommande(ord);
-        del.setDel_order(ord.getOrd_typeorder());
-        del.setDel_refrence(generateDeliveryNumber());
+        del.setDel_order(ord.getOrd_TypeOrder());
+        del.setDel_reference(generateDeliveryNumber());
         del.setDel_supplier(livraisonDTO.getDel_supplier());
-        del.setDel_deliverydate(livraisonDTO.getDel_deliverydate());
+        del.setDel_deliveryDate(livraisonDTO.getDel_delivery());
 
         List<LivraisonDetails> livraisonDetails = new ArrayList<>();
 
         double qti=0,sup=0,rest=0; String prod, ref;
-        for (CommandeDetails comd : ord.getCommandedetails()){
-            prod = comd.getOod_productdesignation();
-            ref = comd.getOod_productreference();
+        for (CommandeDetails comd : ord.getCommandeDetails()){
+            prod = comd.getOod_productDesignation();
+            ref = comd.getOod_productReference();
             qti = comd.getOod_quantity();
 
             LivraisonDetails lide = new LivraisonDetails();
-            lide.setDld_productdesignation(prod);
-            lide.setDld_productreference(ref);
-            lide.setDld_quantityorder(qti);
+            lide.setDld_productDesignation(prod);
+            lide.setDld_productReference(ref);
+            lide.setDld_quantityOrder(qti);
             for (LivraisonDetailsDTO cmd : livraisonDTO.getLivraisonDetails()) {
                 System.out.println(cmd.getProd());
                 System.out.println(comd.getProduct().getPro_id());
                 if(cmd.getProd() == comd.getProduct().getPro_id()){
                     lide.setDld_id(cmd.getDld_id());
                     Product product = productRepo.findById(cmd.getProd()).orElseThrow(EntityNotFoundException::new);
-                    sup = cmd.getDld_quantitysupply();
+                    sup = cmd.getDld_quantitatively();
                     rest = qti - sup;
                     lide.setProduct(product);
                 }
             }
-            lide.setDld_quantitysupply(sup);
-            lide.setDld_quantityremain(rest);
+            lide.setDld_quantitySupply(sup);
+            lide.setDld_quantityRemain(rest);
             lide.setLivraison(del);
             livraisonDetails.add(lide);
 //             lide.setDld_unitorder(lide.getDld_unitorder());
@@ -182,7 +181,7 @@ public class LivraisonImpl implements LivraisonService {
 
         Table tables = new Table(ordinfo);
         tables.addCell(new Cell().add("Delivery N°").setBorder(Border.NO_BORDER).setBold().setTextAlignment(TextAlignment.CENTER));
-        tables.addCell(new Cell().add(liv.getDel_refrence()).setBorder(Border.NO_BORDER).setTextAlignment(TextAlignment.CENTER));
+        tables.addCell(new Cell().add(liv.getDel_reference()).setBorder(Border.NO_BORDER).setTextAlignment(TextAlignment.CENTER));
         tables.addCell(new Cell().add("Date").setBorder(Border.NO_BORDER).setBold().setTextAlignment(TextAlignment.CENTER));
         tables.addCell(new Cell().add(month).setBorder(Border.NO_BORDER).setTextAlignment(TextAlignment.CENTER));
         tables.addCell(new Cell().add("N° Commande").setBorder(Border.NO_BORDER).setBold().setTextAlignment(TextAlignment.CENTER));
@@ -227,14 +226,14 @@ public class LivraisonImpl implements LivraisonService {
         for (LivraisonDetails lide : liv.getLivraisonDetails()){
             threecol.addCell(new Cell().add(lide.getProduct().getReference()).setTextAlignment(TextAlignment.CENTER));
             threecol.addCell(new Cell().add(lide.getProduct().getDesignation()).setTextAlignment(TextAlignment.CENTER));
-                for (CommandeDetails comd : liv.getCommande().getCommandedetails()){
+                for (CommandeDetails comd : liv.getCommande().getCommandeDetails()){
                     if (lide.getProduct().getPro_id() == comd.getProduct().getPro_id()){
                         threecol.addCell(new Cell().add(comd.getProduct().getUnit().getSymbol()).setTextAlignment(TextAlignment.CENTER));
                         threecol.addCell(new Cell().add(String.valueOf(numberFormat.format(comd.getOod_quantity()))).setTextAlignment(TextAlignment.CENTER));
                     }
                 }
-            threecol.addCell(new Cell().add(String.valueOf(numberFormat.format(lide.getDld_quantitysupply()))).setTextAlignment(TextAlignment.CENTER));
-            threecol.addCell(new Cell().add(String.valueOf(numberFormat.format(lide.getDld_quantityremain()))).setTextAlignment(TextAlignment.CENTER));
+            threecol.addCell(new Cell().add(String.valueOf(numberFormat.format(lide.getDld_quantitySupply()))).setTextAlignment(TextAlignment.CENTER));
+            threecol.addCell(new Cell().add(String.valueOf(numberFormat.format(lide.getDld_quantityRemain()))).setTextAlignment(TextAlignment.CENTER));
         }
 
         float visa[]={250,250};

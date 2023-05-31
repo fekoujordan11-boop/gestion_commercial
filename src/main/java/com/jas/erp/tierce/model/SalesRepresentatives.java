@@ -19,7 +19,7 @@ public class SalesRepresentatives {
     private long id;
     private float commissionRate;
     private String description;
-    private String idcard_file;
-    private int reference;
+    private String idCard_file;
+    private String reference;
     private Statuts statuts;
 }

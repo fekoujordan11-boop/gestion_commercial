@@ -44,18 +44,18 @@ public class ReglementImpl implements ReglementService {
         Reglement pay = new Reglement();
 
         pay.setPay_amount(reglementDTO.getPay_amount());
-        pay.setPay_supplieraccountref(reglementDTO.getPay_supplieraccountref());
+        pay.setPay_SupplierAccountRef(reglementDTO.getPay_supplierAccountRef());
         pay.setPay_visa(reglementDTO.getPay_visa());
         pay.setPay_object(reglementDTO.getPay_object());
         Facture facture = factureRepository.findById(reglementDTO.getFacture()).orElseThrow(EntityNotFoundException::new);
         pay.setFacture(facture);
         facture.getReglement().add(pay);
-        facture.setInv_lastreceiptcost(pay.getPay_amount());
-        double am = facture.getInv_totalamount();
-        facture.setInv_totalamount(am + facture.getInv_lastreceiptcost());
-        facture.setInv_remainingamount(facture.getCommande().getOrd_totaltaxe() - facture.getInv_totalamount());
-        if (facture.getInv_totalamount() >= facture.getCommande().getOrd_totaltaxe()){
-            facture.setInv_validationdate(LocalDate.now());
+        facture.setInv_LastReceiptCost(pay.getPay_amount());
+        double am = facture.getInv_TotalAmount();
+        facture.setInv_TotalAmount(am + facture.getInv_LastReceiptCost());
+        facture.setInv_RemainingAmount(facture.getCommande().getOrd_TotalTAxe() - facture.getInv_TotalAmount());
+        if (facture.getInv_TotalAmount() >= facture.getCommande().getOrd_TotalTAxe()){
+            facture.setInv_ValidationDate(LocalDate.now());
             pay.setStatut(Statut.CONFIRMED);
             facture.setStatut(Statut.PAY);
         }else{
@@ -71,18 +71,18 @@ public class ReglementImpl implements ReglementService {
         Reglement pay = new Reglement();
         pay.setPay_id(reglementDTO.getPay_id());
         pay.setPay_amount(reglementDTO.getPay_amount());
-        pay.setPay_supplieraccountref(reglementDTO.getPay_supplieraccountref());
+        pay.setPay_SupplierAccountRef(reglementDTO.getPay_supplierAccountRef());
         pay.setPay_visa(reglementDTO.getPay_visa());
         pay.setPay_object(reglementDTO.getPay_object());
         Facture facture = factureRepository.findById(reglementDTO.getFacture()).orElseThrow(EntityNotFoundException::new);
         pay.setFacture(facture);
         facture.getReglement().add(pay);
-        facture.setInv_lastreceiptcost(pay.getPay_amount());
-        double am = facture.getInv_totalamount();
-        facture.setInv_totalamount(am + facture.getInv_lastreceiptcost());
-        facture.setInv_remainingamount(facture.getCommande().getOrd_totaltaxe() - facture.getInv_totalamount());
-        if (facture.getInv_totalamount() >= facture.getCommande().getOrd_totaltaxe()){
-            facture.setInv_validationdate(LocalDate.now());
+        facture.setInv_LastReceiptCost(pay.getPay_amount());
+        double am = facture.getInv_TotalAmount();
+        facture.setInv_TotalAmount(am + facture.getInv_LastReceiptCost());
+        facture.setInv_RemainingAmount(facture.getCommande().getOrd_TotalTAxe() - facture.getInv_TotalAmount());
+        if (facture.getInv_TotalAmount() >= facture.getCommande().getOrd_TotalTAxe()){
+            facture.setInv_ValidationDate(LocalDate.now());
             pay.setStatut(Statut.CONFIRMED);
             facture.setStatut(Statut.PAY);
         }

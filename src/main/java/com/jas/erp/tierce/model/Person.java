@@ -32,9 +32,10 @@ public class Person {
     private String professionnalEmail;
     private String description;
     private String gender;
-    private Date id_cardDelivranceDate;
+    private Date id_CardDelivranceDate;
     private String idCardDumber;
     @CreationTimestamp
+    @Column(updatable = false)
     private Date creation_date;
     @UpdateTimestamp
     private Date last_update;

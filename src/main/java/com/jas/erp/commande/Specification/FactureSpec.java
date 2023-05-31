@@ -10,24 +10,24 @@ import java.util.Date;
 @Component
 public class FactureSpec {
 
-    public static Specification<Facture> hasTypeInvoice(String inv_typeinvoice){
-        return (root, query, criteriaBuilder) -> criteriaBuilder.like(root.get("inv_typeinvoice"),"%"+inv_typeinvoice+"%");
+    public static Specification<Facture> hasTypeInvoice(String inv_TypeInvoice){
+        return (root, query, criteriaBuilder) -> criteriaBuilder.like(root.get("inv_TypeInvoice"),"%"+inv_TypeInvoice+"%");
     }
 
     public static Specification<Facture> hasReference(String inv_reference){
         return (root, query, criteriaBuilder) -> criteriaBuilder.like(root.get("inv_reference"),"%"+inv_reference+"%");
     }
 
-     public static Specification<Facture> hasSupplierRef(String inv_supplierref){
-        return (root, query, criteriaBuilder) -> criteriaBuilder.like(root.get("supplierref"),"%"+inv_supplierref+"%");
+     public static Specification<Facture> hasSupplierRef(String inv_SupplierRef){
+        return (root, query, criteriaBuilder) -> criteriaBuilder.like(root.get("inv_SupplierRef"),"%"+inv_SupplierRef+"%");
     }
 
-    public static Specification<Facture> hasRegisterDate(Date inv_registereddate){
-        return (root, query, criteriaBuilder) -> criteriaBuilder.like(root.get("inv_registereddate"),"%"+inv_registereddate+"%");
+    public static Specification<Facture> hasRegisterDate(Date inv_RegisteredDate){
+        return (root, query, criteriaBuilder) -> criteriaBuilder.like(root.get("inv_RegisteredDate"),"%"+inv_RegisteredDate+"%");
     }
 
-    public static Specification<Facture> hasValidationDate(Date inv_validationdate){
-        return (root, query, criteriaBuilder) -> criteriaBuilder.like(root.get("inv_validationdate"),"%"+inv_validationdate+"%");
+    public static Specification<Facture> hasValidationDate(Date inv_ValidationDate){
+        return (root, query, criteriaBuilder) -> criteriaBuilder.like(root.get("inv_ValidationDate"),"%"+inv_ValidationDate+"%");
     }
 
 

@@ -1,8 +1,6 @@
 package com.jas.erp.tierce.Service.Implements;
 
-import com.jas.erp.tierce.DTO.MoralPersonDTO;
 import com.jas.erp.tierce.DTO.SupplierDTO;
-import com.jas.erp.tierce.Repository.MoralPersonRepo;
 import com.jas.erp.tierce.Repository.SupplierRepo;
 import com.jas.erp.tierce.Service.MoralPersonService;
 import com.jas.erp.tierce.Service.SupplierService;
@@ -11,22 +9,20 @@ import com.jas.erp.tierce.model.Supplier;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
-import javax.persistence.EntityExistsException;
-
 @Service
 @AllArgsConstructor
 public class SupplierImpl implements SupplierService {
 
-    private final MoralPersonService mpservice;
+    private final MoralPersonService mpService;
     private final SupplierRepo supplierRepo;
 
     @Override
     public Supplier create(SupplierDTO supplierDTO) {
 
         Supplier sp = new Supplier();
-        sp.setIsdefault(supplierDTO.getIsdefault());
-        sp.setStatut(supplierDTO.getStatuts());
-        MoralPerson mp = mpservice.create(supplierDTO.getMoral_person());
+        sp.setIsDefault(supplierDTO.getIsDefault());
+        sp.setStatuts(supplierDTO.getStatuts());
+        MoralPerson mp = mpService.create(supplierDTO.getMoral_person());
         sp.setMoral_person(mp);
         return supplierRepo.save(sp);
     }
@@ -36,9 +32,9 @@ public class SupplierImpl implements SupplierService {
 
         Supplier sp = new Supplier();
         sp.setId(supplierDTO.getId());
-        sp.setIsdefault(supplierDTO.getIsdefault());
-        sp.setStatut(supplierDTO.getStatuts());
-        MoralPerson mp = mpservice.update(supplierDTO.getMoral_person());
+        sp.setIsDefault(supplierDTO.getIsDefault());
+        sp.setStatuts(supplierDTO.getStatuts());
+        MoralPerson mp = mpService.update(supplierDTO.getMoral_person());
         sp.setMoral_person(mp);
         return supplierRepo.save(sp);
     }

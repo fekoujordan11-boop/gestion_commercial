@@ -9,7 +9,7 @@ public class SalesRepresentativesDTO {
     private long id;
     private float commissionRate;
     private String description;
-    private String idcard_file;
-    private int reference;
+    private String sdcard_file;
+    private String reference;
     private Statuts statuts;
 }

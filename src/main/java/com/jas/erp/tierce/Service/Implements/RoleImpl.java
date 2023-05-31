@@ -5,14 +5,8 @@ import com.jas.erp.tierce.DTO.PersonDTO;
 import com.jas.erp.tierce.DTO.RoleDTO;
 import com.jas.erp.tierce.Enums.Roles;
 import com.jas.erp.tierce.Repository.RoleRepo;
-import com.jas.erp.tierce.Service.EmployeeService;
-import com.jas.erp.tierce.Service.PersonService;
-import com.jas.erp.tierce.Service.RoleService;
-import com.jas.erp.tierce.Service.SalesRepresentativesService;
-import com.jas.erp.tierce.model.Employee;
-import com.jas.erp.tierce.model.Person;
-import com.jas.erp.tierce.model.RolePerson;
-import com.jas.erp.tierce.model.SalesRepresentatives;
+import com.jas.erp.tierce.Service.*;
+import com.jas.erp.tierce.model.*;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -24,16 +18,15 @@ public class RoleImpl implements RoleService {
     private final PersonService personSer;
     private final EmployeeService emService;
     private final SalesRepresentativesService spService;
-
-
+    private final SupplierService supService;
+    private final CustomerService cusService;
 
     @Override
     public RolePerson create(RoleDTO roleDTO) {
         RolePerson rp = new RolePerson();
         Person per = personSer.create(roleDTO.getPerson());
         rp.setPerson(per);
-        rp.setRole_id(roleDTO.getRole_id());
-
+        rp.setRole(roleDTO.getRole());
         switch (roleDTO.getRole()) {
             case EMPLOYEE -> {
                Employee em = emService.create(roleDTO.getJob());
@@ -43,8 +36,17 @@ public class RoleImpl implements RoleService {
                 SalesRepresentatives sp = spService.create(roleDTO.getSales());
                 rp.setSales(sp);
             }
+             case SUPPLIER -> {
+                Supplier sup = supService.create(roleDTO.getSupplier());
+                rp.setSupplier(sup);
+            }
+             case CUSTOMER -> {
+                Customer cus = cusService.create(roleDTO.getCustomer());
+                rp.setCustomer(cus);
+            }
+            default -> throw new IllegalStateException("Unexpected value: " + roleDTO.getRole());
         }
-        rp.setRole(roleDTO.getRole());
+
         return roleRepo.save(rp);
     }
 }

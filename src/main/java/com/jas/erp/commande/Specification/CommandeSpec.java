@@ -18,11 +18,11 @@ public class CommandeSpec {
         return (root, query, criteriaBuilder) -> criteriaBuilder.like(root.get("ord_reference"),"%"+ord_reference+"%");
     }
 
-    public static Specification<Commande> hasTypeOrder(String ord_typeorder){
-        return (root, query, criteriaBuilder) -> criteriaBuilder.like(root.get("ord_typeorder"),"%"+ord_typeorder+"%");
+    public static Specification<Commande> hasTypeOrder(String ord_TypeOrder){
+        return (root, query, criteriaBuilder) -> criteriaBuilder.like(root.get("ord_TypeOrder"),"%"+ord_TypeOrder+"%");
     }
 
-    public static Specification<Commande> hasOrderCategory(Date ord_ordercategory){
-        return (root, query, criteriaBuilder) -> criteriaBuilder.like(root.get("ord_ordercategory"),"%"+ord_ordercategory+"%");
+    public static Specification<Commande> hasOrderCategory(String ord_OrderCategory){
+        return (root, query, criteriaBuilder) -> criteriaBuilder.like(root.get("ord_ord_OrderCategory"),"%"+ord_OrderCategory+"%");
     }
 }

@@ -38,16 +38,16 @@ public class FactureController {
     public Optional<Facture> getInvoice(@PathVariable int id){return factureService.getInvoice(id);}
 
     @GetMapping("/search")
-    public List<Facture> search(@RequestParam(value = "typeinvoice", required = false) String inv_typeinvoice,
+    public List<Facture> search(@RequestParam(value = "typeInvoice", required = false) String inv_TypeInvoice,
                                 @RequestParam(value = "reference", required = false) String inv_reference,
-                                @RequestParam(value = "supplierref", required = false) String inv_supplierref,
-                                @RequestParam(value = "registereddate", required = false) Date inv_registereddate,
-                                @RequestParam(value = "validationdate", required = false) Date inv_validationdate) {
-        Specification<Facture> specification = Specification.where(FactureSpec.hasTypeInvoice(inv_typeinvoice).
+                                @RequestParam(value = "supplierRef", required = false) String inv_SupplierRef,
+                                @RequestParam(value = "registeredDate", required = false) Date inv_RegisteredDate,
+                                @RequestParam(value = "validationDate", required = false) Date inv_ValidationDate) {
+        Specification<Facture> specification = Specification.where(FactureSpec.hasTypeInvoice(inv_TypeInvoice).
                 or(FactureSpec.hasReference(inv_reference)).
-                or(FactureSpec.hasSupplierRef(inv_supplierref)).
-                or(FactureSpec.hasRegisterDate(inv_registereddate)).
-                or(FactureSpec.hasValidationDate(inv_validationdate)));
+                or(FactureSpec.hasSupplierRef(inv_SupplierRef)).
+                or(FactureSpec.hasRegisterDate(inv_RegisteredDate)).
+                or(FactureSpec.hasValidationDate(inv_ValidationDate)));
         return factureRepository.findAll(specification);
     }
 

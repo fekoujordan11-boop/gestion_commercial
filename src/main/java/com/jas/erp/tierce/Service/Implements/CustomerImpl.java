@@ -23,8 +23,8 @@ public class CustomerImpl implements CustomerService {
     public Customer create(CustomerDTO customerDTO) {
 
         Customer cus = new Customer();
-        cus.setIsdefault(customerDTO.getIsdefault());
-        cus.setStatut(customerDTO.getStatuts());
+        cus.setIsDefault(customerDTO.getIsDefault());
+        cus.setStatuts(customerDTO.getStatuts());
         MoralPerson mp = mpservice.create(customerDTO.getMoral_person());
         cus.setMoral_person(mp);
         return customerRepo.saveAndFlush(cus);
@@ -35,8 +35,8 @@ public class CustomerImpl implements CustomerService {
     public Customer update(CustomerDTO customerDTO) {
         Customer cus = new Customer();
         cus.setId(customerDTO.getId());
-        cus.setIsdefault(customerDTO.getIsdefault());
-        cus.setStatut(customerDTO.getStatuts());
+        cus.setIsDefault(customerDTO.getIsDefault());
+        cus.setStatuts(customerDTO.getStatuts());
         MoralPerson mp = mpservice.update(customerDTO.getMoral_person());
         cus.setMoral_person(mp);
         return customerRepo.save(cus);

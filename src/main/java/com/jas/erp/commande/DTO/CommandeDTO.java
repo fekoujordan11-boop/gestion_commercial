@@ -10,20 +10,20 @@ import java.util.List;
 public class CommandeDTO {
 
     private int ord_id;
-    private Date ord_createdate;
-    private Date ord_updatedate;
+    private Date ord_CreateDate;
+    private Date ord_UpdateDate;
     private String ord_object;
     private String ord_reference;
-    private double ord_totaltaxe;
-    private double ord_totaladdtaxe;
-    private int ord_idcustomer;
-    private  double ord_pretaxamount;
-    private double ord_totalincome;
-    private String ord_totalamountletter;
-    private String ord_typeorder;
-    private int ord_idsupplier;
-    private Date ord_deliverydatedesired;
-    private String ord_ordercategory;
+    private double ord_TotalTAxe;
+    private double ord_TotalAddTAxe;
+    private int ord_IdCustomer;
+    private  double ord_PreTAxAmount;
+    private double ord_TotalIncome;
+    private String ord_TotalAmountLetter;
+    private String ord_TypeOrder;
+    private int ord_IdSupplier;
+    private Date ord_DeliveryDateDesired;
+    private String ord_OrderCategory;
 
-    private List<CommandeDetailDTO> commandedetails = new ArrayList<>();
+    private List<CommandeDetailDTO> commandeDetails = new ArrayList<>();
 }

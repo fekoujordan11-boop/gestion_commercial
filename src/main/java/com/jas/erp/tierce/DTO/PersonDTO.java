@@ -1,7 +1,6 @@
 package com.jas.erp.tierce.DTO;
 
 import com.jas.erp.tierce.Enums.Statuts;
-import com.jas.erp.tierce.model.Location;
 import lombok.Data;
 
 import java.util.ArrayList;
@@ -18,15 +17,15 @@ public class PersonDTO {
     private Double con_fixedPhoneNumber;
     private Double con_mobilePhoneNumber;
     private Double con_mobilePhoneNumber2;
-    private String professionnalEmail;
+    private String professionalEmail;
     private String description;
     private String gender;
-    private Date id_cardDelivranceDate;
+    private Date id_cardDeliveranceDate;
     private String idCardDumber;
     private Date creation_date;
     private Date last_update;
     private String name;
     private String pseudo;
-    private List<LocationDTO> adres = new ArrayList<>();
+    private List<LocationDTO> ares = new ArrayList<>();
     private Statuts statuts;
 }

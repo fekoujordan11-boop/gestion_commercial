@@ -6,13 +6,13 @@ import lombok.Data;
 public class LivraisonDetailsDTO {
 
     private int dld_id;
-    private String dld_productdesignation;
-    private String dld_productreference;
-    private double dld_quantityorder;
-    private double dld_quantitysupply;
-    private double dld_quantityremain;
-    private String dld_unitorder;
-    private String dld_unitsupply;
+    private String dld_productDesignation;
+    private String dld_productReference;
+    private double dld_quantityOrder;
+    private double dld_quantitatively;
+    private double dld_quantityRemain;
+    private String dld_inorder;
+    private String dld_unitSupply;
 
 
     private int livraison;
