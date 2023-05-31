@@ -15,7 +15,7 @@ import java.util.List;
 
 @RestController
 @AllArgsConstructor
-@RequestMapping("/payment")
+@RequestMapping("/pay")
 public class PaymentController {
     private final PaymentService paymentService;
 
