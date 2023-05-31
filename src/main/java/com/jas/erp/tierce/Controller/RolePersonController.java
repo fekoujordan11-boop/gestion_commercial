@@ -1,9 +1,8 @@
 package com.jas.erp.tierce.Controller;
 
-import com.jas.erp.tierce.DTO.PersonDTO;
 import com.jas.erp.tierce.DTO.RoleDTO;
 import com.jas.erp.tierce.Service.RoleService;
-import com.jas.erp.tierce.model.Location;
+
 import com.jas.erp.tierce.model.RolePerson;
 import lombok.AllArgsConstructor;
 import org.springframework.http.HttpStatus;

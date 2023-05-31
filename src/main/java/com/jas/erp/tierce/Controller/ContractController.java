@@ -1,6 +1,5 @@
 package com.jas.erp.tierce.Controller;
 
-import com.jas.erp.commande.Models.Commande;
 import com.jas.erp.tierce.DTO.ContractDTO;
 import com.jas.erp.tierce.Service.Contractservice;
 import com.jas.erp.tierce.model.Contract;
@@ -9,7 +8,6 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
 
 @RequestMapping("/cont")
 @RestController

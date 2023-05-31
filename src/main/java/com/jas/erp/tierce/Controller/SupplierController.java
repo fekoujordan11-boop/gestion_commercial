@@ -1,6 +1,5 @@
 package com.jas.erp.tierce.Controller;
 
-import com.jas.erp.tierce.DTO.MoralPersonDTO;
 import com.jas.erp.tierce.DTO.SupplierDTO;
 import com.jas.erp.tierce.Service.SupplierService;
 import com.jas.erp.tierce.model.Supplier;
