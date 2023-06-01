@@ -1,9 +1,12 @@
 package com.jas.erp.sales.model;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import com.jas.erp.sales.Enums.PaymentMode;
+import com.jas.erp.sales.Enums.Status;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import org.hibernate.annotations.CreationTimestamp;
 
 import javax.persistence.*;
 import java.util.Date;
@@ -17,13 +20,18 @@ public class Payment {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long pay_id;
-    private float pay_amount;
+    private double pay_amount;
     @Enumerated(EnumType.STRING)
     private PaymentMode paymentMode;
+    @CreationTimestamp
     private Date payment_date;
     private String supplier_account_ref;
     private String Pay_VISA;
     private String payment_state;
+    private Status status;
+    @OneToOne
+    @JsonBackReference
+    private Invoice invoice;
 
     @Override
     public String toString() {
