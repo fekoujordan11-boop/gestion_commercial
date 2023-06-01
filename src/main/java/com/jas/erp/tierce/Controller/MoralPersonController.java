@@ -1,6 +1,5 @@
 package com.jas.erp.tierce.Controller;
 
-import com.jas.erp.tierce.DTO.CustomerDTO;
 import com.jas.erp.tierce.DTO.MoralPersonDTO;
 import com.jas.erp.tierce.Service.MoralPersonService;
 import com.jas.erp.tierce.model.MoralPerson;
@@ -8,7 +7,6 @@ import lombok.AllArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
 import java.util.List;
 
 @RestController

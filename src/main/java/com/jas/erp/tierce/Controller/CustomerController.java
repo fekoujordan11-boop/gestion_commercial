@@ -1,11 +1,8 @@
 package com.jas.erp.tierce.Controller;
 
 import com.jas.erp.tierce.DTO.CustomerDTO;
-import com.jas.erp.tierce.DTO.EmployeeDTO;
-import com.jas.erp.tierce.DTO.MoralPersonDTO;
 import com.jas.erp.tierce.Service.CustomerService;
 import com.jas.erp.tierce.Service.MoralPersonService;
-import com.jas.erp.tierce.model.Contract;
 import com.jas.erp.tierce.model.Customer;
 import lombok.AllArgsConstructor;
 import org.springframework.http.HttpStatus;
