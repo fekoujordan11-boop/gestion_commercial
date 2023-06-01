@@ -7,7 +7,7 @@ import java.util.List;
 
 public interface InvoiceService {
 
-    Invoice SaveInvoice(InvoiceDTO invoiceDTO);
+    Invoice GenerateInvoice(InvoiceDTO invoiceDTO , int commandId,int cmDetailsId);
     Invoice EditInvoice(InvoiceDTO invoiceDTO);
     List<Invoice> GetAllInvoice ();
 }

@@ -10,4 +10,7 @@ public interface PaymentService {
    Payment UpdatePayment(PaymentDTO paymentDTO);
    List<Payment> getAllPayment();
    void  deletePayment(Long id);
+   Payment assignPayment(Long invoiceId,Long paymentId);
+   Payment paymentConfirmed(Long pay_id);
+   Payment cancelPayment(Long pay_id);
 }
