@@ -181,7 +181,7 @@ public class CommandeImpl implements CommandeService {
     public Optional<Commande> getOrder(int id) {return commandeRepository.findById(id);}
 
     @Override
-    public String printpdf(HttpServletResponse response,int id) throws IOException {
+    public String printPdf(HttpServletResponse response,int id) throws IOException {
 
         PdfWriter pdfwritter = new PdfWriter(response.getOutputStream());
         PdfDocument pdfDocument = new PdfDocument(pdfwritter);
@@ -323,14 +323,24 @@ public class CommandeImpl implements CommandeService {
     }
 
     public String generateCommandeNumber(){
-        int last = commandeRepository.lastId()+1;
-        String reference = String.format("%05d", last);
+        int lastId ;
+        if (commandeRepository.lastId() == null) {
+            lastId = 1;
+        } else {
+            lastId = commandeRepository.lastId()+1;
+        }
+        String reference = String.format("%05d", lastId);
         return "ORD-"+ new SimpleDateFormat("yyyyMMdd").format(new Date())+"-"+reference;
     }
 
     private String generateComDetailsNumber() {
-        int last = commandeDetailsRepository.lastId()+1;
-        String reference = String.format("%05d", last);
+        int lastId  ;
+        if (commandeDetailsRepository.lastId() == null) {
+            lastId = 1;
+        } else {
+            lastId = commandeDetailsRepository.lastId()+1;
+        }
+        String reference = String.format("%05d", lastId);
         return "COMD-"+ new SimpleDateFormat("yyyyMMdd").format(new Date())+"-"+reference;
     }
 

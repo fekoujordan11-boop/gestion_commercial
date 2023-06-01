@@ -26,7 +26,7 @@ public class ContractImpl implements Contractservice {
         con.setAmount(contractDTO.getAmount());
         con.setStartDate(contractDTO.getStartDate());
         con.setEndDate(contractDTO.getEndDate());
-        con.setReference(generateContractref());
+        con.setReference(generateContractRef());
         con.setContractType(contractDTO.getContractType());
         Employee employee = employeeRepo.findById(contractDTO.getEmp_id()).orElseThrow(EntityNotFoundException::new);
         con.setEmployee_id(employee);
@@ -40,7 +40,7 @@ public class ContractImpl implements Contractservice {
         con.setAmount(contractDTO.getAmount());
         con.setStartDate(contractDTO.getStartDate());
         con.setEndDate(contractDTO.getEndDate());
-        con.setReference(generateContractref());
+        con.setReference(generateContractRef());
         Employee employee = employeeRepo.findById(contractDTO.getEmp_id()).orElseThrow(EntityNotFoundException::new);
         con.setEmployee_id(employee);
         return contractRepo.save(con);
@@ -49,7 +49,7 @@ public class ContractImpl implements Contractservice {
     @Override
     public void delete(long id) {contractRepo.deleteById(id);}
 
-    private String generateContractref() {
+    private String generateContractRef() {
         long lastId;
         if (contractRepo.lastId() == null) {
             lastId = 1;
