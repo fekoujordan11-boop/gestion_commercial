@@ -53,7 +53,7 @@ public class CommandeController {
     @GetMapping("/print/{id}")
     public String printPdf(HttpServletResponse response, @PathVariable int id) throws IOException {
         response.setContentType("application/pdf");
-        return commandeService.printpdf(response, id);
+        return commandeService.printPdf(response, id);
     }
 
 

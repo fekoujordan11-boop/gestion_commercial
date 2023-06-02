@@ -1,5 +1,7 @@
 package com.jas.erp.tierce.Service.Implements;
 
+import com.jas.erp.PersonnalAccount.Model.PersonalAccount;
+import com.jas.erp.PersonnalAccount.Service.PersonalAccountService;
 import com.jas.erp.tierce.DTO.RoleDTO;
 import com.jas.erp.tierce.Repository.RoleRepo;
 import com.jas.erp.tierce.Service.*;
@@ -17,6 +19,7 @@ public class RoleImpl implements RoleService {
     private final SalesRepresentativesService spService;
     private final SupplierService supService;
     private final CustomerService cusService;
+    private final PersonalAccountService personalService;
 
     @Override
     public RolePerson create(RoleDTO roleDTO) {
@@ -43,7 +46,8 @@ public class RoleImpl implements RoleService {
             }
             default -> throw new IllegalStateException("Unexpected value: " + roleDTO.getRole());
         }
-
+        PersonalAccount pers = personalService.create(roleDTO.getPersonnalAccount());
+        rp.setPersonalAccount(pers);
         return roleRepo.save(rp);
     }
 }

@@ -1,4 +1,4 @@
-package com.jas.erp.PersonnalAccount.Model;
+package com.jas.erp.PersonnalAccount.Enum;
 
 public enum TransactionType {
     DEBIT,CREDIT
