@@ -323,22 +323,22 @@ public class CommandeImpl implements CommandeService {
     }
 
     public String generateCommandeNumber(){
-        int lastId ;
+        int lastId;
         if (commandeRepository.lastId() == null) {
             lastId = 1;
         } else {
-            lastId = commandeRepository.lastId()+1;
+            lastId = commandeRepository.lastId() +1;
         }
         String reference = String.format("%05d", lastId);
         return "ORD-"+ new SimpleDateFormat("yyyyMMdd").format(new Date())+"-"+reference;
     }
 
     private String generateComDetailsNumber() {
-        int lastId  ;
+        int lastId;
         if (commandeDetailsRepository.lastId() == null) {
             lastId = 1;
         } else {
-            lastId = commandeDetailsRepository.lastId()+1;
+            lastId = commandeDetailsRepository.lastId() +1;
         }
         String reference = String.format("%05d", lastId);
         return "COMD-"+ new SimpleDateFormat("yyyyMMdd").format(new Date())+"-"+reference;
