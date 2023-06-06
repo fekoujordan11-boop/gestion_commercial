@@ -15,7 +15,6 @@ import javax.persistence.*;
 @NoArgsConstructor
 public class RolePerson {
     @Id
-    // @Column(nullable = false)
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long id ;
     private Roles role;

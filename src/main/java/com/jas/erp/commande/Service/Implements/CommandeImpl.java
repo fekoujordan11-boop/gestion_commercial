@@ -324,7 +324,7 @@ public class CommandeImpl implements CommandeService {
 
     public String generateCommandeNumber(){
         int lastId ;
-        if (commandeRepository.lastId() == null) {
+        if (commandeRepository.lastId() == null){
             lastId = 1;
         } else {
             lastId = commandeRepository.lastId()+1;
@@ -335,7 +335,7 @@ public class CommandeImpl implements CommandeService {
 
     private String generateComDetailsNumber() {
         int lastId  ;
-        if (commandeDetailsRepository.lastId() == null) {
+        if (commandeDetailsRepository.lastId() == null){
             lastId = 1;
         } else {
             lastId = commandeDetailsRepository.lastId()+1;

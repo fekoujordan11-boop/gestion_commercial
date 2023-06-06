@@ -24,10 +24,10 @@ public class RolePersonController {
         return new ResponseEntity<>(roleService.create(roleDTO), HttpStatus.CREATED);
     }
 
-    @GetMapping("/print")
-    public String printPdf(HttpServletResponse response) throws IOException {
+    @GetMapping("/print/{role}")
+    public String printPdf(HttpServletResponse response,@PathVariable Roles role) throws IOException {
         response.setContentType("application/pdf");
-        return roleService.printPdf(response);
+        return roleService.printPdf(response,role);
     }
 
 }
