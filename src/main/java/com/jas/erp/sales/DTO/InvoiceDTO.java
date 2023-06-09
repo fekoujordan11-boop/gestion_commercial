@@ -1,7 +1,10 @@
 package com.jas.erp.sales.DTO;
 
 
+import com.jas.erp.sales.model.Payment;
 import lombok.Data;
+
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
@@ -16,13 +19,24 @@ public class InvoiceDTO {
     private double discount_rate;
     private Date registeredDate;
     private float remaining_amount;
-   // private String supplierRef;
     private double total_amount;
     private String total_amount_letter;
-  //private TypeOrder typeOrder;
     private Date validation_Date;
     private double valueAddedTax;
 
-    private List<PaymentDTO> paymentDTOList;
+    private List<PaymentDTO> paymentDTOS ;
 
+    public InvoiceDTO() {
+        paymentDTOS = new ArrayList<>();
+    }
+
+    // Getter and setter methods for other properties
+
+    public List<PaymentDTO> getPaymentDTOS() {
+        return paymentDTOS;
+    }
+
+    public void setPaymentDTOS(List<PaymentDTO> paymentDTOS) {
+        this.paymentDTOS = paymentDTOS;
+    }
 }
