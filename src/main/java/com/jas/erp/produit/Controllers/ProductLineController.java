@@ -30,7 +30,7 @@ public class ProductLineController {
         return new ResponseEntity<>(productUnitService.Update(productLineDTO), HttpStatus.OK);
     }
 
-    @GetMapping("/prodline/{id}")
+    @GetMapping("/prod_line/{line_id}")
     public Optional<Productline> getLine(@PathVariable Long line_id){
         return productUnitService.getLine(line_id);
     }
@@ -40,8 +40,8 @@ public class ProductLineController {
         return productUnitService.AllLine();
     }
 
-    @DeleteMapping("/del/{id}")
-    public void delete(@PathVariable Long Line_id){
-        productUnitService.delete(Line_id);
+    @DeleteMapping("/del/{line_id}")
+    public void delete(@PathVariable Long line_id){
+        productUnitService.delete(line_id);
     }
 }

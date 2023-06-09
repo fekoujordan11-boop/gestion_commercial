@@ -18,8 +18,6 @@ public class Unit {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long un_id;
-   // private Date lastUpadte;
     private String name;
     private String symbol;
-   // private Date creationDate;
 }
