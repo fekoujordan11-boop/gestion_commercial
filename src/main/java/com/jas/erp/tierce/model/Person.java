@@ -1,6 +1,8 @@
 package com.jas.erp.tierce.model;
 
 import com.fasterxml.jackson.annotation.JsonManagedReference;
+import com.jas.erp.PersonnalAccount.Model.PersonalAccount;
+import com.jas.erp.tierce.Enums.Roles;
 import com.jas.erp.tierce.Enums.Statuts;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -45,6 +47,5 @@ public class Person {
     @OneToMany(mappedBy = "user_id", cascade = CascadeType.ALL)
     @JsonManagedReference
     private List<Location> adres = new ArrayList<>();
-
 
 }

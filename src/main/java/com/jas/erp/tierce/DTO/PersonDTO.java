@@ -1,5 +1,7 @@
 package com.jas.erp.tierce.DTO;
 
+import com.jas.erp.PersonnalAccount.DTO.PersonnalAccountDTO;
+import com.jas.erp.tierce.Enums.Roles;
 import com.jas.erp.tierce.Enums.Statuts;
 import lombok.Data;
 

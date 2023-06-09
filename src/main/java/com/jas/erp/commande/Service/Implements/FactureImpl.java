@@ -19,6 +19,7 @@ import com.itextpdf.layout.property.HorizontalAlignment;
 import com.itextpdf.layout.property.TextAlignment;
 import com.itextpdf.layout.property.VerticalAlignment;
 import com.jas.erp.commande.DTO.FactureDTO;
+import com.jas.erp.commande.DTO.ReglementDTO;
 import com.jas.erp.commande.Exception.ResourceNotFoundException;
 import com.jas.erp.commande.Models.*;
 import com.jas.erp.commande.Repository.CommandeRepository;
@@ -226,8 +227,13 @@ public class FactureImpl implements FactureService {
     }
 
     private String generateInvoiceNumber() {
-        int last = factureRepository.lastId();
-        String reference = String.format("%05d", last);
+        int lastId ;
+        if (factureRepository.lastId() == null) {
+            lastId = 1;
+        } else {
+            lastId = factureRepository.lastId()+1;
+        }
+        String reference = String.format("%05d", lastId);
         return "INV-"+ new SimpleDateFormat("yyyyMMdd").format(new Date())+"-"+reference;
     }
 

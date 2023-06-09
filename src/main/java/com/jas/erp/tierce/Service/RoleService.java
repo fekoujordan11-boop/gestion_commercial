@@ -8,5 +8,6 @@ import java.io.IOException;
 
 public interface RoleService {
     RolePerson create(RoleDTO roleDTO);
-    String printPdf(HttpServletResponse response)throws IOException;
+    String printPdf(HttpServletResponse response, Roles roles)throws IOException;
+    String printTiers(HttpServletResponse response, long id)throws IOException;
 }

@@ -58,11 +58,11 @@ public class CommandeImpl implements CommandeService {
             cmd.setOod_productReference(product.getReference());
             cmd.setOod_unitPrice(product.getUnitPrice());
             cmd.setOod_reference(generateComDetailsNumber());
-            cmd.setOod_quantity(commandeDetailDTO.getOod_quantity());
-            cmd.setOod_incomeTAxe(commandeDetailDTO.getOod_incomeTAxe());
+            cmd.setOod_quantity(commandeDetailDTO.getQuantity());
+            cmd.setOod_incomeTAxe(commandeDetailDTO.getIncommodeTAAxe());
             Double pht = cmd.getOod_quantity() * cmd.getOod_unitPrice();
             cmd.setOod_pretaxTotal(pht);
-            cmd.setOod_valueAddTAxe(commandeDetailDTO.getOod_valueAddTAxe());
+            cmd.setOod_valueAddTAxe(commandeDetailDTO.getValueAddTAxe());
             double ttc1 = 0;double ir = 0;double ttc = 0;
             ir = cmd.getOod_pretaxTotal() * (cmd.getOod_incomeTAxe()/100);
             cmd.setOod_incomeAmount(ir);
@@ -80,7 +80,6 @@ public class CommandeImpl implements CommandeService {
             orderDetails.add(cmd);
         }
         com.setCommandeDetails(orderDetails);
-
         double tht = 0;
         double ttc = 0;
         double tva = 0;
@@ -98,12 +97,12 @@ public class CommandeImpl implements CommandeService {
         com.setOrd_TotalAddTAxe(tva);
         com.setOrd_TotalAmountLetter(convert(com.getOrd_TotalTAxe()));
         com.setOrd_reference(generateCommandeNumber());
-        com.setOrd_IdSupplier(commandeDTO.getOrd_IdSupplier());
-        com.setOrd_IdCustomer(commandeDTO.getOrd_IdCustomer());
-        com.setOrd_object(commandeDTO.getOrd_object());
-        com.setOrd_TypeOrder(commandeDTO.getOrd_TypeOrder());
-        com.setOrd_DeliveryDateDesired(commandeDTO.getOrd_DeliveryDateDesired());
-        com.setOrd_OrderCategory(commandeDTO.getOrd_OrderCategory());
+        com.setOrd_IdSupplier(commandeDTO.getIdSupplier());
+        com.setOrd_IdCustomer(commandeDTO.getIdCustomer());
+        com.setOrd_object(commandeDTO.getObject());
+        com.setOrd_TypeOrder(commandeDTO.getTypeOrder());
+        com.setOrd_DeliveryDateDesired(commandeDTO.getDeliveryDateDesired());
+        com.setOrd_OrderCategory(commandeDTO.getOrderedCategory());
 
         return commandeRepository.save(com);
     }
@@ -111,21 +110,21 @@ public class CommandeImpl implements CommandeService {
     @Override
     public Commande update(CommandeDTO commandeDTO) {
         Commande com = new Commande();
-        com.setOrd_id(commandeDTO.getOrd_IdCustomer());
+        com.setOrd_id(commandeDTO.getId());
         List<CommandeDetails> orderDetails = new ArrayList<>();
         for (CommandeDetailDTO commandeDetailDTO : commandeDTO.getCommandeDetails()){
             CommandeDetails cmd = new CommandeDetails();
-            cmd.setOod_id(commandeDetailDTO.getOod_id());
+            cmd.setOod_id(commandeDetailDTO.getId());
             Product product = productRepo.findById(commandeDetailDTO.getProduct()).orElseThrow(EntityNotFoundException::new);
             cmd.setOod_productDesignation(product.getDesignation());
             cmd.setOod_productReference(product.getReference());
             cmd.setOod_unitPrice(product.getUnitPrice());
             cmd.setOod_reference(generateComDetailsNumber());
-            cmd.setOod_quantity(commandeDetailDTO.getOod_quantity());
-            cmd.setOod_incomeTAxe(commandeDetailDTO.getOod_incomeTAxe());
+            cmd.setOod_quantity(commandeDetailDTO.getQuantity());
+            cmd.setOod_incomeTAxe(commandeDetailDTO.getIncommodeTAAxe());
             Double pht = cmd.getOod_quantity() * cmd.getOod_unitPrice();
             cmd.setOod_pretaxTotal(pht);
-            cmd.setOod_valueAddTAxe(commandeDetailDTO.getOod_valueAddTAxe());
+            cmd.setOod_valueAddTAxe(commandeDetailDTO.getValueAddTAxe());
             double ttc1 = 0;double ir = 0;double ttc = 0;
             ir = cmd.getOod_pretaxTotal() * (cmd.getOod_incomeTAxe()/100);
             cmd.setOod_incomeAmount(ir);
@@ -160,12 +159,12 @@ public class CommandeImpl implements CommandeService {
         com.setOrd_TotalAddTAxe(tva);
         com.setOrd_TotalAmountLetter(convert(com.getOrd_TotalTAxe()));
         com.setOrd_reference(generateCommandeNumber());
-        com.setOrd_IdSupplier(commandeDTO.getOrd_IdSupplier());
-        com.setOrd_IdCustomer(commandeDTO.getOrd_IdCustomer());
-        com.setOrd_object(commandeDTO.getOrd_object());
-        com.setOrd_TypeOrder(commandeDTO.getOrd_TypeOrder());
-        com.setOrd_DeliveryDateDesired(commandeDTO.getOrd_DeliveryDateDesired());
-        com.setOrd_OrderCategory(commandeDTO.getOrd_OrderCategory());
+        com.setOrd_IdSupplier(commandeDTO.getIdSupplier());
+        com.setOrd_IdCustomer(commandeDTO.getIdCustomer());
+        com.setOrd_object(commandeDTO.getObject());
+        com.setOrd_TypeOrder(commandeDTO.getTypeOrder());
+        com.setOrd_DeliveryDateDesired(commandeDTO.getDeliveryDateDesired());
+        com.setOrd_OrderCategory(commandeDTO.getOrderedCategory());
 
         return commandeRepository.save(com);
     }
@@ -323,8 +322,8 @@ public class CommandeImpl implements CommandeService {
     }
 
     public String generateCommandeNumber(){
-        int lastId;
-        if (commandeRepository.lastId() == null) {
+        int lastId ;
+        if (commandeRepository.lastId() == null){
             lastId = 1;
         } else {
             lastId = commandeRepository.lastId() +1;
@@ -334,8 +333,8 @@ public class CommandeImpl implements CommandeService {
     }
 
     private String generateComDetailsNumber() {
-        int lastId;
-        if (commandeDetailsRepository.lastId() == null) {
+        int lastId  ;
+        if (commandeDetailsRepository.lastId() == null){
             lastId = 1;
         } else {
             lastId = commandeDetailsRepository.lastId() +1;
