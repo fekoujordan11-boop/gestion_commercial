@@ -26,7 +26,7 @@ public class ProductControllers {
     private final ProductService productService;
     private final ProductRepo productRepo;
 
-    public ProductControllers(ProductService productService, ProductRepo productRepo) {
+    public ProductControllers(ProductService productService, MediaRepository mediaRepository, ProductRepo productRepo) {
         this.productService = productService;
         this.productRepo = productRepo;
     }
@@ -52,17 +52,17 @@ public class ProductControllers {
     @GetMapping("/All_prod")
     public List<Product> Allprod(){
         log.info("getting all prod.....");
-        return productService.All_product();
+        return productService.Allproduct();
     }
 
     @PostMapping("/delete/{prod_id}")
     public void deleteProd(@PathVariable(name = "prod_id") Long prod_id){
-        productService.delete_prod(prod_id);
+        productService.deleteprod(prod_id);
     }
 
     @GetMapping("/count")
     public Long countProd(){
-        return productService.countProByCat();
+        return productService.countProBycat();
     }
 
 

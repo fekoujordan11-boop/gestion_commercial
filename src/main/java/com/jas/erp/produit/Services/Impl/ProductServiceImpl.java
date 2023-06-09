@@ -120,17 +120,17 @@ public class ProductServiceImpl implements ProductService {
     }
 
     @Override
-    public List<Product> All_product() {
+    public List<Product> Allproduct() {
         return productRepo.findAll();
     }
 
     @Override
-    public void delete_prod(Long pro_id) {
+    public void deleteprod(Long pro_id) {
        productRepo.deleteById(pro_id);
     }
 
     @Override
-    public Long countProByCat() {
+    public Long countProBycat() {
         return productRepo.count();
     }
 

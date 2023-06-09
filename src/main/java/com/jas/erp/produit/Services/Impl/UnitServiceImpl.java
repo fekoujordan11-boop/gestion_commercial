@@ -14,7 +14,7 @@ public class UnitServiceImpl implements UnitService {
     private final UnitRepo unitRepo;
 
     @Override
-    public Unit createUnit(UnitDTO unitDTO) {
+    public Unit createunit(UnitDTO unitDTO) {
         Unit un = new Unit();
         un.setName(unitDTO.getName());
         un.setSymbol(unitDTO.getSymbol());
