@@ -1,6 +1,6 @@
 package com.jas.erp.tierce.Service.Implements;
 
-import com.jas.erp.PersonnalAccount.Model.PersonalAccount;
+
 import com.jas.erp.PersonnalAccount.Service.PersonalAccountService;
 import com.jas.erp.tierce.DTO.LocationDTO;
 import com.jas.erp.tierce.DTO.PersonDTO;
@@ -18,11 +18,7 @@ import java.util.List;
 public class PersonImpl implements PersonService {
 
     private final PersonRepo personrepo;
-    private final EmployeeService emService;
-    private final SalesRepresentativesService spService;
-    private final SupplierService supService;
-    private final CustomerService cusService;
-    private final PersonalAccountService personalService;
+
 
     @Override
     public Person create(PersonDTO personDTO) {
@@ -56,29 +52,6 @@ public class PersonImpl implements PersonService {
             adress.add(lo);
         }
         pers.setAdres(adress);
-
-        pers.setRole(personDTO.getRole());
-        switch (personDTO.getRole()) {
-            case EMPLOYEE -> {
-                Employee em = emService.create(personDTO.getJob());
-                pers.setJob(em);
-            }
-            case SALESREPRESENTATIVE -> {
-                SalesRepresentatives sp = spService.create(personDTO.getSales());
-                pers.setSales(sp);
-            }
-            case SUPPLIER -> {
-                Supplier sup = supService.create(personDTO.getSupplier());
-                pers.setSupplier(sup);
-            }
-            case CUSTOMER -> {
-                Customer cus = cusService.create(personDTO.getCustomer());
-                pers.setCustomer(cus);
-            }
-            default -> throw new IllegalStateException("Unexpected value: " + personDTO.getRole());
-        }
-        PersonalAccount persA = personalService.create(personDTO.getPersonnalAccount());
-        pers.setPersonalAccount(persA);
         return personrepo.save(pers);
     }
 

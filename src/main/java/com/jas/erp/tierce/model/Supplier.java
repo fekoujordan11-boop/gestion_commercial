@@ -1,6 +1,7 @@
 package com.jas.erp.tierce.model;
 
 import com.jas.erp.commande.Models.Statut;
+import com.jas.erp.tierce.Enums.DefaultPerson;
 import com.jas.erp.tierce.Enums.Statuts;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -20,7 +21,7 @@ public class Supplier {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long id ;
-    private Boolean isDefault;
+    private DefaultPerson isDefault;
     private Statuts statuts;
     @OneToOne(cascade = CascadeType.ALL)
     @JoinColumn( name="moralperson_id" )

@@ -30,4 +30,10 @@ public class RolePersonController {
         return roleService.printPdf(response,role);
     }
 
+    @GetMapping("/prints/{id}")
+    public String printTiers(HttpServletResponse response,@PathVariable long id) throws IOException {
+        response.setContentType("application/pdf");
+        return roleService.printTiers(response,id);
+    }
+
 }

@@ -47,22 +47,5 @@ public class Person {
     @OneToMany(mappedBy = "user_id", cascade = CascadeType.ALL)
     @JsonManagedReference
     private List<Location> adres = new ArrayList<>();
-    private Roles role;
-    @OneToOne
-    @JoinColumn( name="employe_id" )
-    private Employee job;
-    @OneToOne
-    @JoinColumn( name="sales_id" )
-    private SalesRepresentatives  sales;
-    @OneToOne
-    @JoinColumn( name="customer_id" )
-    private Customer customer;
-    @OneToOne
-    @JoinColumn( name="supplier_id" )
-    private Supplier supplier;
-    @OneToOne(cascade = CascadeType.ALL)
-    @JoinColumn( name="persAcc_id")
-    private PersonalAccount personalAccount;
-
 
 }

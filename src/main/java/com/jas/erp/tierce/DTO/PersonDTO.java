@@ -30,11 +30,5 @@ public class PersonDTO {
     private String pseudo;
     private List<LocationDTO> ares = new ArrayList<>();
     private Statuts statuts;
-    private Roles role;
-    private SalesRepresentativesDTO sales;
-    private EmployeeDTO job;
-    private CustomerDTO customer;
-    private SupplierDTO supplier;
-    private PersonnalAccountDTO personnalAccount;
 
 }

@@ -48,11 +48,11 @@ public class CommandedetailsImpl implements CommandeDetailsService {
         cmd.setOod_productReference(product.getReference());
         cmd.setOod_unitPrice(product.getUnitPrice());
         cmd.setOod_reference(generateComDetailsNumber());
-        cmd.setOod_quantity(commandeDetailDTO.getOod_quantity());
-        cmd.setOod_incomeTAxe(commandeDetailDTO.getOod_incomeTAxe());
+        cmd.setOod_quantity(commandeDetailDTO.getQuantity());
+        cmd.setOod_incomeTAxe(commandeDetailDTO.getIncommodeTAAxe());
         Double pht = cmd.getOod_quantity() * cmd.getOod_unitPrice();
         cmd.setOod_pretaxTotal(pht);
-        cmd.setOod_valueAddTAxe(commandeDetailDTO.getOod_valueAddTAxe());
+        cmd.setOod_valueAddTAxe(commandeDetailDTO.getValueAddTAxe());
         double ttc1 = 0;double ir = 0;double ttc = 0;
         ir = cmd.getOod_pretaxTotal() * (cmd.getOod_incomeTAxe()/100);
         cmd.setOod_incomeAmount(ir);
@@ -86,11 +86,11 @@ public class CommandedetailsImpl implements CommandeDetailsService {
         cmd.setOod_productReference(product.getReference());
         cmd.setOod_unitPrice(product.getUnitPrice());
         cmd.setOod_reference(generateComDetailsNumber());
-        cmd.setOod_quantity(commandeDetailDTO.getOod_quantity());
-        cmd.setOod_incomeTAxe(commandeDetailDTO.getOod_incomeTAxe());
+        cmd.setOod_quantity(commandeDetailDTO.getQuantity());
+        cmd.setOod_incomeTAxe(commandeDetailDTO.getIncommodeTAAxe());
         Double pht = cmd.getOod_quantity() * cmd.getOod_unitPrice();
         cmd.setOod_pretaxTotal(pht);
-        cmd.setOod_valueAddTAxe(commandeDetailDTO.getOod_valueAddTAxe());
+        cmd.setOod_valueAddTAxe(commandeDetailDTO.getValueAddTAxe());
         double ttc1 = 0;double ir = 0;double ttc = 0;
         ir = cmd.getOod_pretaxTotal() * (cmd.getOod_incomeTAxe()/100);
         cmd.setOod_incomeAmount(ir);
@@ -174,8 +174,13 @@ public class CommandedetailsImpl implements CommandeDetailsService {
     }
 
     private String generateComDetailsNumber() {
-        int last = commandeDetailsRepository.lastId()+1;
-        String reference = String.format("%05d", last);
+        int lastId  ;
+        if (commandeDetailsRepository.lastId() == null){
+            lastId = 1;
+        } else {
+            lastId = commandeDetailsRepository.lastId()+1;
+        }
+        String reference = String.format("%05d", lastId);
         return "COMD-"+ new SimpleDateFormat("yyyyMMdd").format(new Date())+"-"+reference;
     }
 
