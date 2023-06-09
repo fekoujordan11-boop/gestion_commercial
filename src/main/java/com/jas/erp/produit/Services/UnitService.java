@@ -4,5 +4,5 @@ import com.jas.erp.produit.DTOS.UnitDTO;
 import com.jas.erp.produit.Models.Unit;
 public interface UnitService {
 
-    Unit createunit(UnitDTO unitDTO);
+    Unit createUnit(UnitDTO unitDTO);
 }

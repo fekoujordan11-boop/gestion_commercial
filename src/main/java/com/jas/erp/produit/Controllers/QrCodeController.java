@@ -15,7 +15,7 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequestMapping("Qr")
 @AllArgsConstructor
-public class QRcodeController {
+public class QrCodeController {
 
     private static final int WIDTH =500 ;
     private static final int HEIGHT =500 ;
@@ -30,7 +30,7 @@ public class QRcodeController {
 
 
     @PostMapping("/save")
-    public ResponseEntity<QrCode> saveQr(@RequestParam QRcodeDTO qRcodeDTO, @RequestParam ProductDTO productDTO, @RequestParam  int width, @RequestParam  int height){
+    public ResponseEntity<QrCode> saveQr( @RequestParam ProductDTO productDTO, @RequestParam  int width, @RequestParam  int height){
         return new ResponseEntity<>(qrService.saveQrcode( productDTO, width, height), HttpStatus.CREATED);
     }
 }

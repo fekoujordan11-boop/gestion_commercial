@@ -20,7 +20,6 @@ public class Productline {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long line_id;
-   // private Date deliveryDate;
     private int number;
     private float quantity;
     private String supplier;

@@ -20,6 +20,6 @@ public class UnitController {
 
     @PostMapping("/create")
     public ResponseEntity<Unit> createunit(@RequestBody UnitDTO unitDTO){
-        return new ResponseEntity<>(unitService.createunit(unitDTO), HttpStatus.OK);
+        return new ResponseEntity<>(unitService.createUnit(unitDTO), HttpStatus.OK);
     }
 }
