@@ -1,6 +1,5 @@
 package com.jas.erp.tierce.model;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.jas.erp.PersonnalAccount.Model.PersonalAccount;
 import com.jas.erp.tierce.Enums.Roles;
 import lombok.AllArgsConstructor;

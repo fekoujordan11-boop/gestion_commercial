@@ -1,9 +1,6 @@
 package com.jas.erp.tierce.Service;
 
-import com.jas.erp.tierce.DTO.EmployeeDTO;
-import com.jas.erp.tierce.DTO.PersonDTO;
 import com.jas.erp.tierce.DTO.RoleDTO;
-import com.jas.erp.tierce.Enums.Roles;
 import com.jas.erp.tierce.model.RolePerson;
 
 import javax.servlet.http.HttpServletResponse;

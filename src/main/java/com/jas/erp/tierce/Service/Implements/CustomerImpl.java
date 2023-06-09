@@ -3,7 +3,6 @@ package com.jas.erp.tierce.Service.Implements;
 import com.jas.erp.tierce.DTO.CustomerDTO;
 import com.jas.erp.tierce.Repository.CustomerRepo;
 import com.jas.erp.tierce.Service.CustomerService;
-import com.jas.erp.tierce.Service.MoralPersonService;
 import com.jas.erp.tierce.model.Customer;
 import com.jas.erp.tierce.model.MoralPerson;
 import lombok.AllArgsConstructor;
