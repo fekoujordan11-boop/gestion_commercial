@@ -43,6 +43,8 @@ public class Product {
     @JoinTable(name = "prod_media", joinColumns = {@JoinColumn(name = "prod_id")},
             inverseJoinColumns = {@JoinColumn(name = "media_id")})
     private Set<Media>  media;
-
+//
+//    @OneToOne
+//    private QrCode qrCode;
 
 }
