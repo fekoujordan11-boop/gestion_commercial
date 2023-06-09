@@ -1,7 +1,7 @@
 package com.jas.erp.tierce.Controller;
 
 import com.jas.erp.tierce.DTO.MoralPersonDTO;
-import com.jas.erp.tierce.Service.MoralPersonService;
+import com.jas.erp.tierce.Service.Implements.MoralPersonService;
 import com.jas.erp.tierce.model.MoralPerson;
 import lombok.AllArgsConstructor;
 import org.springframework.http.HttpStatus;

@@ -1,13 +1,18 @@
 package com.jas.erp.sales.model;
 
+import com.fasterxml.jackson.annotation.JsonManagedReference;
+import com.jas.erp.commande.Models.Commande;
 import com.jas.erp.sales.Enums.TypeOrder;
 import jdk.jfr.Percentage;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import org.hibernate.annotations.CreationTimestamp;
 
 import javax.persistence.*;
+import java.util.ArrayList;
 import java.util.Date;
+import java.util.List;
 
 @Entity
 @Data
@@ -21,23 +26,30 @@ public class Invoice {
     private String Invoice_type;
     private float Advanced_amount;
     private String Customer_ref;
-    private float Discount_amount;
-    @Percentage
-    private float discount_rate;
+    private double Discount_amount;
+    private double discount_rate;
     private float income_tax;
-    private float lastReceiptCost;
+    private double lastReceiptCost;
     private Date paymentDeadLine;
-    private float preTaxTotal;
+    private double preTaxTotal;
     private String inv_reference;
+    @CreationTimestamp
     private Date registeredDate;
-    private float remaining_amount;
+    private double remaining_amount;
     private String supplierRef;
-    private float total_amount;
+    private double total_amount;
     private String total_amount_letter;
     @Enumerated(EnumType.STRING)
     private TypeOrder typeOrder;
     private Date validation_Date;
-    private float valueAddedTax;
+    private double valueAddedTax;
+
+    @OneToOne
+    private Commande command;
+
+    @OneToMany
+    @JsonManagedReference
+    private List<Payment> payments = new ArrayList<>();
 
     @Override
     public String toString() {
@@ -63,4 +75,5 @@ public class Invoice {
                 ", valueAddedTax=" + valueAddedTax +
                 '}';
     }
+
 }

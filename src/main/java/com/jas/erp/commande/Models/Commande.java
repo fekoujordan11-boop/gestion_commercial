@@ -1,6 +1,8 @@
 package com.jas.erp.commande.Models;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
+import com.jas.erp.sales.model.Invoice;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -40,6 +42,10 @@ public class Commande {
     private int ord_IdSupplier;
     private Date ord_DeliveryDateDesired;
     private String ord_OrderCategory;
+    @OneToOne
+    @JsonBackReference
+    @JoinColumn(name = "inv_command")
+    private Invoice invoice;
 
     @OneToMany(mappedBy = "commande", cascade = CascadeType.ALL,fetch=FetchType.EAGER)
     @JsonManagedReference

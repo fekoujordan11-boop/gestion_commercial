@@ -1,7 +1,6 @@
 package com.jas.erp.tierce.Enums;
 
 public enum CompanyCategory {
-
     SARL,
     ETABLISSEMENT,
     SA,
@@ -9,5 +8,4 @@ public enum CompanyCategory {
     UNIVERSITE,
     EPA,//Etablissement Public Administratif
     MINISTERE,
-
 }

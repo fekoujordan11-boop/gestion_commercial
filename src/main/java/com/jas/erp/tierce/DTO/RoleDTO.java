@@ -4,9 +4,6 @@ import com.jas.erp.PersonnalAccount.DTO.PersonnalAccountDTO;
 import com.jas.erp.tierce.Enums.Roles;
 import lombok.Data;
 
-import javax.persistence.JoinColumn;
-import javax.persistence.OneToOne;
-
 @Data
 public class RoleDTO {
 
