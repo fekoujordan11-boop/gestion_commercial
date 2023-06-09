@@ -10,6 +10,7 @@ import lombok.NoArgsConstructor;
 import org.hibernate.annotations.CreationTimestamp;
 
 import javax.persistence.*;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
@@ -48,7 +49,7 @@ public class Invoice {
 
     @OneToMany
     @JsonManagedReference
-    private List<Payment> payments;
+    private List<Payment> payments = new ArrayList<>();
 
     @Override
     public String toString() {
@@ -74,4 +75,5 @@ public class Invoice {
                 ", valueAddedTax=" + valueAddedTax +
                 '}';
     }
+
 }
