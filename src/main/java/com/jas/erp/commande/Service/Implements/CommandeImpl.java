@@ -181,7 +181,7 @@ public class CommandeImpl implements CommandeService {
     public Optional<Commande> getOrder(int id) {return commandeRepository.findById(id);}
 
     @Override
-    public String printpdf(HttpServletResponse response,int id) throws IOException {
+    public String printPdf(HttpServletResponse response,int id) throws IOException {
 
         PdfWriter pdfwritter = new PdfWriter(response.getOutputStream());
         PdfDocument pdfDocument = new PdfDocument(pdfwritter);

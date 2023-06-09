@@ -20,7 +20,7 @@ public class MoralPersonDTO {
     private Date creationDate;
     private Date lastUpdateDate;
     private String logo;
-    private String NUI;
+    private String nui;
     private String tradeRegister;
     private double tva;
     private String website;

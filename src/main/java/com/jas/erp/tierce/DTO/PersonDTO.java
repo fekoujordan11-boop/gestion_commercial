@@ -1,5 +1,6 @@
 package com.jas.erp.tierce.DTO;
 
+import com.jas.erp.PersonnalAccount.DTO.PersonnalAccountDTO;
 import com.jas.erp.tierce.Enums.Statuts;
 import lombok.Data;
 
@@ -28,4 +29,5 @@ public class PersonDTO {
     private String pseudo;
     private List<LocationDTO> ares = new ArrayList<>();
     private Statuts statuts;
+
 }

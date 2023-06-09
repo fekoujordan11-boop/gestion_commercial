@@ -2,7 +2,7 @@ package com.jas.erp.tierce.Service.Implements;
 
 import com.jas.erp.tierce.DTO.LocationDTO;
 import com.jas.erp.tierce.DTO.PersonDTO;
-import com.jas.erp.tierce.Repository.Personrepo;
+import com.jas.erp.tierce.Repository.PersonRepo;
 import com.jas.erp.tierce.Service.LocationService;
 import com.jas.erp.tierce.Service.PersonService;
 import com.jas.erp.tierce.model.Location;
@@ -17,7 +17,7 @@ import java.util.List;
 @AllArgsConstructor
 public class PersonImpl implements PersonService {
 
-    private final Personrepo personrepo;
+    private final PersonRepo personrepo;
     private final LocationService locationService;
 
     @Override

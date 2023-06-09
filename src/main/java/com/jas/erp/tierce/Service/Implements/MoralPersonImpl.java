@@ -26,7 +26,7 @@ public class MoralPersonImpl implements MoralPersonService {
     private MoralPerson getMoralPerson(MoralPersonDTO moralPersonDTO, MoralPerson mp) {
         mp.setAcronym(moralPersonDTO.getAcronym());
         mp.setLogo(moralPersonDTO.getLogo());
-        mp.setNUI(moralPersonDTO.getNUI());
+        mp.setNUI(moralPersonDTO.getNui());
         mp.setTaxPayerNumber(moralPersonDTO.getTaxPayerNumber());
         mp.setTradeRegister(moralPersonDTO.getTradeRegister());
         mp.setTva(moralPersonDTO.getTva());

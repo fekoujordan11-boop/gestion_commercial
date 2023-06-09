@@ -2,7 +2,7 @@ package com.jas.erp.tierce.Service.Implements;
 
 import com.jas.erp.tierce.DTO.LocationDTO;
 import com.jas.erp.tierce.Repository.LocationRepo;
-import com.jas.erp.tierce.Repository.Personrepo;
+import com.jas.erp.tierce.Repository.PersonRepo;
 import com.jas.erp.tierce.Service.LocationService;
 import com.jas.erp.tierce.model.Location;
 import com.jas.erp.tierce.model.Person;
@@ -16,7 +16,7 @@ import javax.persistence.EntityNotFoundException;
 public class LocationImpl implements LocationService {
 
     private final LocationRepo locationRepo;
-    private final Personrepo personrepo;
+    private final PersonRepo personrepo;
     @Override
     public Location create(LocationDTO locationDTO) {
         Location lo = new Location();

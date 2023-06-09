@@ -1,6 +1,7 @@
 package com.jas.erp.tierce.model;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.jas.erp.PersonnalAccount.Model.PersonalAccount;
 import com.jas.erp.tierce.Enums.Roles;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -31,8 +32,10 @@ public class RolePerson {
     @JoinColumn( name="customer_id" )
     private Customer customer;
     @OneToOne
-    @JsonIgnore
     @JoinColumn( name="supplier_id" )
     private Supplier supplier;
+    @OneToOne(cascade = CascadeType.ALL)
+    @JoinColumn( name="persAcc_id")
+    private PersonalAccount personalAccount;
 
 }

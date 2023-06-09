@@ -1,7 +1,7 @@
 package com.jas.erp.tierce.Controller;
 
 import com.jas.erp.tierce.DTO.PersonDTO;
-import com.jas.erp.tierce.Repository.Personrepo;
+import com.jas.erp.tierce.Repository.PersonRepo;
 import com.jas.erp.tierce.Service.PersonService;
 import com.jas.erp.tierce.Specification.PersonSpec;
 import com.jas.erp.tierce.model.Person;
@@ -17,7 +17,7 @@ import java.util.List;
 @AllArgsConstructor
 public class PersonController {
     private final PersonService personService;
-    private final Personrepo personRepo;
+    private final PersonRepo personRepo;
 
     @DeleteMapping("{id}")
     public void delete(@PathVariable  long id) {personService.delete(id);}

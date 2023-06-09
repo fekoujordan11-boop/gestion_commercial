@@ -18,5 +18,5 @@ public interface CommandeService {
     void delete(int id);
     List<Commande> findAll();
     Optional<Commande> getOrder(int id);
-    String printpdf(HttpServletResponse response,int id)throws IOException;
+    String printPdf(HttpServletResponse response,int id)throws IOException;
 }
