@@ -14,17 +14,11 @@ import com.itextpdf.layout.element.Cell;
 import com.itextpdf.layout.element.Image;
 import com.itextpdf.layout.element.Paragraph;
 import com.itextpdf.layout.element.Table;
-import com.itextpdf.layout.property.HorizontalAlignment;
 import com.itextpdf.layout.property.TextAlignment;
 import com.itextpdf.layout.property.VerticalAlignment;
 import com.jas.erp.PersonnalAccount.Model.PersonalAccount;
 import com.jas.erp.PersonnalAccount.Service.PersonalAccountService;
-import com.jas.erp.commande.Exception.ResourceNotFoundException;
-import com.jas.erp.commande.Models.Commande;
-import com.jas.erp.commande.Models.CommandeDetails;
 import com.jas.erp.tierce.DTO.RoleDTO;
-import com.jas.erp.tierce.Enums.Roles;
-import com.jas.erp.tierce.Repository.PersonRepo;
 import com.jas.erp.tierce.Repository.RoleRepo;
 import com.jas.erp.tierce.Service.*;
 import com.jas.erp.tierce.model.*;
@@ -33,12 +27,8 @@ import org.springframework.stereotype.Service;
 
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
-import java.text.NumberFormat;
 import java.time.LocalDate;
-import java.util.ArrayList;
-import java.util.Date;
 import java.util.List;
-import java.util.Locale;
 
 import static com.jas.erp.tierce.Enums.Roles.*;
 
@@ -47,7 +37,7 @@ import static com.jas.erp.tierce.Enums.Roles.*;
 public class RoleImpl implements RoleService {
 
     private final RoleRepo roleRepo;
-    private final RolePerson rolePerson;
+
     private final PersonService personSer;
 //  private final PersonRepo personRepo;
     private final EmployeeService emService;

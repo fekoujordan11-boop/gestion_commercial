@@ -1,7 +1,6 @@
 package com.jas.erp.tierce.model;
 
 import com.fasterxml.jackson.annotation.JsonManagedReference;
-import com.jas.erp.PersonnalAccount.Model.PersonalAccount;
 import com.jas.erp.tierce.Enums.Statuts;
 import lombok.AllArgsConstructor;
 import lombok.Data;

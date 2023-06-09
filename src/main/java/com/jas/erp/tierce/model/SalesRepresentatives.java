@@ -1,5 +1,6 @@
 package com.jas.erp.tierce.model;
 
+
 import com.jas.erp.tierce.Enums.Statuts;
 import lombok.AllArgsConstructor;
 import lombok.Data;

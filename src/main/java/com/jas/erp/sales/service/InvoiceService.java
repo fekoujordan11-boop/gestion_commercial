@@ -8,6 +8,6 @@ import java.util.List;
 public interface InvoiceService {
 
     Invoice GenerateInvoice(InvoiceDTO invoiceDTO , int commandId,int cmDetailsId);
-    Invoice EditInvoice(InvoiceDTO invoiceDTO);
     List<Invoice> GetAllInvoice ();
+
 }
