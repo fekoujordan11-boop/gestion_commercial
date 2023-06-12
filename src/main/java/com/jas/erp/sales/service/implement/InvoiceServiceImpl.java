@@ -4,6 +4,7 @@ import com.jas.erp.commande.Models.Commande;
 import com.jas.erp.commande.Models.CommandeDetails;
 import com.jas.erp.commande.Repository.CommandeDetailsRepository;
 import com.jas.erp.commande.Repository.CommandeRepository;
+import com.jas.erp.commande.Service.CommandeService;
 import com.jas.erp.sales.DTO.InvoiceDTO;
 import com.jas.erp.sales.DTO.PaymentDTO;
 import com.jas.erp.sales.Enums.Status;
@@ -31,6 +32,7 @@ public class InvoiceServiceImpl implements InvoiceService {
     private final CommandeRepository commandRepository;
     private final CommandeDetailsRepository commandeDetailsRepository;
     private final PaymentRepository paymentRepository;
+    private final CommandeService commandeService;
 
 
 
@@ -46,25 +48,27 @@ public class InvoiceServiceImpl implements InvoiceService {
         invoice.setTotal_amount(command.getOrd_PreTAxAmount());
         invoice.setTotal_amount_letter(command.getOrd_TotalAmountLetter());
         invoice.setDiscount_rate(invoiceDTO.getDiscount_rate());
+        invoice.setValueAddedTax(commandeDetails.getOod_valueAddTAxe());
         invoice.setDiscount_amount(calculateDiscount(command.getOrd_PreTAxAmount(),invoice.getDiscount_rate()));
         invoice.setPaymentDeadLine(invoiceDTO.getPaymentDeadLine());
         invoice.setRegisteredDate(invoiceDTO.getRegisteredDate());
         invoice.setTotal_amount(command.getOrd_PreTAxAmount());
-        invoice.setTotal_amount_letter(command.getOrd_TotalAmountLetter());
-        invoice.setValueAddedTax(commandeDetails.getOod_valueAddTAxe());
 
+        invoice.setTotal_amount_letter(command.getOrd_TotalAmountLetter());
 
         List<Payment> payments = new ArrayList<>();
 
         for (PaymentDTO paymentDTO : invoiceDTO.getPaymentDTOS()) {
             Payment payment = new Payment();
             payment.setPay_amount(paymentDTO.getPay_amount());
+            payment.setPay_amount_letter(commandeService.convert(paymentDTO.getPay_amount()));
             payment.setPaymentMode(paymentDTO.getPaymentMode());
             payment.setPayment_date(paymentDTO.getPayment_date());
             payment.setStatus(Status.COMPLETED);
             payment.setSupplier_account_ref(paymentDTO.getSupplier_account_ref());
             payment.setPayment_state(paymentDTO.getPayment_state());
             invoice.setRemaining_amount(remainingAmount(invoice.getDiscount_amount(),payment.getPay_amount()));
+            invoice.setRemaining_amount_letter(commandeService.convert(invoice.getRemaining_amount()));
             payment.setPay_VISA(paymentDTO.getPay_VISA());
             payment.setInvoice(invoice);
             paymentRepository.save(payment);
@@ -90,7 +94,8 @@ public class InvoiceServiceImpl implements InvoiceService {
     }
 
     public double calculateDiscount(double totalAmount , double discount_rate ){
-        double discount = (totalAmount*discount_rate)/100;
+        double percentage = (totalAmount*discount_rate)/100;
+        double discount = totalAmount-percentage;
         return discount;
     }
 
@@ -111,6 +116,7 @@ public class InvoiceServiceImpl implements InvoiceService {
         payment.setPayment_date(paymentDTO.getPayment_date());
         payment.setSupplier_account_ref(paymentDTO.getSupplier_account_ref());
         payment.setPay_VISA(paymentDTO.getPay_VISA());
+        payment.setStatus(Status.COMPLETED);
         payment.setStatus(paymentDTO.getStatus());
         payment.setPayment_state(paymentDTO.getPayment_state());
         paymentRepository.save(payment);
@@ -121,6 +127,7 @@ public class InvoiceServiceImpl implements InvoiceService {
         // Mettre à jour le montant restant à payer
         double remainingAmount = invoice.getRemaining_amount() - payment.getPay_amount();
         invoice.setRemaining_amount(remainingAmount);
+        invoice.setRemaining_amount_letter(commandeService.convert(remainingAmount));
 
         // Mettre à jour la facture avec la liste de paiements modifiée
         invoice.setPayments(payments);
@@ -156,7 +163,6 @@ public class InvoiceServiceImpl implements InvoiceService {
             log.info("Le paiement n'a pas été trouvé dans la liste");
             return;
         }
-
         // Supprimer le paiement de la liste
         payments.remove(paymentToRemove);
 
@@ -164,9 +170,13 @@ public class InvoiceServiceImpl implements InvoiceService {
         double remainingAmount = invoice.getRemaining_amount() + paymentToRemove.getPay_amount();
         invoice.setRemaining_amount(remainingAmount);
 
+        if (remainingAmount == 0 || paymentToRemove.getPay_amount() > remainingAmount) {
+            // Le montant restant est déjà de zéro ou le montant du paiement est supérieur au montant restant
+            // Il n'est pas possible d'effectuer un paiement supplémentaire
+            return;
+        }
         // Mettre à jour la facture avec la liste de paiements modifiée
         invoice.setPayments(payments);
-
         // Enregistrer les modifications dans la base de données
         invoiceRepository.save(invoice);
     }
@@ -175,6 +185,55 @@ public class InvoiceServiceImpl implements InvoiceService {
     public double remainingAmount(double discount_amount , double pay_amount){
         double remaining = discount_amount-pay_amount;
         return remaining;
+    }
+
+    @Override
+    @Transactional
+    public Payment updateInvoicePayment(PaymentDTO paymentDTO,long inv_id,long pay_id){
+        Invoice invoice = invoiceRepository.findById(inv_id)
+                .orElseThrow(EntityNotFoundException::new);
+        List<Payment> payments = invoice.getPayments();
+
+        if (payments == null || payments.isEmpty()) {
+            // La liste de paiements est vide, rien à supprimer
+            log.info("La liste de paiements est vide, rien à supprimer");
+        }
+
+        // Rechercher le paiement à supprimer
+        Payment paymentToUpdate = null;
+        for (Payment payment : payments) {
+            if (payment.getPay_id() == pay_id) {
+                paymentToUpdate = payment;
+                break;
+            }
+        }
+
+        if (paymentToUpdate == null) {
+            // Le paiement n'a pas été trouvé dans la liste
+            log.info("Le paiement n'a pas été trouvé dans la liste");
+        }
+
+        Payment payment = new Payment();
+        payment.setPay_id(paymentDTO.getPay_id());
+        payment.setPaymentMode(paymentDTO.getPaymentMode());
+        payment.setPayment_state(paymentDTO.getPayment_state());
+        payment.setPayment_date(paymentDTO.getPayment_date());
+        payment.setStatus(Status.COMPLETED);
+        payment.setSupplier_account_ref(paymentDTO.getSupplier_account_ref());
+        payment.setPay_VISA(paymentDTO.getPay_VISA());
+        payment.setPay_amount(paymentDTO.getPay_amount());
+        paymentRepository.save(payment);
+        invoice.setPayments(payments);
+        invoiceRepository.save(invoice);
+
+        return payment;
+    }
+
+    @Override
+    public List<Payment> getInvoicePayments(long inv_id){
+        Invoice invoice = invoiceRepository.findById(inv_id).orElseThrow(EntityNotFoundException::new);
+        invoice.getPayments();
+        return paymentRepository.findAll();
     }
 
 

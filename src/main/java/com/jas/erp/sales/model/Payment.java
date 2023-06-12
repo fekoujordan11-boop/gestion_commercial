@@ -21,6 +21,7 @@ public class Payment {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long pay_id;
     private double pay_amount;
+    private String pay_amount_letter;
     @Enumerated(EnumType.STRING)
     private PaymentMode paymentMode;
     @CreationTimestamp
@@ -28,6 +29,7 @@ public class Payment {
     private String supplier_account_ref;
     private String Pay_VISA;
     private String payment_state;
+    @Enumerated(value = EnumType.STRING)
     private Status status;
     @OneToOne
     @JsonBackReference
