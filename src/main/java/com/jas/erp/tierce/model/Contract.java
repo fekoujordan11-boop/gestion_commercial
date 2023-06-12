@@ -22,6 +22,7 @@ public class Contract {
     private Date endDate;
     private Date startDate;
     private String reference;
+    @Enumerated(EnumType.STRING)
     private ContractType contractType;
     @ManyToOne @JoinColumn(name="employee_id", nullable=false)
     private Employee employee_id;

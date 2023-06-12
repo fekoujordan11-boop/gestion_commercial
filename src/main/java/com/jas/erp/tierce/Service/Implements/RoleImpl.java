@@ -18,13 +18,17 @@ import com.itextpdf.layout.property.TextAlignment;
 import com.itextpdf.layout.property.VerticalAlignment;
 import com.jas.erp.PersonnalAccount.Model.PersonalAccount;
 import com.jas.erp.PersonnalAccount.Service.PersonalAccountService;
+import com.jas.erp.tierce.Utils.ListeCustomer;
+import com.jas.erp.tierce.Utils.ListeEmployee;
 import com.jas.erp.tierce.DTO.RoleDTO;
-import com.jas.erp.tierce.Enums.DefaultPerson;
 import com.jas.erp.tierce.Enums.Roles;
 import com.jas.erp.tierce.Repository.RoleRepo;
 import com.jas.erp.tierce.Service.*;
+import com.jas.erp.tierce.Utils.ListeSales;
+import com.jas.erp.tierce.Utils.ListeSupplier;
 import com.jas.erp.tierce.model.*;
 import lombok.AllArgsConstructor;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 import javax.persistence.EntityNotFoundException;
@@ -76,14 +80,70 @@ public class RoleImpl implements RoleService {
             }
             default -> throw new IllegalStateException("Unexpected value: " + roleDTO.getRole());
         }
-        PersonalAccount pers = personalService.create(roleDTO.getPersonnalAccount());
-        rp.setPersonalAccount(pers);
+        PersonalAccount personalAccount = personalService.create(roleDTO.getPersonnalAccount());
+        rp.setPersonalAccount(personalAccount);
         return roleRepo.save(rp);
     }
 
     @Override
+    public List<ListeEmployee> listeEmployee(String tri,String sortBy) {
+        Sort sort;
+        List<ListeEmployee> personList = null;
+        if (tri.equals("AZ")){
+            sort = Sort.by(Sort.Direction.ASC, sortBy);
+            personList =  roleRepo.findAllByEmployee(sort);
+        }else if (tri.equals("ZA")){
+            sort = Sort.by(Sort.Direction.DESC, sortBy);
+            personList =  roleRepo.findAllByEmployee(sort);
+        }
+        return personList;
+    }
+
+    @Override
+    public List<ListeCustomer> listeCustomer(String tri,String sortBy) {
+        Sort sort;
+        List<ListeCustomer> personList = null;
+        if (tri.equals("AZ")){
+            sort = Sort.by(Sort.Direction.ASC, sortBy);
+            personList =  roleRepo.findAllByCustomer(sort);
+        }else if (tri.equals("ZA")){
+            sort = Sort.by(Sort.Direction.DESC, sortBy);
+            personList =  roleRepo.findAllByCustomer(sort);
+        }
+        return personList;
+    }
+
+    @Override
+    public List<ListeSales> listeSales(String tri, String sortBy) {
+        Sort sort;
+        List<ListeSales> personList = null;
+        if (tri.equals("AZ")){
+            sort = Sort.by(Sort.Direction.ASC, sortBy);
+            personList =  roleRepo.findAllBySales(sort);
+        }else if (tri.equals("ZA")){
+            sort = Sort.by(Sort.Direction.DESC, sortBy);
+            personList =  roleRepo.findAllBySales(sort);
+        }
+        return personList;
+    }
+
+    @Override
+    public List<ListeSupplier> listeSupplier(String tri, String sortBy) {
+        Sort sort;
+        List<ListeSupplier> personList = null;
+        if (tri.equals("AZ")){
+            sort = Sort.by(Sort.Direction.ASC, sortBy);
+            personList =  roleRepo.findAllBySupplier(sort);
+        }else if (tri.equals("ZA")){
+            sort = Sort.by(Sort.Direction.DESC, sortBy);
+            personList =  roleRepo.findAllBySupplier(sort);
+        }
+        return personList;
+    }
+
+    @Override
     public String printPdf(HttpServletResponse response, Roles roles) throws IOException {
-        List<RolePerson> role = roleRepo.findAll();
+        List<RolePerson> role = roleRepo.findAllRole();
         PdfWriter pdfWriter = new PdfWriter(response.getOutputStream());
         PdfDocument pdfDocument = new PdfDocument(pdfWriter);
         pdfDocument. setDefaultPageSize(PageSize.A4);

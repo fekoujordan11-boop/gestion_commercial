@@ -24,6 +24,7 @@ public class Employee {
     private String qualité;
     private String service;
     private String socialNumber;
+    @Enumerated(EnumType.STRING)
     private Statuts statuts;
 
 }

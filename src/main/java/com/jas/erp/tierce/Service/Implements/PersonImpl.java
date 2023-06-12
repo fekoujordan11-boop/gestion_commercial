@@ -1,13 +1,13 @@
 package com.jas.erp.tierce.Service.Implements;
 
 
-import com.jas.erp.PersonnalAccount.Service.PersonalAccountService;
 import com.jas.erp.tierce.DTO.LocationDTO;
 import com.jas.erp.tierce.DTO.PersonDTO;
 import com.jas.erp.tierce.Repository.PersonRepo;
 import com.jas.erp.tierce.Service.*;
 import com.jas.erp.tierce.model.*;
 import lombok.AllArgsConstructor;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -97,5 +97,16 @@ public class PersonImpl implements PersonService {
     public void delete(long id) {personrepo.deleteById(id);}
 
     @Override
-    public List<Person> liste() {return personrepo.findAll();}
+    public List<Person> liste(String tri) {
+        Sort sort;
+        List<Person> personList = null;
+        if (tri.equals("AZ")){
+           sort = Sort.by(Sort.Direction.ASC, "name");
+            personList =  personrepo.findAll(sort);
+        }else if (tri.equals("ZA")){
+            sort = Sort.by(Sort.Direction.DESC, "name");
+             personList =  personrepo.findAll(sort);
+        }
+        return personList;
+    }
 }

@@ -38,9 +38,12 @@ public class MoralPerson {
     private double tva;
     private String website;
     private String  description;
-
+    @Enumerated(EnumType.STRING)
     private Devise devise;
+    @Enumerated(EnumType.STRING)
     private CompanyCategory companyCategory;
+    @Enumerated(EnumType.STRING)
     private CompanyType companyType;
+    @Enumerated(EnumType.STRING)
     private Statuts statuts;
 }

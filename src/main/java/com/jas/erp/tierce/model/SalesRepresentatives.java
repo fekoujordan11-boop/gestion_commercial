@@ -22,5 +22,6 @@ public class SalesRepresentatives {
     private String description;
     private String idCard_file;
     private String reference;
+    @Enumerated(EnumType.STRING)
     private Statuts statuts;
 }
