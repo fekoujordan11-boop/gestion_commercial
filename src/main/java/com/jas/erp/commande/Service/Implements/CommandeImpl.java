@@ -347,6 +347,7 @@ public class CommandeImpl implements CommandeService {
 
     private final String[] tens = {"", "", "vingt", "trente", "quarante", "cinquante", "soixante", "soixante-dix", "quatre-vingt", "quatre-vingt-dix"};
 
+    @Override
     public String convert(double montant) {
         int montantEntier = (int) montant;
         int cents = (int) ((montant - montantEntier) * 100);

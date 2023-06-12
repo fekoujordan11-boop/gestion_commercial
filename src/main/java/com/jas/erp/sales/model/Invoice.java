@@ -10,6 +10,7 @@ import lombok.NoArgsConstructor;
 import org.hibernate.annotations.CreationTimestamp;
 
 import javax.persistence.*;
+import javax.validation.constraints.Future;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -29,14 +30,15 @@ public class Invoice {
     private double Discount_amount;
     private double discount_rate;
     private float income_tax;
-    private double lastReceiptCost;
+//    private double lastReceiptCost;
+    @Future(message = "La date limite de paiement doit être une date future")
     private Date paymentDeadLine;
-    private double preTaxTotal;
     private String inv_reference;
     @CreationTimestamp
     private Date registeredDate;
     private double remaining_amount;
-    private String supplierRef;
+    private String remaining_amount_letter;
+//    private String supplierRef;
     private double total_amount;
     private String total_amount_letter;
     @Enumerated(EnumType.STRING)
@@ -61,19 +63,21 @@ public class Invoice {
                 ", Discount_amount=" + Discount_amount +
                 ", discount_rate=" + discount_rate +
                 ", income_tax=" + income_tax +
-                ", lastReceiptCost=" + lastReceiptCost +
+//                ", lastReceiptCost=" + lastReceiptCost +
                 ", paymentDeadLine=" + paymentDeadLine +
-                ", preTaxTotal=" + preTaxTotal +
                 ", inv_reference='" + inv_reference + '\'' +
                 ", registeredDate=" + registeredDate +
                 ", remaining_amount=" + remaining_amount +
-                ", supplierRef='" + supplierRef + '\'' +
+//                ", supplierRef='" + supplierRef + '\'' +
                 ", total_amount=" + total_amount +
                 ", total_amount_letter='" + total_amount_letter + '\'' +
                 ", typeOrder=" + typeOrder +
                 ", validation_Date=" + validation_Date +
-                ", valueAddedTax=" + valueAddedTax +
+//                ", valueAddedTax=" + valueAddedTax +
                 '}';
     }
 
+    public void setRemaining_amount_letter(double discount_amount, double pay_amount) {
+
+    }
 }
