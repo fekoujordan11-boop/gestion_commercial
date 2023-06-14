@@ -1,9 +1,6 @@
 package com.jas.erp.tierce.model;
 
-import com.jas.erp.tierce.Enums.CompanyCategory;
-import com.jas.erp.tierce.Enums.CompanyType;
-import com.jas.erp.tierce.Enums.Devise;
-import com.jas.erp.tierce.Enums.Statuts;
+import com.jas.erp.tierce.Enums.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -24,7 +21,7 @@ public class MoralPerson {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long id;
     private String taxPayerNumber;
-    private String acronym;
+    private String raisonSocial;
     @CreationTimestamp
     @Temporal(TemporalType.DATE)
     @Column(updatable = false)
@@ -44,6 +41,8 @@ public class MoralPerson {
     private CompanyCategory companyCategory;
     @Enumerated(EnumType.STRING)
     private CompanyType companyType;
+    @Enumerated(EnumType.STRING)
+    private Regime regime;
     @Enumerated(EnumType.STRING)
     private Statuts statuts;
 }

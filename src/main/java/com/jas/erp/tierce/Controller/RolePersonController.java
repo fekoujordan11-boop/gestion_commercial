@@ -1,5 +1,6 @@
 package com.jas.erp.tierce.Controller;
 
+import com.jas.erp.tierce.Enums.DefaultPerson;
 import com.jas.erp.tierce.Utils.ListeCustomer;
 import com.jas.erp.tierce.Utils.ListeEmployee;
 import com.jas.erp.tierce.DTO.RoleDTO;
@@ -46,6 +47,12 @@ public class RolePersonController {
     public String printPdf(HttpServletResponse response,@PathVariable Roles role) throws IOException {
         response.setContentType("application/pdf");
         return roleService.printPdf(response,role);
+    }
+
+ @GetMapping("/print/{role}/{defaultPerson}")
+    public String printCostSupp(HttpServletResponse response, @PathVariable Roles role, @PathVariable DefaultPerson defaultPerson) throws IOException {
+        response.setContentType("application/pdf");
+        return roleService.printCostSupp(response,role,defaultPerson);
     }
 
     @GetMapping("/prints/{id}")

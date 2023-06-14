@@ -2,6 +2,7 @@ package com.jas.erp.tierce.Service.Implements;
 
 import com.jas.erp.tierce.DTO.MoralPersonDTO;
 import com.jas.erp.tierce.Enums.Devise;
+import com.jas.erp.tierce.Enums.Regime;
 import com.jas.erp.tierce.Repository.MoralPersonRepo;
 
 import com.jas.erp.tierce.Service.MoralPersonService;
@@ -9,6 +10,8 @@ import com.jas.erp.tierce.model.MoralPerson;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 import java.util.List;
+
+import static com.jas.erp.tierce.Enums.Regime.*;
 
 @Service
 @AllArgsConstructor
@@ -25,19 +28,23 @@ public class MoralPersonImpl implements MoralPersonService {
     }
 
     private MoralPerson getMoralPerson(MoralPersonDTO moralPersonDTO, MoralPerson mp) {
-        mp.setAcronym(moralPersonDTO.getAcronym());
+        mp.setRaisonSocial(moralPersonDTO.getRaisonSocial());
         mp.setLogo(moralPersonDTO.getLogo());
         mp.setNUI(moralPersonDTO.getNui());
         mp.setTaxPayerNumber(moralPersonDTO.getTaxPayerNumber());
         mp.setTradeRegister(moralPersonDTO.getTradeRegister());
-        mp.setTva(moralPersonDTO.getTva());
         mp.setWebsite(moralPersonDTO.getWebsite());
         mp.setDescription(moralPersonDTO.getDescription());
         mp.setDevise(Devise.FCFA);
         mp.setCompanyType(moralPersonDTO.getCompanyType());
         mp.setCompanyCategory(moralPersonDTO.getCompanyCategory());
         mp.setStatuts(moralPersonDTO.getStatuts());
-
+        mp.setRegime(moralPersonDTO.getRegime());
+        if (moralPersonDTO.getRegime() == SIMPLIFIE || moralPersonDTO.getRegime() == IMPOT_LIBERATOIRE){
+            mp.setTva(0);
+        }else if (moralPersonDTO.getRegime() == REEL){
+            mp.setTva(moralPersonDTO.getTva());
+        }
         return moralPersonRepo.save(mp);
     }
 

@@ -2,6 +2,7 @@ package com.jas.erp.tierce.DTO;
 
 import com.jas.erp.tierce.Enums.CompanyCategory;
 import com.jas.erp.tierce.Enums.CompanyType;
+import com.jas.erp.tierce.Enums.Regime;
 import com.jas.erp.tierce.Enums.Statuts;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -16,7 +17,7 @@ public class MoralPersonDTO {
 
     private long id;
     private String taxPayerNumber;
-    private String acronym;
+    private String raisonSocial;
     private Date creationDate;
     private Date lastUpdateDate;
     private String logo;
@@ -27,5 +28,6 @@ public class MoralPersonDTO {
     private String  description;
     private CompanyCategory companyCategory;
     private CompanyType companyType;
+    private Regime regime;
     private Statuts statuts;
 }

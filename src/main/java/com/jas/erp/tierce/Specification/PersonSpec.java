@@ -25,7 +25,6 @@ public class PersonSpec {
     public static Specification<Person> hasName(String name){
         return (root, query, criteriaBuilder) -> criteriaBuilder.like(root.get("name"),"%"+name+"%");
     }
-
     public static Specification<Person> hasPseudo(String pseudo){
         return (root, query, criteriaBuilder) -> criteriaBuilder.like(root.get("pseudo"),"%"+pseudo+"%");
     }
