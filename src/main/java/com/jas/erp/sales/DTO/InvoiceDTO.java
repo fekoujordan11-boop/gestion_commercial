@@ -3,9 +3,7 @@ package com.jas.erp.sales.DTO;
 
 import lombok.Data;
 
-import java.util.ArrayList;
 import java.util.Date;
-import java.util.List;
 
 
 @Data
@@ -23,19 +21,19 @@ public class InvoiceDTO {
     private Date validation_Date;
     private double valueAddedTax;
 
-    private List<PaymentDTO> paymentDTOS ;
+//    private List<PaymentDTO> paymentDTOS ;
 
-    public InvoiceDTO() {
-        paymentDTOS = new ArrayList<>();
-    }
+//    public InvoiceDTO() {
+//        paymentDTOS = new ArrayList<>();
+//    }
 
     // Getter and setter methods for other properties
+//
+//    public List<PaymentDTO> getPaymentDTOS() {
+//        return paymentDTOS;
+//    }
 
-    public List<PaymentDTO> getPaymentDTOS() {
-        return paymentDTOS;
-    }
-
-    public void setPaymentDTOS(List<PaymentDTO> paymentDTOS) {
-        this.paymentDTOS = paymentDTOS;
-    }
+//    public void setPaymentDTOS(List<PaymentDTO> paymentDTOS) {
+//        this.paymentDTOS = paymentDTOS;
+//    }
 }

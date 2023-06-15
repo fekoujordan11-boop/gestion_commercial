@@ -8,7 +8,9 @@ public interface PaymentService {
 
    Payment createPayment(PaymentDTO paymentDTO);
    Payment UpdatePayment(PaymentDTO paymentDTO);
+   Payment createPaymentAndAssignToCash(PaymentDTO paymentDTO, Long cashId,Long inv_id) throws Exception;
    List<Payment> getAllPayment();
+   void removePaymentFromInvoice(long invoiceId, long paymentId);
    void  deletePayment(Long id);
    Payment assignPayment(Long invoiceId,Long paymentId);
    Payment paymentConfirmed(Long pay_id);

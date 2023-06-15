@@ -16,9 +16,10 @@ import java.util.List;
 public class PaymentController {
     private final PaymentService paymentService;
 
-    @PostMapping("/create")
-    public ResponseEntity<Payment> createPayment(@RequestBody PaymentDTO paymentDTO){
-        return new ResponseEntity<>(paymentService.createPayment(paymentDTO), HttpStatus.CREATED) ;
+
+    @PostMapping("/invoice/{inv_id}/cash/{cashId}")
+    public ResponseEntity<Payment> createPayment(@RequestBody PaymentDTO paymentDTO,@PathVariable Long cashId,@PathVariable Long inv_id) throws Exception {
+        return new ResponseEntity<>(paymentService.createPaymentAndAssignToCash(paymentDTO,cashId,inv_id), HttpStatus.CREATED) ;
     }
 
     @PostMapping("/update")
@@ -29,6 +30,11 @@ public class PaymentController {
     @GetMapping("/AllPayment")
     public ResponseEntity<List<Payment>> getAll(){
         return new ResponseEntity<>(paymentService.getAllPayment(),HttpStatus.OK);
+    }
+
+    @PostMapping("/inv/cancel/inv/{inv_id}/payment/{paymentId}")
+    public void removePaymentInvoice(@PathVariable long paymentId,@PathVariable long inv_id){
+        paymentService.removePaymentFromInvoice(inv_id, paymentId);
     }
 
     @PostMapping("/cancel/{pay_id}")

@@ -1,6 +1,7 @@
 package com.jas.erp.sales.model;
 
 import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import com.jas.erp.sales.Enums.PaymentMode;
 import com.jas.erp.sales.Enums.Status;
 import lombok.AllArgsConstructor;
@@ -31,9 +32,13 @@ public class Payment {
     private String payment_state;
     @Enumerated(value = EnumType.STRING)
     private Status status;
-    @OneToOne
+    @ManyToOne
     @JsonBackReference
     private Invoice invoice;
+
+    @ManyToOne
+    @JsonBackReference
+    private Cash cash;
 
     @Override
     public String toString() {

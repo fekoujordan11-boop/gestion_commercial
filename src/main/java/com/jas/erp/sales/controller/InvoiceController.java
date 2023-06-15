@@ -35,10 +35,7 @@ public class InvoiceController {
         return new ResponseEntity<>(invoiceService.updateInvoicePayment(paymentDTO,pay_id,inv_id),HttpStatus.OK);
     }
 
-    @PostMapping("/inv/cancel/inv/{inv_id}/payment/{paymentId}")
-    public void removePaymentInvoice(@PathVariable long paymentId,@PathVariable long inv_id){
-        invoiceService.removePaymentFromInvoice(inv_id, paymentId);
-    }
+
 
     @GetMapping("/getInv/{inv_id}")
     public Optional<Invoice> getInvoice(@PathVariable long inv_id){
