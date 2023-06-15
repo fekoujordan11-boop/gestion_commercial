@@ -21,27 +21,27 @@ public class Commande {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int ord_id;
+    private int id;
     @Temporal(TemporalType.DATE)
     @CreationTimestamp
     @Column(updatable = false)
-    private Date ord_CreateDate;
+    private Date createDate;
     @Temporal(TemporalType.DATE)
     @UpdateTimestamp
-    private Date ord_UpdateDate;
-    private String ord_object;
+    private Date updateDate;
+    private String object;
     @Column(updatable = false)
-    private String ord_reference;
-    private double ord_TotalTAxe;
-    private double ord_TotalAddTAxe;
-    private int ord_IdCustomer;
-    private  double ord_PreTAxAmount;
-    private double ord_TotalIncome;
-    private String ord_TotalAmountLetter;
-    private String ord_TypeOrder;
-    private int ord_IdSupplier;
-    private Date ord_DeliveryDateDesired;
-    private String ord_OrderCategory;
+    private String reference;
+    private double totalTAxe;
+    private double totalAddTAxe;
+    private int idCustomer;
+    private  double preTAxAmount;
+    private double totalIncome;
+    private String totalAmountLetter;
+    private String typeOrder;
+    private int idSupplier;
+    private Date deliveryDateDesired;
+    private String orderCategory;
     @OneToOne
     @JsonBackReference
     @JoinColumn(name = "inv_command")

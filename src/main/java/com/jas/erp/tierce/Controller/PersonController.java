@@ -26,9 +26,6 @@ public class PersonController {
     @DeleteMapping("{id}")
     public void delete(@PathVariable  long id) {personService.delete(id);}
 
-    @GetMapping("/{sort}")
-    public List<Person> liste(@PathVariable String sort){return personService.liste(sort);}
-
     @PostMapping("/create")
     public ResponseEntity<Person> create(@RequestBody PersonDTO personDTO){
         return new ResponseEntity<>(personService.create(personDTO), HttpStatus.CREATED);

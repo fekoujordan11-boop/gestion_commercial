@@ -1,6 +1,6 @@
 package com.jas.erp.magasin.Service.Implements;
 
-import com.jas.erp.magasin.DTO.ResultPrintsec;
+import com.jas.erp.magasin.DTO.ResultPrintSec;
 import com.jas.erp.magasin.DTO.SectionDTO;
 import com.jas.erp.magasin.Entity.Magasin;
 import com.jas.erp.magasin.Entity.Section;
@@ -26,7 +26,6 @@ import java.io.IOException;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.List;
-import java.util.Random;
 
 @Service
 public class SectionImpl implements SectionService {
@@ -40,12 +39,12 @@ public class SectionImpl implements SectionService {
     }
 
     @Override
-    public Section createsection(SectionDTO sectionDTO) {
+    public Section createSection(SectionDTO sectionDTO) {
         Section sec = new Section();
 
-        sec.setSec_code(generateId(sectionDTO.getSec_description()));
-        sec.setSec_manager(sectionDTO.getSec_manager());
-        sec.setSec_description(sectionDTO.getSec_description());
+        sec.setCodec(generateId(sectionDTO.getDescription()));
+        sec.setManager(sectionDTO.getManager());
+        sec.setDescription(sectionDTO.getDescription());
 
         Magasin mag = magasinRepository.findById(sectionDTO.getMagasin()).orElseThrow(EntityNotFoundException::new);
         sec.setMagasin(mag);
@@ -55,13 +54,13 @@ public class SectionImpl implements SectionService {
     }
 
     @Override
-    public Section updatesection(SectionDTO sectionDTO) {
+    public Section updateSection(SectionDTO sectionDTO) {
         Section sec = new Section();
 
-        sec.setSec_id(sectionDTO.getSec_id());
-        sec.setSec_code(generateId(sectionDTO.getSec_description()));
-        sec.setSec_manager(sectionDTO.getSec_manager());
-        sec.setSec_description(sectionDTO.getSec_description());
+        sec.setId(sectionDTO.getId());
+        sec.setCodec(generateId(sectionDTO.getDescription()));
+        sec.setManager(sectionDTO.getManager());
+        sec.setDescription(sectionDTO.getDescription());
 
         Magasin mag = magasinRepository.findById(sectionDTO.getMagasin()).orElseThrow(EntityNotFoundException::new);
         sec.setMagasin(mag);
@@ -71,30 +70,14 @@ public class SectionImpl implements SectionService {
     }
 
     @Override
-    public void deletesection(int id) {
+    public void deleteSection(int id) {
         sectionRepository.deleteById(id);
     }
 
-//    @Override
-//    public String generatereport(HttpServletResponse response) throws IOException, JRException {
-//
-//        List<Map<String, Object>> sec = sectionRepository.findbyprint();
-//        JRBeanCollectionDataSource datasource = new JRBeanCollectionDataSource(sec);
-//        JasperReport report = JasperCompileManager.compileReport(new FileInputStream("src/main/resources/Section.jrxml"));
-//        Map<String, Object> parameters = new HashMap<>();
-//        JasperPrint print = JasperFillManager.fillReport(report,parameters,datasource);
-//        JasperExportManager.exportReportToPdfStream(print, response.getOutputStream());
-//        response.setContentType("application/pdf");
-//
-//
-//
-//        return "Edition faite avec succes";
-//    }
-
     @Override
-    public String printpdf(HttpServletResponse response) throws IOException {
-        PdfWriter pdfwritter = new PdfWriter(response.getOutputStream());
-        PdfDocument pdfDocument = new PdfDocument(pdfwritter);
+    public String printPdf(HttpServletResponse response) throws IOException {
+        PdfWriter typewriter = new PdfWriter(response.getOutputStream());
+        PdfDocument pdfDocument = new PdfDocument(typewriter);
         pdfDocument. setDefaultPageSize(PageSize.A4);
 
         float col = 555f;
@@ -124,15 +107,15 @@ public class SectionImpl implements SectionService {
         tables.addCell(new Cell().add("DATE CREATION").setTextAlignment(TextAlignment.CENTER).setBold().setBackgroundColor(new DeviceRgb(63,169,219)).setFontColor(Color.WHITE));
         tables.addCell(new Cell().add("DATE UPDATE").setTextAlignment(TextAlignment.CENTER).setBold().setBackgroundColor(new DeviceRgb(63,169,219)).setFontColor(Color.WHITE));
 
-        List<ResultPrintsec> reprisec = sectionRepository.findbysection();
+        List<ResultPrintSec> reprisec = sectionRepository.findBySection();
 
-        for (ResultPrintsec rps: reprisec){
-            tables.addCell(new Cell().add(rps.getSec_code()).setTextAlignment(TextAlignment.CENTER));
-            tables.addCell(new Cell().add(rps.getSec_manager()).setTextAlignment(TextAlignment.CENTER));
-            tables.addCell(new Cell().add(rps.getStr_nom()).setTextAlignment(TextAlignment.CENTER));
-            tables.addCell(new Cell().add(rps.getSec_description()).setTextAlignment(TextAlignment.CENTER));
-            tables.addCell(new Cell().add(String.valueOf(rps.getSec_creationdate())).setTextAlignment(TextAlignment.CENTER));
-            tables.addCell(new Cell().add(String.valueOf(rps.getSec_lastupdate())).setTextAlignment(TextAlignment.CENTER));
+        for (ResultPrintSec rps: reprisec){
+            tables.addCell(new Cell().add(rps.getCodec()).setTextAlignment(TextAlignment.CENTER));
+            tables.addCell(new Cell().add(rps.getManager()).setTextAlignment(TextAlignment.CENTER));
+            tables.addCell(new Cell().add(rps.getNom()).setTextAlignment(TextAlignment.CENTER));
+            tables.addCell(new Cell().add(rps.getDescription()).setTextAlignment(TextAlignment.CENTER));
+            tables.addCell(new Cell().add(String.valueOf(rps.getCreationDate())).setTextAlignment(TextAlignment.CENTER));
+            tables.addCell(new Cell().add(String.valueOf(rps.getLastUpdate())).setTextAlignment(TextAlignment.CENTER));
         }
 
         Document document = new Document(pdfDocument);

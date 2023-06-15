@@ -10,24 +10,24 @@ import java.util.Date;
 @Component
 public class FactureSpec {
 
-    public static Specification<Facture> hasTypeInvoice(String inv_TypeInvoice){
-        return (root, query, criteriaBuilder) -> criteriaBuilder.like(root.get("inv_TypeInvoice"),"%"+inv_TypeInvoice+"%");
+    public static Specification<Facture> hasTypeInvoice(String typeInvoice){
+        return (root, query, criteriaBuilder) -> criteriaBuilder.like(root.get("typeInvoice"),"%"+typeInvoice+"%");
     }
 
-    public static Specification<Facture> hasReference(String inv_reference){
-        return (root, query, criteriaBuilder) -> criteriaBuilder.like(root.get("inv_reference"),"%"+inv_reference+"%");
+    public static Specification<Facture> hasReference(String reference){
+        return (root, query, criteriaBuilder) -> criteriaBuilder.like(root.get("reference"),"%"+reference+"%");
     }
 
-     public static Specification<Facture> hasSupplierRef(String inv_SupplierRef){
-        return (root, query, criteriaBuilder) -> criteriaBuilder.like(root.get("inv_SupplierRef"),"%"+inv_SupplierRef+"%");
+     public static Specification<Facture> hasSupplierRef(String supplierRef){
+        return (root, query, criteriaBuilder) -> criteriaBuilder.like(root.get("supplierRef"),"%"+supplierRef+"%");
     }
 
-    public static Specification<Facture> hasRegisterDate(Date inv_RegisteredDate){
-        return (root, query, criteriaBuilder) -> criteriaBuilder.like(root.get("inv_RegisteredDate"),"%"+inv_RegisteredDate+"%");
+    public static Specification<Facture> hasRegisterDate(Date registeredDate){
+        return (root, query, criteriaBuilder) -> criteriaBuilder.like(root.get("registeredDate"),"%"+registeredDate+"%");
     }
 
-    public static Specification<Facture> hasValidationDate(Date inv_ValidationDate){
-        return (root, query, criteriaBuilder) -> criteriaBuilder.like(root.get("inv_ValidationDate"),"%"+inv_ValidationDate+"%");
+    public static Specification<Facture> hasValidationDate(Date validationDate){
+        return (root, query, criteriaBuilder) -> criteriaBuilder.like(root.get("validationDate"),"%"+validationDate+"%");
     }
 
 

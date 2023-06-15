@@ -33,7 +33,7 @@ import java.util.List;
 
 @RequiredArgsConstructor
 @Service
-public class CommandedetailsImpl implements CommandeDetailsService {
+public class CommandmentsImpl implements CommandeDetailsService {
 
     private  final CommandeDetailsRepository commandeDetailsRepository;
     private final CommandeRepository commandeRepository;
@@ -44,35 +44,35 @@ public class CommandedetailsImpl implements CommandeDetailsService {
 
         CommandeDetails cmd = new CommandeDetails();
         Product product = productRepo.findById(commandeDetailDTO.getProduct()).orElseThrow(EntityNotFoundException::new);
-        cmd.setOod_productDesignation(product.getDesignation());
-        cmd.setOod_productReference(product.getReference());
-        cmd.setOod_unitPrice(product.getUnitPrice());
-        cmd.setOod_reference(generateComDetailsNumber());
-        cmd.setOod_quantity(commandeDetailDTO.getQuantity());
-        cmd.setOod_incomeTAxe(commandeDetailDTO.getIncommodeTAAxe());
-        Double pht = cmd.getOod_quantity() * cmd.getOod_unitPrice();
-        cmd.setOod_pretaxTotal(pht);
-        cmd.setOod_valueAddTAxe(commandeDetailDTO.getValueAddTAxe());
+        cmd.setProductDesignation(product.getDesignation());
+        cmd.setProductReference(product.getReference());
+        cmd.setUnitPrice(product.getUnitPrice());
+        cmd.setReference(generateComDetailsNumber());
+        cmd.setQuantity(commandeDetailDTO.getQuantity());
+        cmd.setIncomeTAxe(commandeDetailDTO.getIncommodeTAAxe());
+        Double pht = cmd.getQuantity() * cmd.getUnitPrice();
+        cmd.setPretaxTotal(pht);
+        cmd.setValueAddTAxe(commandeDetailDTO.getValueAddTAxe());
         double ttc1 = 0;double ir = 0;double ttc = 0;
-        ir = cmd.getOod_pretaxTotal() * (cmd.getOod_incomeTAxe()/100);
-        cmd.setOod_incomeAmount(ir);
-        if (cmd.getOod_valueAddTAxe() != 0){
-            ttc1 = cmd.getOod_pretaxTotal() * (cmd.getOod_valueAddTAxe()/100);
-            ttc = pht + ttc1 + cmd.getOod_incomeAmount();
-            cmd.setOod_amountAddTAxe(ttc1);
-            cmd.setOod_TotalPrice(ttc);
+        ir = cmd.getPretaxTotal() * (cmd.getIncomeTAxe()/100);
+        cmd.setIncomeAmount(ir);
+        if (cmd.getValueAddTAxe() != 0){
+            ttc1 = cmd.getPretaxTotal() * (cmd.getValueAddTAxe()/100);
+            ttc = pht + ttc1 + cmd.getIncomeAmount();
+            cmd.setAmountAddTAxe(ttc1);
+            cmd.setTotalPrice(ttc);
         }else {
-            ttc = pht +  cmd.getOod_incomeAmount();
-            cmd.setOod_TotalPrice(ttc);
+            ttc = pht +  cmd.getIncomeAmount();
+            cmd.setTotalPrice(ttc);
         }
         cmd.setProduct(product);
         Commande commande = commandeRepository.findById(commandeDetailDTO.getCommande()).orElseThrow(EntityNotFoundException::new);
         cmd.setCommande(commande);
         commande.getCommandeDetails().add(cmd);
-        commande.setOrd_PreTAxAmount(commande.getOrd_PreTAxAmount() + cmd.getOod_pretaxTotal());
-        commande.setOrd_TotalTAxe(commande.getOrd_TotalTAxe() + cmd.getOod_TotalPrice());
-        commande.setOrd_TotalIncome(commande.getOrd_TotalIncome() + cmd.getOod_incomeAmount());
-        commande.setOrd_TotalAmountLetter(convert(commande.getOrd_TotalTAxe()));
+        commande.setPreTAxAmount(commande.getPreTAxAmount() + cmd.getPretaxTotal());
+        commande.setTotalTAxe(commande.getTotalTAxe() + cmd.getTotalPrice());
+        commande.setTotalIncome(commande.getTotalIncome() + cmd.getIncomeAmount());
+        commande.setTotalAmountLetter(convert(commande.getTotalTAxe()));
 
             return    commandeDetailsRepository.save(cmd);
 
@@ -82,35 +82,35 @@ public class CommandedetailsImpl implements CommandeDetailsService {
     public CommandeDetails update(CommandeDetailDTO commandeDetailDTO,int id,int ide) {
         CommandeDetails cmd = commandeDetailsRepository.findById(id).orElseThrow(EntityNotFoundException::new);
         Product product = productRepo.findById(commandeDetailDTO.getProduct()).orElseThrow(EntityNotFoundException::new);
-        cmd.setOod_productDesignation(product.getDesignation());
-        cmd.setOod_productReference(product.getReference());
-        cmd.setOod_unitPrice(product.getUnitPrice());
-        cmd.setOod_reference(generateComDetailsNumber());
-        cmd.setOod_quantity(commandeDetailDTO.getQuantity());
-        cmd.setOod_incomeTAxe(commandeDetailDTO.getIncommodeTAAxe());
-        Double pht = cmd.getOod_quantity() * cmd.getOod_unitPrice();
-        cmd.setOod_pretaxTotal(pht);
-        cmd.setOod_valueAddTAxe(commandeDetailDTO.getValueAddTAxe());
+        cmd.setProductDesignation(product.getDesignation());
+        cmd.setProductReference(product.getReference());
+        cmd.setUnitPrice(product.getUnitPrice());
+        cmd.setReference(generateComDetailsNumber());
+        cmd.setQuantity(commandeDetailDTO.getQuantity());
+        cmd.setIncomeTAxe(commandeDetailDTO.getIncommodeTAAxe());
+        Double pht = cmd.getQuantity() * cmd.getUnitPrice();
+        cmd.setPretaxTotal(pht);
+        cmd.setValueAddTAxe(commandeDetailDTO.getValueAddTAxe());
         double ttc1 = 0;double ir = 0;double ttc = 0;
-        ir = cmd.getOod_pretaxTotal() * (cmd.getOod_incomeTAxe()/100);
-        cmd.setOod_incomeAmount(ir);
-        if (cmd.getOod_valueAddTAxe() != 0){
-            ttc1 = cmd.getOod_pretaxTotal() * (cmd.getOod_valueAddTAxe()/100);
-            ttc = pht + ttc1 + cmd.getOod_incomeAmount();
-            cmd.setOod_amountAddTAxe(ttc1);
-            cmd.setOod_TotalPrice(ttc);
+        ir = cmd.getPretaxTotal() * (cmd.getIncomeTAxe()/100);
+        cmd.setIncomeAmount(ir);
+        if (cmd.getValueAddTAxe() != 0){
+            ttc1 = cmd.getPretaxTotal() * (cmd.getValueAddTAxe()/100);
+            ttc = pht + ttc1 + cmd.getIncomeAmount();
+            cmd.setAmountAddTAxe(ttc1);
+            cmd.setTotalPrice(ttc);
         }else {
-            ttc = pht +  cmd.getOod_incomeAmount();
-            cmd.setOod_TotalPrice(ttc);
+            ttc = pht +  cmd.getIncomeAmount();
+            cmd.setTotalPrice(ttc);
         }
         cmd.setProduct(product);
         Commande commande = commandeRepository.findById(ide).orElseThrow(EntityNotFoundException::new);
         cmd.setCommande(commande);
         commande.getCommandeDetails().add(cmd);
-        commande.setOrd_PreTAxAmount(commande.getOrd_PreTAxAmount() + cmd.getOod_pretaxTotal());
-        commande.setOrd_TotalTAxe(commande.getOrd_TotalTAxe() + cmd.getOod_TotalPrice());
-        commande.setOrd_TotalIncome(commande.getOrd_TotalIncome() + cmd.getOod_incomeAmount());
-        commande.setOrd_TotalAmountLetter(convert(commande.getOrd_TotalTAxe()));
+        commande.setPreTAxAmount(commande.getPreTAxAmount() + cmd.getPretaxTotal());
+        commande.setTotalTAxe(commande.getTotalTAxe() + cmd.getTotalPrice());
+        commande.setTotalIncome(commande.getTotalIncome() + cmd.getIncomeAmount());
+        commande.setTotalAmountLetter(convert(commande.getTotalTAxe()));
 
         return  commandeDetailsRepository.save(cmd);
     }
@@ -158,11 +158,11 @@ public class CommandedetailsImpl implements CommandeDetailsService {
         List<CommandeDetails> cmd = commandeDetailsRepository.findAll();
 
         for (CommandeDetails cmdd: cmd){
-            tables.addCell(new Cell().add(String.valueOf(cmdd.getOod_productReference())).setTextAlignment(TextAlignment.CENTER));
-            tables.addCell(new Cell().add(cmdd.getOod_productDesignation()).setTextAlignment(TextAlignment.CENTER));
-            tables.addCell(new Cell().add(String.valueOf(cmdd.getOod_quantity())).setTextAlignment(TextAlignment.CENTER));
-            tables.addCell(new Cell().add(String.valueOf(cmdd.getOod_unitPrice())).setTextAlignment(TextAlignment.CENTER));
-            tables.addCell(new Cell().add(String.valueOf(cmdd.getOod_pretaxTotal())).setTextAlignment(TextAlignment.CENTER));
+            tables.addCell(new Cell().add(String.valueOf(cmdd.getProductReference())).setTextAlignment(TextAlignment.CENTER));
+            tables.addCell(new Cell().add(cmdd.getProductDesignation()).setTextAlignment(TextAlignment.CENTER));
+            tables.addCell(new Cell().add(String.valueOf(cmdd.getQuantity())).setTextAlignment(TextAlignment.CENTER));
+            tables.addCell(new Cell().add(String.valueOf(cmdd.getUnitPrice())).setTextAlignment(TextAlignment.CENTER));
+            tables.addCell(new Cell().add(String.valueOf(cmdd.getPretaxTotal())).setTextAlignment(TextAlignment.CENTER));
         }
 
         Document document = new Document(pdfDocument);

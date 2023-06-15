@@ -5,10 +5,10 @@ import lombok.Data;
 @Data
 public class SectionDTO {
 
-    private int sec_id;
-    private String sec_code;
-    private String sec_manager;
-    private String sec_description;
+    private int id;
+    private String codec;
+    private String manager;
+    private String description;
 
     private int magasin;
 }

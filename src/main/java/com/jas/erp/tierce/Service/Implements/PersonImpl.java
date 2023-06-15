@@ -35,7 +35,7 @@ public class PersonImpl implements PersonService {
         pers.setId_CardDelivranceDate(personDTO.getId_cardDeliveranceDate());
         pers.setIdCardDumber(personDTO.getIdCardDumber());
         pers.setName(personDTO.getName());
-        pers.setPseudo(personDTO.getPseudo());
+        pers.setPrenoms(personDTO.getPrenoms());
         pers.setStatuts(personDTO.getStatuts());
 
         List<Location> adress = new ArrayList<>();
@@ -71,7 +71,7 @@ public class PersonImpl implements PersonService {
         pers.setId_CardDelivranceDate(personDTO.getId_cardDeliveranceDate());
         pers.setIdCardDumber(personDTO.getIdCardDumber());
         pers.setName(personDTO.getName());
-        pers.setPseudo(personDTO.getPseudo());
+        pers.setPrenoms(personDTO.getPrenoms());
         pers.setStatuts(personDTO.getStatuts());
 
         List<Location> adress = new ArrayList<>();
@@ -96,17 +96,4 @@ public class PersonImpl implements PersonService {
     @Override
     public void delete(long id) {personrepo.deleteById(id);}
 
-    @Override
-    public List<Person> liste(String tri) {
-        Sort sort;
-        List<Person> personList = null;
-        if (tri.equals("AZ")){
-           sort = Sort.by(Sort.Direction.ASC, "name");
-            personList =  personrepo.findAll(sort);
-        }else if (tri.equals("ZA")){
-            sort = Sort.by(Sort.Direction.DESC, "name");
-             personList =  personrepo.findAll(sort);
-        }
-        return personList;
-    }
 }

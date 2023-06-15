@@ -14,9 +14,9 @@ public interface ReglementService {
 
     Reglement create(ReglementDTO reglementDTO);
     Reglement update(ReglementDTO reglementDTO);
-    Optional<Reglement> confirmpayment(int id);
+    Optional<Reglement> confirmPayment(int id);
     List<Reglement> findAll();
-    Optional<Reglement> getpayment(int id);
-    String printpdf(HttpServletResponse response, List<Reglement> reglement)throws IOException;
+    Optional<Reglement> getPayment(int id);
+    String printPdf(HttpServletResponse response, List<Reglement> reglement)throws IOException;
 
 }

@@ -34,11 +34,11 @@ public class CommandeDetailsController {
 
     @GetMapping("/search")
     public List<CommandeDetails> search(
-            @RequestParam(value = "reference", required = false) String ood_reference,
-            @RequestParam(value = "productName", required = false) String ood_productDesignation) {
+            @RequestParam(value = "reference", required = false) String reference,
+            @RequestParam(value = "productName", required = false) String productDesignation) {
         Specification<CommandeDetails> specification = Specification.
-                where(CommandeDetailsSpec.hasReference(ood_reference).
-                        or(CommandeDetailsSpec.hasProductName(ood_productDesignation)));
+                where(CommandeDetailsSpec.hasReference(reference).
+                        or(CommandeDetailsSpec.hasProductName(productDesignation)));
         return commandeDetailsRepository.findAll(specification);
     }
 

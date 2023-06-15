@@ -17,5 +17,5 @@ public interface LivraisonService {
     Livraison update(LivraisonDTO livraisonDTO);
     void delete(int id);
     List<Livraison> findAll();
-    String printpdf(HttpServletResponse response,int id)throws IOException;
+    String printPdf(HttpServletResponse response, int id)throws IOException;
 }

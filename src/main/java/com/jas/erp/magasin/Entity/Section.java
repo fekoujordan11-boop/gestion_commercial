@@ -22,27 +22,27 @@ public class Section {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int sec_id;
+    private int id;
     @Column(updatable = false)
-    private String sec_code;
-    private String sec_manager;
+    private String codec;
+    private String manager;
     @Column(length = 1000)
-    private String sec_description;
+    private String description;
     @Temporal(TemporalType.DATE)
     @CreationTimestamp
     @Column(updatable = false)
-    private Date sec_creationdate;
+    private Date creationDate;
     @Temporal(TemporalType.DATE)
     @UpdateTimestamp
-    private Date sec_lastupdate;
+    private Date lastUpdate;
 
     @ManyToOne
-    @JoinColumn(name = "magasin", referencedColumnName = "str_id")
+    @JoinColumn(name = "magasin", referencedColumnName = "id")
     @JsonManagedReference
     private Magasin magasin;
 
     @OneToMany(mappedBy = "section")
     @JsonBackReference
-    private List<StoreColumn> storecolumn;
+    private List<StoreColumn> storeColumn;
 
 }

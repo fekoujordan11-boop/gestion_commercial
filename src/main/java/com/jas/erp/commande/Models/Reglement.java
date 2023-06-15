@@ -17,13 +17,13 @@ public class Reglement {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int pay_id;
-    private double pay_amount;
+    private int id;
+    private double amount;
     @CreationTimestamp
-    private Date pay_PaymentDate;
-    private int pay_SupplierAccountRef;
-    private String pay_visa;
-    private String pay_object;
+    private Date PaymentDate;
+    private int supplierAccountRef;
+    private String visa;
+    private String object;
     @Enumerated(EnumType.STRING)
     private Statut statut;
 

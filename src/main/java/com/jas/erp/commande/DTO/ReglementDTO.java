@@ -8,12 +8,12 @@ import java.util.Date;
 public class ReglementDTO {
 
 
-    private int pay_id;
-    private double pay_amount;
-    private Date pay_paymentDate;
-    private int pay_supplierAccountRef;
-    private String pay_visa;
-    private String pay_object;
+    private int id;
+    private double amount;
+    private Date paymentDate;
+    private int supplierAccountRef;
+    private String visa;
+    private String object;
 
     private int facture;
 

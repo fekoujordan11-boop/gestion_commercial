@@ -1,7 +1,5 @@
 package com.jas.erp.tierce.DTO;
 
-import com.jas.erp.PersonnalAccount.DTO.PersonnalAccountDTO;
-import com.jas.erp.tierce.Enums.Roles;
 import com.jas.erp.tierce.Enums.Statuts;
 import lombok.Data;
 
@@ -27,7 +25,7 @@ public class PersonDTO {
     private Date creation_date;
     private Date last_update;
     private String name;
-    private String pseudo;
+    private String prenoms;
     private List<LocationDTO> ares = new ArrayList<>();
     private Statuts statuts;
 

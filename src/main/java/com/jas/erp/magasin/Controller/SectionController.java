@@ -38,17 +38,17 @@ public class SectionController {
     }
 
     @PostMapping("/create")
-    public ResponseEntity<Section> createsection(@RequestBody SectionDTO sectionDTO){
-        return new ResponseEntity<>(sectionService.createsection(sectionDTO), HttpStatus.CREATED);
+    public ResponseEntity<Section> createSection(@RequestBody SectionDTO sectionDTO){
+        return new ResponseEntity<>(sectionService.createSection(sectionDTO), HttpStatus.CREATED);
     }
 
     @PutMapping("/update")
-    public ResponseEntity<Section> updatesection(@RequestBody SectionDTO sectionDTO){
-        return new ResponseEntity<>(sectionService.updatesection(sectionDTO), HttpStatus.CREATED);
+    public ResponseEntity<Section> updateSection(@RequestBody SectionDTO sectionDTO){
+        return new ResponseEntity<>(sectionService.updateSection(sectionDTO), HttpStatus.CREATED);
     }
 
     @DeleteMapping("{id}")
-    public void deletesection(@PathVariable("id") int id){sectionService.deletesection(id);}
+    public void deleteSection(@PathVariable("id") int id){sectionService.deleteSection(id);}
 
     @GetMapping("/search")
     public List<Section> searchSection(@RequestParam(value = "description", required = false) String sec_description,
@@ -57,15 +57,10 @@ public class SectionController {
         return sectionRepository.findAll(specification);
     }
 
-//    @GetMapping("/report")
-//    public String generateReport(HttpServletResponse response) throws IOException, JRException
-//    {
-//        return sectionService.generatereport(response);
-//    }
 
     @GetMapping("/print")
-    public String printpdf(HttpServletResponse response) throws IOException {
+    public String printPdf(HttpServletResponse response) throws IOException {
         response.setContentType("application/pdf");
-        return sectionService.printpdf(response);
+        return sectionService.printPdf(response);
     }
 }

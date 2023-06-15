@@ -27,8 +27,6 @@ public class CommandeController {
     private final CommandeService commandeService;
     private final CommandeRepository commandeRepository;
 
-
-
     @DeleteMapping("{id}")
     public void delete(@PathVariable int id){commandeService.delete(id);}
 
@@ -39,14 +37,14 @@ public class CommandeController {
     public Optional<Commande> getOrder(@PathVariable  int id){return commandeService.getOrder(id);}
 
     @GetMapping("/search")
-    public List<Commande> search(@RequestParam(value = "object", required = false) String ord_object,
-                                 @RequestParam(value = "reference", required = false) String ord_reference,
-                                 @RequestParam(value = "TypeOrder", required = false) String ord_TypeOrder,
-                                 @RequestParam(value = "OrderCategory", required = false) String ord_OrderCategory) {
-        Specification<Commande> specification = Specification.where(CommandeSpec.hasObject(ord_object).
-                or(CommandeSpec.hasReference(ord_reference)).
-                or(CommandeSpec.hasTypeOrder(ord_TypeOrder)).
-                or(CommandeSpec.hasOrderCategory(ord_OrderCategory)));
+    public List<Commande> search(@RequestParam(value = "object", required = false) String object,
+                                 @RequestParam(value = "reference", required = false) String reference,
+                                 @RequestParam(value = "TypeOrder", required = false) String typeOrder,
+                                 @RequestParam(value = "OrderCategory", required = false) String orderCategory) {
+        Specification<Commande> specification = Specification.where(CommandeSpec.hasObject(object).
+                or(CommandeSpec.hasReference(reference)).
+                or(CommandeSpec.hasTypeOrder(typeOrder)).
+                or(CommandeSpec.hasOrderCategory(orderCategory)));
         return commandeRepository.findAll(specification);
     }
 

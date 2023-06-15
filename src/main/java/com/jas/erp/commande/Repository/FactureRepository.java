@@ -10,6 +10,6 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface FactureRepository extends JpaRepository<Facture,Integer>, JpaSpecificationExecutor<Facture> {
-    @Query("SELECT MAX(f.inv_id) FROM Facture f")
+    @Query("SELECT MAX(f.id) FROM Facture f")
     Integer lastId();
 }

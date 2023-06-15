@@ -20,20 +20,20 @@ public class Magasin {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int str_id;
+    private int id;
     @Column(updatable = false)
-    private String str_code;
-    private String str_nom;
-    private String str_manager;
-    private String str_location;
+    private String code;
+    private String nom;
+    private String manager;
+    private String location;
 
     @Temporal(TemporalType.DATE)
     @CreationTimestamp
     @Column(updatable = false)
-    private Date str_datecreation;
+    private Date dateCreation;
     @Temporal(TemporalType.DATE)
     @UpdateTimestamp
-    private Date str_lastupdate;
+    private Date lastUpdate;
 
     @OneToMany(mappedBy = "magasin")
     @JsonBackReference

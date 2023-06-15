@@ -25,7 +25,6 @@ public class LivraisonDetailsController {
     private final LivraisonDetailsService livraisonDetailsService;
     private final LivraisonDetailsRepository livraisonDetailsRepository;
 
-
     @GetMapping
     public List<LivraisonDetails> findAll(){ return livraisonDetailsService.findAll();}
 
@@ -38,27 +37,27 @@ public class LivraisonDetailsController {
         return new ResponseEntity<>(livraisonDetailsService.create(livraisonDetailsDTO), HttpStatus.CREATED);
     }
 
-    @PutMapping("/update/id/prod/ide")
+    @PutMapping("/update/{id}/prod/{ide}")
     public ResponseEntity<LivraisonDetails> update(@RequestBody LivraisonDetailsDTO livraisonDetailsDTO,@PathVariable int id ,@PathVariable  int ide){
         return new ResponseEntity<>(livraisonDetailsService.update(livraisonDetailsDTO,id,ide), HttpStatus.CREATED);
     }
 
     @GetMapping("/search")
     public List<LivraisonDetails> search(
-            @RequestParam(value = "productDesignation", required = false) String dld_productDesignation,
-            @RequestParam(value = "unitOrder", required = false) String dld_unitOrder,
-            @RequestParam(value = "unitSupply", required = false) String dld_unitSupply) {
+            @RequestParam(value = "productDesignation", required = false) String productDesignation,
+            @RequestParam(value = "unitOrder", required = false) String unitOrder,
+            @RequestParam(value = "unitSupply", required = false) String unitSupply) {
         Specification<LivraisonDetails> specification = Specification.
-                where(LivraisonDetailSpec.hasProductDesignation(dld_productDesignation).
-                        or(LivraisonDetailSpec.hasUnitOrder(dld_unitOrder)).
-                        or(LivraisonDetailSpec.hasUnitSupply(dld_unitSupply)));
+                where(LivraisonDetailSpec.hasProductDesignation(productDesignation).
+                        or(LivraisonDetailSpec.hasUnitOrder(unitOrder)).
+                        or(LivraisonDetailSpec.hasUnitSupply(unitSupply)));
         return livraisonDetailsRepository.findAll(specification);
     }
 
     @GetMapping("/print")
     public String printPdf(HttpServletResponse response) throws IOException {
         response.setContentType("application/pdf");
-        return livraisonDetailsService.printpdf(response,livraisonDetailsRepository.findAll());
+        return livraisonDetailsService.printPdf(response,livraisonDetailsRepository.findAll());
     }
 
 }

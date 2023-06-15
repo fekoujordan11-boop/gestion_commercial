@@ -1,6 +1,6 @@
 package com.jas.erp.magasin.Service.Implements;
 
-import com.jas.erp.magasin.DTO.Resultprintlev;
+import com.jas.erp.magasin.DTO.ResultPrintLev;
 import com.jas.erp.magasin.DTO.StoreLevelDTO;
 import com.jas.erp.magasin.Entity.StoreColumn;
 import com.jas.erp.magasin.Entity.StoreLevel;
@@ -23,11 +23,9 @@ import org.springframework.stereotype.Service;
 import javax.persistence.EntityNotFoundException;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
-import java.math.BigInteger;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.List;
-import java.util.Random;
 
 @Service
 public class StoreLevelImpl implements StoreLevelService {
@@ -42,51 +40,37 @@ public class StoreLevelImpl implements StoreLevelService {
 
 
     @Override
-    public StoreLevel createstorelvl(StoreLevelDTO storeLevelDTO) {
+    public StoreLevel createStoreLvl(StoreLevelDTO storeLevelDTO) {
         StoreLevel level = new StoreLevel();
 
-        level.setStl_code(generateId());
-        level.setStl_nombre(storeLevelDTO.getStl_nombre());
-        level.setStl_description(storeLevelDTO.getStl_description());
+        level.setCodeL(generateId());
+        level.setNumber(storeLevelDTO.getNumber());
+        level.setDescription(storeLevelDTO.getDescription());
         StoreColumn col = storeColumnRepository.findById(storeLevelDTO.getStoreColumn()).orElseThrow(EntityNotFoundException::new);
         level.setStoreColumn(col);
         return storeLevelRepository.save(level);
     }
 
     @Override
-    public StoreLevel updatestorelvl(StoreLevelDTO storeLevelDTO) {
+    public StoreLevel updateStoreLvl(StoreLevelDTO storeLevelDTO) {
         StoreLevel level = new StoreLevel();
 
-        level.setStl_id(storeLevelDTO.getStl_id());
-        level.setStl_code(generateId());
-        level.setStl_nombre(storeLevelDTO.getStl_nombre());
-        level.setStl_description(storeLevelDTO.getStl_description());
+        level.setId(storeLevelDTO.getId());
+        level.setCodeL(generateId());
+        level.setNumber(storeLevelDTO.getNumber());
+        level.setDescription(storeLevelDTO.getDescription());
         StoreColumn col = storeColumnRepository.findById(storeLevelDTO.getStoreColumn()).orElseThrow(EntityNotFoundException::new);
         level.setStoreColumn(col);
         return storeLevelRepository.save(level);
     }
 
     @Override
-    public void deletestorelvl(int id) {storeLevelRepository.deleteById(id);}
-
-//    @Override
-//    public String generatereport(HttpServletResponse response) throws IOException, JRException{
-//
-//        List<Map<String, Object>> level = storeLevelRepository.findbyprint();
-//        JRBeanCollectionDataSource datasource = new JRBeanCollectionDataSource(level);
-//        JasperReport report = JasperCompileManager.compileReport(new FileInputStream("src/main/resources/Storelevel.jrxml"));
-//        Map<String, Object> parameters = new HashMap<>();
-//        JasperPrint print = JasperFillManager.fillReport(report,parameters,datasource);
-//        JasperExportManager.exportReportToPdfStream(print, response.getOutputStream());
-//        response.setContentType("application/pdf");
-//
-//        return "Edition faite avec succes";
-//    }
+    public void deleteStoreLvl(int id) {storeLevelRepository.deleteById(id);}
 
     @Override
-    public String printpdf(HttpServletResponse response) throws IOException {
-        PdfWriter pdfwritter = new PdfWriter(response.getOutputStream());
-        PdfDocument pdfDocument = new PdfDocument(pdfwritter);
+    public String printPdf(HttpServletResponse response) throws IOException {
+        PdfWriter typewriter = new PdfWriter(response.getOutputStream());
+        PdfDocument pdfDocument = new PdfDocument(typewriter);
         pdfDocument. setDefaultPageSize(PageSize.A4);
 
         float col = 555f;
@@ -116,15 +100,15 @@ public class StoreLevelImpl implements StoreLevelService {
         tables.addCell(new Cell().add("DATE CREATION").setTextAlignment(TextAlignment.CENTER).setBold().setBackgroundColor(new DeviceRgb(63,169,219)).setFontColor(Color.WHITE));
         tables.addCell(new Cell().add("DATE UPDATE").setTextAlignment(TextAlignment.CENTER).setBold().setBackgroundColor(new DeviceRgb(63,169,219)).setFontColor(Color.WHITE));
 
-        List<Resultprintlev> reprisec = storeLevelRepository.findbylevel();
+        List<ResultPrintLev> reprisec = storeLevelRepository.findByLevel();
 
-        for (Resultprintlev rpl: reprisec){
-            tables.addCell(new Cell().add(String.valueOf(rpl.getStl_code())).setTextAlignment(TextAlignment.CENTER));
-            tables.addCell(new Cell().add(String.valueOf(rpl.getCol_code())).setTextAlignment(TextAlignment.CENTER));
-            tables.addCell(new Cell().add(String.valueOf(rpl.getStl_nombre())).setTextAlignment(TextAlignment.CENTER));
-            tables.addCell(new Cell().add(rpl.getStl_description()).setTextAlignment(TextAlignment.CENTER));
-            tables.addCell(new Cell().add(String.valueOf(rpl.getStl_datecreation())).setTextAlignment(TextAlignment.CENTER));
-            tables.addCell(new Cell().add(String.valueOf(rpl.getStl_lastupdate())).setTextAlignment(TextAlignment.CENTER));
+        for (ResultPrintLev rpl: reprisec){
+            tables.addCell(new Cell().add(String.valueOf(rpl.getCode())).setTextAlignment(TextAlignment.CENTER));
+            tables.addCell(new Cell().add(String.valueOf(rpl.getCodes())).setTextAlignment(TextAlignment.CENTER));
+            tables.addCell(new Cell().add(String.valueOf(rpl.getNumber())).setTextAlignment(TextAlignment.CENTER));
+            tables.addCell(new Cell().add(rpl.getDescription()).setTextAlignment(TextAlignment.CENTER));
+            tables.addCell(new Cell().add(String.valueOf(rpl.getDateCreation())).setTextAlignment(TextAlignment.CENTER));
+            tables.addCell(new Cell().add(String.valueOf(rpl.getLastUpdate())).setTextAlignment(TextAlignment.CENTER));
         }
 
         Document document = new Document(pdfDocument);

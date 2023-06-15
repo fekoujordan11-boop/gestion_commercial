@@ -5,10 +5,10 @@ import lombok.Data;
 @Data
 public class StoreLevelDTO {
 
-    private int stl_id;
-    private int stl_code;
-    private int stl_nombre;
-    private String stl_description;
+    private int id;
+    private int codeL;
+    private int number;
+    private String description;
 
     private int storeColumn;
 }

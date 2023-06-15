@@ -20,26 +20,26 @@ import java.util.List;
 public class Facture {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int inv_id;
-    private double inv_TotalAmount;
-    private String inv_TypeInvoice;
-    private double inv_AdvanceAmount;
-    private String inv_CustomerRef;
-    private double inv_LastReceiptCost;
+    private int id;
+    private double totalAmount;
+    private String typeInvoice;
+    private double advanceAmount;
+    private String customerRef;
+    private double lastReceiptCost;
     @JsonFormat(pattern="yyyy-MM-dd")
-    private LocalDate inv_PaymentDeadline;
-    private double inv_PreTAxtTotal;
-    private String inv_reference;
+    private LocalDate paymentDeadline;
+    private double preTAxtTotal;
+    private String reference;
     @Temporal(TemporalType.DATE)
     @CreationTimestamp
     @Column(updatable = false)
-    private Date inv_RegisteredDate;
-    private double inv_RemainingAmount;
-    private String inv_SupplierRef;
-    private String inv_TotalAmountLetter;
-    private String inv_TypeOrder;
+    private Date registeredDate;
+    private double remainingAmount;
+    private String supplierRef;
+    private String totalAmountLetter;
+    private String typeOrder;
     @JsonFormat(pattern="yyyy-MM-dd")
-    private LocalDate inv_ValidationDate;
+    private LocalDate validationDate;
     @Enumerated(EnumType.STRING)
     private Statut statut;
 
