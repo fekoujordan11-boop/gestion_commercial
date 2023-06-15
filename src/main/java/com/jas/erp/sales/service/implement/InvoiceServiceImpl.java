@@ -53,28 +53,27 @@ public class InvoiceServiceImpl implements InvoiceService {
         invoice.setPaymentDeadLine(invoiceDTO.getPaymentDeadLine());
         invoice.setRegisteredDate(invoiceDTO.getRegisteredDate());
         invoice.setTotal_amount(command.getOrd_PreTAxAmount());
-
         invoice.setTotal_amount_letter(command.getOrd_TotalAmountLetter());
 
-        List<Payment> payments = new ArrayList<>();
-
-        for (PaymentDTO paymentDTO : invoiceDTO.getPaymentDTOS()) {
-            Payment payment = new Payment();
-            payment.setPay_amount(paymentDTO.getPay_amount());
-            payment.setPay_amount_letter(commandeService.convert(paymentDTO.getPay_amount()));
-            payment.setPaymentMode(paymentDTO.getPaymentMode());
-            payment.setPayment_date(paymentDTO.getPayment_date());
-            payment.setStatus(Status.COMPLETED);
-            payment.setSupplier_account_ref(paymentDTO.getSupplier_account_ref());
-            payment.setPayment_state(paymentDTO.getPayment_state());
-            invoice.setRemaining_amount(remainingAmount(invoice.getDiscount_amount(),payment.getPay_amount()));
-            invoice.setRemaining_amount_letter(commandeService.convert(invoice.getRemaining_amount()));
-            payment.setPay_VISA(paymentDTO.getPay_VISA());
-            payment.setInvoice(invoice);
-            paymentRepository.save(payment);
-            payments.add(payment); // Ajouter le paiement à la liste payments
-        }
-        invoice.setPayments(payments);
+//        List<Payment> payments = new ArrayList<>();
+//
+//        for (PaymentDTO paymentDTO : invoiceDTO.getPaymentDTOS()) {
+//            Payment payment = new Payment();
+//            payment.setPay_amount(paymentDTO.getPay_amount());
+//            payment.setPay_amount_letter(commandeService.convert(paymentDTO.getPay_amount()));
+//            payment.setPaymentMode(paymentDTO.getPaymentMode());
+//            payment.setPayment_date(paymentDTO.getPayment_date());
+//            payment.setStatus(Status.COMPLETED);
+//            payment.setSupplier_account_ref(paymentDTO.getSupplier_account_ref());
+//            payment.setPayment_state(paymentDTO.getPayment_state());
+//            invoice.setRemaining_amount(remainingAmount(invoice.getDiscount_amount(),payment.getPay_amount()));
+//            invoice.setRemaining_amount_letter(commandeService.convert(invoice.getRemaining_amount()));
+//            payment.setPay_VISA(paymentDTO.getPay_VISA());
+//            payment.setInvoice(invoice);
+//            paymentRepository.save(payment);
+//            payments.add(payment); // Ajouter le paiement à la liste payments
+//        }
+//        invoice.setPayments(payments);
         invoice = invoiceRepository.save(invoice);
         command.setInvoice(invoice);
         commandRepository.save(command);

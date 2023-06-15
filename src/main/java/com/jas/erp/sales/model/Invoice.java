@@ -49,7 +49,7 @@ public class Invoice {
     @OneToOne
     private Commande command;
 
-    @OneToMany
+    @OneToMany(mappedBy = "invoice")
     @JsonManagedReference
     private List<Payment> payments = new ArrayList<>();
 
