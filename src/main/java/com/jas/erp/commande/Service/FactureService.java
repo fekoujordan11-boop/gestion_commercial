@@ -17,5 +17,5 @@ public interface FactureService {
     Facture create(FactureDTO factureDTO);
     List<Facture> findAll();
     Optional<Facture> getInvoice(int id);
-    String printpdf(HttpServletResponse response, int id)throws IOException;
+    String printPdf(HttpServletResponse response, int id)throws IOException;
 }

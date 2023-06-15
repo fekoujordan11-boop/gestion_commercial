@@ -53,26 +53,26 @@ public class LivraisonImpl implements LivraisonService {
     @Override
     public Livraison create(LivraisonDTO livraisonDTO) {
         Livraison del = new Livraison();
-        Commande ord =  commandeRepository.findById(livraisonDTO.getOrder()).orElseThrow(EntityNotFoundException::new);
+        Commande ord =  commandeRepository.findById(livraisonDTO.getCommande()).orElseThrow(EntityNotFoundException::new);
         del.setCommande(ord);
-        del.setDel_order(ord.getOrd_TypeOrder());
-        del.setDel_reference(generateDeliveryNumber());
-        del.setDel_supplier(livraisonDTO.getDel_supplier());
-        del.setDel_deliveryDate(livraisonDTO.getDel_delivery());
+        del.setOrder(ord.getTypeOrder());
+        del.setReference(generateDeliveryNumber());
+        del.setSupplier(livraisonDTO.getSupplier());
+        del.setDeliveryDate(livraisonDTO.getDelivery());
 
             List<LivraisonDetails> livraisonDetails = new ArrayList<>();
             for (LivraisonDetailsDTO cmd : livraisonDTO.getLivraisonDetails()){
                 LivraisonDetails lide = new LivraisonDetails();
                 Product product = productRepo.findById(cmd.getProd()).orElseThrow(EntityNotFoundException::new);
-                lide.setDld_productDesignation(product.getDesignation());
-                lide.setDld_productReference(product.getReference());
+                lide.setProductDesignation(product.getDesignation());
+                lide.setProductReference(product.getReference());
                 for (CommandeDetails com : ord.getCommandeDetails()){
                     if (cmd.getProd() == com.getProduct().getPro_id()){
-                        lide.setDld_quantityOrder(com.getOod_quantity());
+                        lide.setQuantityOrder(com.getQuantity());
                     }
                 }
-                lide.setDld_quantitySupply(cmd.getDld_quantitatively());
-                lide.setDld_quantityRemain(lide.getDld_quantityOrder() - lide.getDld_quantitySupply());
+                lide.setQuantitySupply(cmd.getQuantitatively());
+                lide.setQuantityRemain(lide.getQuantityOrder() - lide.getQuantitySupply());
                 lide.setLivraison(del);
                 lide.setProduct(product);
                 livraisonDetails.add(lide);
@@ -84,44 +84,41 @@ public class LivraisonImpl implements LivraisonService {
     @Override
     public Livraison update(LivraisonDTO livraisonDTO) {
         Livraison del = new Livraison();
-        del.setDel_id(livraisonDTO.getDel_id());
-        Commande ord =  commandeRepository.findById(livraisonDTO.getOrder()).orElseThrow(EntityNotFoundException::new);
+        del.setId(livraisonDTO.getId());
+        Commande ord =  commandeRepository.findById(livraisonDTO.getCommande()).orElseThrow(EntityNotFoundException::new);
         del.setCommande(ord);
-        del.setDel_order(ord.getOrd_TypeOrder());
-        del.setDel_reference(generateDeliveryNumber());
-        del.setDel_supplier(livraisonDTO.getDel_supplier());
-        del.setDel_deliveryDate(livraisonDTO.getDel_delivery());
+        del.setOrder(ord.getTypeOrder());
+        del.setReference(generateDeliveryNumber());
+        del.setSupplier(livraisonDTO.getSupplier());
+        del.setDeliveryDate(livraisonDTO.getDelivery());
 
         List<LivraisonDetails> livraisonDetails = new ArrayList<>();
 
         double qti=0,sup=0,rest=0; String prod, ref;
         for (CommandeDetails comd : ord.getCommandeDetails()){
-            prod = comd.getOod_productDesignation();
-            ref = comd.getOod_productReference();
-            qti = comd.getOod_quantity();
+            prod = comd.getProductDesignation();
+            ref = comd.getProductReference();
+            qti = comd.getQuantity();
 
             LivraisonDetails lide = new LivraisonDetails();
-            lide.setDld_productDesignation(prod);
-            lide.setDld_productReference(ref);
-            lide.setDld_quantityOrder(qti);
+            lide.setProductDesignation(prod);
+            lide.setProductReference(ref);
+            lide.setQuantityOrder(qti);
             for (LivraisonDetailsDTO cmd : livraisonDTO.getLivraisonDetails()) {
                 System.out.println(cmd.getProd());
                 System.out.println(comd.getProduct().getPro_id());
                 if(cmd.getProd() == comd.getProduct().getPro_id()){
-                    lide.setDld_id(cmd.getDld_id());
+                    lide.setId(cmd.getId());
                     Product product = productRepo.findById(cmd.getProd()).orElseThrow(EntityNotFoundException::new);
-                    sup = cmd.getDld_quantitatively();
+                    sup = cmd.getQuantitatively();
                     rest = qti - sup;
                     lide.setProduct(product);
                 }
             }
-            lide.setDld_quantitySupply(sup);
-            lide.setDld_quantityRemain(rest);
+            lide.setQuantitySupply(sup);
+            lide.setQuantityRemain(rest);
             lide.setLivraison(del);
             livraisonDetails.add(lide);
-//             lide.setDld_unitorder(lide.getDld_unitorder());
-//              lide.setDld_unitsupply(lide.getDld_unitsupply());
-
         }
         del.setLivraisonDetails(livraisonDetails);
         return livraisonRepository.save(del);
@@ -138,7 +135,7 @@ public class LivraisonImpl implements LivraisonService {
     }
 
     @Override
-    public String printpdf(HttpServletResponse response, int id) throws IOException {
+    public String printPdf(HttpServletResponse response, int id) throws IOException {
 
         java.util.Date date = new java.util.Date();
 
@@ -148,8 +145,8 @@ public class LivraisonImpl implements LivraisonService {
 
         Livraison liv = livraisonRepository.findById(id).orElseThrow(()-> new ResourceNotFoundException("delivery not found"));
 
-        PdfWriter pdfwritter = new PdfWriter(response.getOutputStream());
-        PdfDocument pdfDocument = new PdfDocument(pdfwritter);
+        PdfWriter typewriter = new PdfWriter(response.getOutputStream());
+        PdfDocument pdfDocument = new PdfDocument(typewriter);
         pdfDocument. setDefaultPageSize(PageSize.A4);
         Document document = new Document(pdfDocument);
 
@@ -159,14 +156,12 @@ public class LivraisonImpl implements LivraisonService {
         float column[] = {100f,col1};
         float colm[]={col2*3};
 
-        String imgpth = "https://www.emploi.cm/sites/emploi.cm/files/styles/medium/public/logo/jas.png?itok=kLWuUerN";
-        ImageData imgdata = ImageDataFactory.create(imgpth);
-        Image img = new Image(imgdata);
+        String imgPath = "https://www.emploi.cm/sites/emploi.cm/files/styles/medium/public/logo/jas.png?itok=kLWuUerN";
+        ImageData imgData = ImageDataFactory.create(imgPath);
+        Image img = new Image(imgData);
 
-
-        String imgpath = "https://www.emploi.cm/sites/emploi.cm/files/styles/medium/public/logo/jas.png?itok=kLWuUerN";
-        ImageData imgdatas = ImageDataFactory.create(imgpath);
-        Image image = new Image(imgdatas);
+        ImageData imgDates = ImageDataFactory.create(imgPath);
+        Image image = new Image(imgDates);
 
         float x = pdfDocument.getDefaultPageSize().getWidth()/2-115;
         float y = pdfDocument.getDefaultPageSize().getHeight()/2-200;
@@ -181,11 +176,11 @@ public class LivraisonImpl implements LivraisonService {
 
         Table tables = new Table(ordinfo);
         tables.addCell(new Cell().add("Delivery N°").setBorder(Border.NO_BORDER).setBold().setTextAlignment(TextAlignment.CENTER));
-        tables.addCell(new Cell().add(liv.getDel_reference()).setBorder(Border.NO_BORDER).setTextAlignment(TextAlignment.CENTER));
+        tables.addCell(new Cell().add(liv.getReference()).setBorder(Border.NO_BORDER).setTextAlignment(TextAlignment.CENTER));
         tables.addCell(new Cell().add("Date").setBorder(Border.NO_BORDER).setBold().setTextAlignment(TextAlignment.CENTER));
         tables.addCell(new Cell().add(month).setBorder(Border.NO_BORDER).setTextAlignment(TextAlignment.CENTER));
         tables.addCell(new Cell().add("N° Commande").setBorder(Border.NO_BORDER).setBold().setTextAlignment(TextAlignment.CENTER));
-        tables.addCell(new Cell().add(liv.getCommande().getOrd_reference()).setBorder(Border.NO_BORDER).setTextAlignment(TextAlignment.CENTER));
+        tables.addCell(new Cell().add(liv.getCommande().getReference()).setBorder(Border.NO_BORDER).setTextAlignment(TextAlignment.CENTER));
 
 
         Table divides= new Table(colm);
@@ -229,11 +224,11 @@ public class LivraisonImpl implements LivraisonService {
                 for (CommandeDetails comd : liv.getCommande().getCommandeDetails()){
                     if (lide.getProduct().getPro_id() == comd.getProduct().getPro_id()){
                         threecol.addCell(new Cell().add(comd.getProduct().getUnit().getSymbol()).setTextAlignment(TextAlignment.CENTER));
-                        threecol.addCell(new Cell().add(String.valueOf(numberFormat.format(comd.getOod_quantity()))).setTextAlignment(TextAlignment.CENTER));
+                        threecol.addCell(new Cell().add(String.valueOf(numberFormat.format(comd.getQuantity()))).setTextAlignment(TextAlignment.CENTER));
                     }
                 }
-            threecol.addCell(new Cell().add(String.valueOf(numberFormat.format(lide.getDld_quantitySupply()))).setTextAlignment(TextAlignment.CENTER));
-            threecol.addCell(new Cell().add(String.valueOf(numberFormat.format(lide.getDld_quantityRemain()))).setTextAlignment(TextAlignment.CENTER));
+            threecol.addCell(new Cell().add(String.valueOf(numberFormat.format(lide.getQuantitySupply()))).setTextAlignment(TextAlignment.CENTER));
+            threecol.addCell(new Cell().add(String.valueOf(numberFormat.format(lide.getQuantityRemain()))).setTextAlignment(TextAlignment.CENTER));
         }
 
         float visa[]={250,250};
@@ -271,8 +266,13 @@ public class LivraisonImpl implements LivraisonService {
     }
 
     private String generateDeliveryNumber() {
-        int last = livraisonRepository.lastId() + 1;
-        String reference = String.format("%05d", last);
+        int lastId ;
+        if (livraisonRepository.lastId() == null){
+            lastId = 1;
+        } else {
+            lastId = livraisonRepository.lastId() + 1;
+        }
+        String reference = String.format("%05d", lastId);
         return "DEL-"+ new SimpleDateFormat("yyyyMMdd").format(new Date())+"-"+reference;
     }
 }

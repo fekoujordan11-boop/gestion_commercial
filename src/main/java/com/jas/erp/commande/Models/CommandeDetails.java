@@ -18,23 +18,23 @@ public class CommandeDetails {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int ood_id;
-    private double ood_incomeTAxe;
-    private double ood_quantity;
+    private int id;
+    private double incomeTAxe;
+    private double quantity;
     @Column(updatable = false)
-    private String ood_reference;
-    private  double ood_unitPrice;
-    private double ood_TotalPrice;
-    private String ood_productReference;
-    private double ood_pretaxTotal;
-    private String ood_productDesignation;
-    private double ood_valueAddTAxe;
-    private double ood_amountAddTAxe;
-    private double ood_incomeAmount;
+    private String reference;
+    private  double unitPrice;
+    private double totalPrice;
+    private String productReference;
+    private double pretaxTotal;
+    private String productDesignation;
+    private double valueAddTAxe;
+    private double amountAddTAxe;
+    private double incomeAmount;
 
 
     @ManyToOne(fetch=FetchType.LAZY)
-    @JoinColumn(name = "commande_id", referencedColumnName = "ord_id")
+    @JoinColumn(name = "commande_id", referencedColumnName = "id")
     @JsonBackReference
     private Commande commande;
 

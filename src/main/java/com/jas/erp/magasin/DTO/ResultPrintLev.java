@@ -11,12 +11,12 @@ import java.util.Date;
 @NoArgsConstructor
 @Data
 @ToString
-public class Resultprintlev {
+public class ResultPrintLev {
 
-    private int stl_code;
-    private Date stl_datecreation;
-    private String stl_description;
-    private Date stl_lastupdate;
-    private int stl_nombre;
-    private int col_code;
+    private int code;
+    private Date dateCreation;
+    private String description;
+    private Date lastUpdate;
+    private int number;
+    private int codes;
 }

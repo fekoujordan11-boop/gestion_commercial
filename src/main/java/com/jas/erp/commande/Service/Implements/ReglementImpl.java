@@ -43,19 +43,19 @@ public class ReglementImpl implements ReglementService {
 
         Reglement pay = new Reglement();
 
-        pay.setPay_amount(reglementDTO.getPay_amount());
-        pay.setPay_SupplierAccountRef(reglementDTO.getPay_supplierAccountRef());
-        pay.setPay_visa(reglementDTO.getPay_visa());
-        pay.setPay_object(reglementDTO.getPay_object());
+        pay.setAmount(reglementDTO.getAmount());
+        pay.setSupplierAccountRef(reglementDTO.getSupplierAccountRef());
+        pay.setVisa(reglementDTO.getVisa());
+        pay.setObject(reglementDTO.getObject());
         Facture facture = factureRepository.findById(reglementDTO.getFacture()).orElseThrow(EntityNotFoundException::new);
         pay.setFacture(facture);
         facture.getReglement().add(pay);
-        facture.setInv_LastReceiptCost(pay.getPay_amount());
-        double am = facture.getInv_TotalAmount();
-        facture.setInv_TotalAmount(am + facture.getInv_LastReceiptCost());
-        facture.setInv_RemainingAmount(facture.getCommande().getOrd_TotalTAxe() - facture.getInv_TotalAmount());
-        if (facture.getInv_TotalAmount() >= facture.getCommande().getOrd_TotalTAxe()){
-            facture.setInv_ValidationDate(LocalDate.now());
+        facture.setLastReceiptCost(pay.getAmount());
+        double am = facture.getTotalAmount();
+        facture.setTotalAmount(am + facture.getLastReceiptCost());
+        facture.setRemainingAmount(facture.getCommande().getTotalTAxe() - facture.getTotalAmount());
+        if (facture.getTotalAmount() >= facture.getCommande().getTotalTAxe()){
+            facture.setValidationDate(LocalDate.now());
             pay.setStatut(Statut.CONFIRMED);
             facture.setStatut(Statut.PAY);
         }else{
@@ -69,20 +69,20 @@ public class ReglementImpl implements ReglementService {
     public Reglement update(ReglementDTO reglementDTO) {
 
         Reglement pay = new Reglement();
-        pay.setPay_id(reglementDTO.getPay_id());
-        pay.setPay_amount(reglementDTO.getPay_amount());
-        pay.setPay_SupplierAccountRef(reglementDTO.getPay_supplierAccountRef());
-        pay.setPay_visa(reglementDTO.getPay_visa());
-        pay.setPay_object(reglementDTO.getPay_object());
+        pay.setId(reglementDTO.getId());
+        pay.setAmount(reglementDTO.getAmount());
+        pay.setSupplierAccountRef(reglementDTO.getSupplierAccountRef());
+        pay.setVisa(reglementDTO.getVisa());
+        pay.setObject(reglementDTO.getObject());
         Facture facture = factureRepository.findById(reglementDTO.getFacture()).orElseThrow(EntityNotFoundException::new);
         pay.setFacture(facture);
         facture.getReglement().add(pay);
-        facture.setInv_LastReceiptCost(pay.getPay_amount());
-        double am = facture.getInv_TotalAmount();
-        facture.setInv_TotalAmount(am + facture.getInv_LastReceiptCost());
-        facture.setInv_RemainingAmount(facture.getCommande().getOrd_TotalTAxe() - facture.getInv_TotalAmount());
-        if (facture.getInv_TotalAmount() >= facture.getCommande().getOrd_TotalTAxe()){
-            facture.setInv_ValidationDate(LocalDate.now());
+        facture.setLastReceiptCost(pay.getAmount());
+        double am = facture.getTotalAmount();
+        facture.setTotalAmount(am + facture.getLastReceiptCost());
+        facture.setRemainingAmount(facture.getCommande().getTotalTAxe() - facture.getTotalAmount());
+        if (facture.getTotalAmount() >= facture.getCommande().getTotalTAxe()){
+            facture.setValidationDate(LocalDate.now());
             pay.setStatut(Statut.CONFIRMED);
             facture.setStatut(Statut.PAY);
         }
@@ -90,11 +90,11 @@ public class ReglementImpl implements ReglementService {
     }
 
     @Override
-    public Optional<Reglement> confirmpayment(int id) {
+    public Optional<Reglement> confirmPayment(int id) {
 
         Reglement pay = reglementRepository.findById(id).orElseThrow(()-> new ResourceNotFoundException("Payment not found"));
 
-        if (pay.getPay_amount() != 0){
+        if (pay.getAmount() != 0){
             pay.setStatut(Statut.CONFIRMED);
         }else {
             pay.setStatut(Statut.FAILED);
@@ -110,10 +110,10 @@ public class ReglementImpl implements ReglementService {
     }
 
     @Override
-    public Optional<Reglement> getpayment(int id) {return reglementRepository.findById(id);}
+    public Optional<Reglement> getPayment(int id) {return reglementRepository.findById(id);}
 
     @Override
-    public String printpdf(HttpServletResponse response, List<Reglement> reglement) throws IOException {
+    public String printPdf(HttpServletResponse response, List<Reglement> reglement) throws IOException {
 
         PdfWriter pdfwritter = new PdfWriter(response.getOutputStream());
         PdfDocument pdfDocument = new PdfDocument(pdfwritter);

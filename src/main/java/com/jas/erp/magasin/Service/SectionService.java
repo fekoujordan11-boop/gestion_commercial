@@ -10,9 +10,8 @@ import java.io.IOException;
 
 public interface SectionService {
 
-    Section createsection(SectionDTO sectionDTO);
-    Section updatesection(SectionDTO sectionDTO);
-    void deletesection(int id);
-//    String generatereport(HttpServletResponse response) throws IOException, JRException;
-    String printpdf(HttpServletResponse response)throws IOException;
+    Section createSection(SectionDTO sectionDTO);
+    Section updateSection(SectionDTO sectionDTO);
+    void deleteSection(int id);
+    String printPdf(HttpServletResponse response)throws IOException;
 }

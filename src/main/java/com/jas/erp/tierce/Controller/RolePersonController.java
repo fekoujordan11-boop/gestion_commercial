@@ -49,7 +49,7 @@ public class RolePersonController {
         return roleService.printPdf(response,role);
     }
 
- @GetMapping("/print/{role}/{defaultPerson}")
+ @GetMapping("/print/{defaultPerson}/{role}")
     public String printCostSupp(HttpServletResponse response, @PathVariable Roles role, @PathVariable DefaultPerson defaultPerson) throws IOException {
         response.setContentType("application/pdf");
         return roleService.printCostSupp(response,role,defaultPerson);

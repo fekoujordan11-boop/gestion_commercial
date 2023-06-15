@@ -26,26 +26,26 @@ public class StoreColumnController {
     }
 
     @GetMapping
-    public List<StoreColumn> getAllStorecol(){return storeColumnRepository.findAll();}
+    public List<StoreColumn> getAllStoreCol(){return storeColumnRepository.findAll();}
 
     @GetMapping("{id}")
-    public ResponseEntity<StoreColumn> getStorecolById(@PathVariable int id){
+    public ResponseEntity<StoreColumn> getStoreColById(@PathVariable int id){
         StoreColumn stcol = storeColumnRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("la section n'existe pas pour l'id:" +id));
         return ResponseEntity.ok(stcol);
     }
 
     @PostMapping("/create")
-    public ResponseEntity<StoreColumn> createstcol(@RequestBody StoreColumnDTO storeColumnDTO){
-        return new ResponseEntity<>(storeColumnService.createstcol(storeColumnDTO), HttpStatus.CREATED);
+    public ResponseEntity<StoreColumn> createsCol(@RequestBody StoreColumnDTO storeColumnDTO){
+        return new ResponseEntity<>(storeColumnService.createsCol(storeColumnDTO), HttpStatus.CREATED);
     }
 
     @PutMapping("/update")
-    public ResponseEntity<StoreColumn> updatestcol(@RequestBody StoreColumnDTO storeColumnDTO){
-        return new ResponseEntity<>(storeColumnService.updatestcol(storeColumnDTO), HttpStatus.CREATED);
+    public ResponseEntity<StoreColumn> updatesCol(@RequestBody StoreColumnDTO storeColumnDTO){
+        return new ResponseEntity<>(storeColumnService.updatesCol(storeColumnDTO), HttpStatus.CREATED);
     }
 
     @DeleteMapping("{id}")
-    public void deletestcol(@PathVariable("id") int id){storeColumnService.deletestcol(id);}
+    public void deletesCol(@PathVariable("id") int id){storeColumnService.deletesCol(id);}
 
     @GetMapping("/search")
     public List<StoreColumn> searchSection(@RequestParam(value = "description", required = false) String col_description) {

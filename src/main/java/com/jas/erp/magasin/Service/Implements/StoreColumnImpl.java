@@ -25,30 +25,30 @@ public class StoreColumnImpl implements StoreColumnService {
 
 
     @Override
-    public StoreColumn createstcol(StoreColumnDTO storeColumnDTO) {
+    public StoreColumn createsCol(StoreColumnDTO storeColumnDTO) {
         StoreColumn stcol = new StoreColumn();
 
-        stcol.setCol_code(generateId());
-        stcol.setCol_description(storeColumnDTO.getCol_description());
+        stcol.setCodeS(generateId());
+        stcol.setDescription(storeColumnDTO.getDescription());
         Section sec = sectionRepository.findById(storeColumnDTO.getSection()).orElseThrow(EntityNotFoundException::new);
         stcol.setSection(sec);
         return storeColumnRepository.save(stcol);
     }
 
     @Override
-    public StoreColumn updatestcol(StoreColumnDTO storeColumnDTO) {
-        StoreColumn stcol = new StoreColumn();
+    public StoreColumn updatesCol(StoreColumnDTO storeColumnDTO) {
+        StoreColumn stool = new StoreColumn();
 
-        stcol.setCol_id(storeColumnDTO.getCol_id());
-        stcol.setCol_code(generateId());
-        stcol.setCol_description(storeColumnDTO.getCol_description());
+        stool.setId(storeColumnDTO.getId());
+        stool.setCodeS(generateId());
+        stool.setDescription(storeColumnDTO.getDescription());
         Section sec = sectionRepository.findById(storeColumnDTO.getSection()).orElseThrow(EntityNotFoundException::new);
-        stcol.setSection(sec);
-        return storeColumnRepository.save(stcol);
+        stool.setSection(sec);
+        return storeColumnRepository.save(stool);
     }
 
     @Override
-    public void deletestcol(int id) {storeColumnRepository.deleteById(id);}
+    public void deletesCol(int id) {storeColumnRepository.deleteById(id);}
 
     public int generateId(){
         int last = storeColumnRepository.lastId() + 1;

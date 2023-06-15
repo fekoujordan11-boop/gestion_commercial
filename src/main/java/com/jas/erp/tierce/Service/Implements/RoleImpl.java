@@ -296,9 +296,9 @@ public class RoleImpl implements RoleService {
         Table divide= new Table(colm);
         Border bord = new DashedBorder(Color.GRAY,0.5f);
 
-        float[] InfoCol={150,100,100,250,100};
+        float[] InfoCol={250,100,100,150,100,70};
         Table threeCol = new Table(InfoCol);
-        if ((roles == CUSTOMER || roles == SUPPLIER) && defaultPerson == MORALE){
+        if (defaultPerson == MORALE){
             threeCol.addCell(new Cell().add("Raison Social").setBold().setFontColor(Color.WHITE).setTextAlignment(TextAlignment.CENTER).setBorder(Border.NO_BORDER).setBackgroundColor(Color.BLACK, 0.7f));
             threeCol.addCell(new Cell().add("NUI").setBold().setFontColor(Color.WHITE).setTextAlignment(TextAlignment.CENTER).setBorder(Border.NO_BORDER).setBackgroundColor(Color.BLACK, 0.7f));
             threeCol.addCell(new Cell().add("RCCM").setBold().setFontColor(Color.WHITE).setTextAlignment(TextAlignment.CENTER).setBorder(Border.NO_BORDER).setBackgroundColor(Color.BLACK, 0.7f));
@@ -306,7 +306,7 @@ public class RoleImpl implements RoleService {
             threeCol.addCell(new Cell().add("Category").setBold().setFontColor(Color.WHITE).setTextAlignment(TextAlignment.CENTER).setBorder(Border.NO_BORDER).setBackgroundColor(Color.BLACK, 0.7f));
             threeCol.addCell(new Cell().add("Type").setBold().setFontColor(Color.WHITE).setTextAlignment(TextAlignment.CENTER).setBorder(Border.NO_BORDER).setBackgroundColor(Color.BLACK, 0.7f));
             for (RolePerson rolePerson : role) {
-                if (rolePerson.getCustomer() != null && roles == CUSTOMER) {
+                if (roles == CUSTOMER && rolePerson.getCustomer().getMoral_person() != null) {
                     // Créer la cellule avec une disposition personnalisée
                     Cell mergedCell = new Cell().setTextAlignment(TextAlignment.CENTER).setBorder(Border.NO_BORDER);
                     // Ajouter les valeurs côte à côte
@@ -318,11 +318,11 @@ public class RoleImpl implements RoleService {
                     threeCol.addCell(new Cell().add(mergedCell).setTextAlignment(TextAlignment.CENTER));
                     threeCol.addCell(new Cell().add(String.valueOf(rolePerson.getCustomer().getMoral_person().getCompanyCategory())).setTextAlignment(TextAlignment.CENTER));
                     threeCol.addCell(new Cell().add(String.valueOf(rolePerson.getCustomer().getMoral_person().getCompanyType())).setTextAlignment(TextAlignment.CENTER));
-                }if (rolePerson.getSupplier() != null && roles == SUPPLIER) {
-                    // Créer la cellule avec une disposition personnalisée
+                }if (roles == SUPPLIER) {
+                     //Créer la cellule avec une disposition personnalisée
                     Cell mergedCell = new Cell().setTextAlignment(TextAlignment.CENTER).setBorder(Border.NO_BORDER);
                     // Ajouter les valeurs côte à côte
-                    Paragraph nameAndSurname = new Paragraph().add(rolePerson.getPerson().getName()).add(" ").add(rolePerson.getPerson().getDescription()).setTextAlignment(TextAlignment.LEFT);
+                    Paragraph nameAndSurname = new Paragraph().add(rolePerson.getPerson().getName()).add(" ").add(rolePerson.getPerson().getPrenoms()).setTextAlignment(TextAlignment.LEFT);
                     mergedCell.add(nameAndSurname);
                     threeCol.addCell(new Cell().add(rolePerson.getSupplier().getMoral_person().getRaisonSocial()).setTextAlignment(TextAlignment.CENTER));
                     threeCol.addCell(new Cell().add(String.valueOf(rolePerson.getSupplier().getMoral_person().getNUI())).setTextAlignment(TextAlignment.CENTER));
@@ -332,29 +332,33 @@ public class RoleImpl implements RoleService {
                     threeCol.addCell(new Cell().add(String.valueOf(rolePerson.getSupplier().getMoral_person().getCompanyType())).setTextAlignment(TextAlignment.CENTER));
                 }
             }
-        }else if ((roles == CUSTOMER || roles == SUPPLIER) && defaultPerson == PHYSIQUE) {
-            threeCol.addCell(new Cell().add("Noms&Prénoms").setBold().setFontColor(Color.WHITE).setTextAlignment(TextAlignment.CENTER).setBorder(Border.NO_BORDER).setBackgroundColor(Color.BLACK, 0.7f));
-            threeCol.addCell(new Cell().add("Genre").setBold().setFontColor(Color.WHITE).setTextAlignment(TextAlignment.CENTER).setBorder(Border.NO_BORDER).setBackgroundColor(Color.BLACK, 0.7f));
-            threeCol.addCell(new Cell().add("Addresse").setBold().setFontColor(Color.WHITE).setTextAlignment(TextAlignment.CENTER).setBorder(Border.NO_BORDER).setBackgroundColor(Color.BLACK, 0.7f));
-            threeCol.addCell(new Cell().add("Ville").setBold().setFontColor(Color.WHITE).setBorder(Border.NO_BORDER).setTextAlignment(TextAlignment.CENTER).setBackgroundColor(Color.BLACK, 0.7f));
-            threeCol.addCell(new Cell().add("Pays").setBold().setFontColor(Color.WHITE).setTextAlignment(TextAlignment.CENTER).setBorder(Border.NO_BORDER).setBackgroundColor(Color.BLACK, 0.7f));
+        }
+        float[] InfoCol1={250,100,100,150,100};
+        Table threeCols = new Table(InfoCol1);
+        if (defaultPerson == PHYSIQUE) {
+            threeCols.addCell(new Cell().add("Noms&Prénoms").setBold().setFontColor(Color.WHITE).setTextAlignment(TextAlignment.CENTER).setBorder(Border.NO_BORDER).setBackgroundColor(Color.BLACK, 0.7f));
+            threeCols.addCell(new Cell().add("Genre").setBold().setFontColor(Color.WHITE).setTextAlignment(TextAlignment.CENTER).setBorder(Border.NO_BORDER).setBackgroundColor(Color.BLACK, 0.7f));
+            threeCols.addCell(new Cell().add("Address").setBold().setFontColor(Color.WHITE).setTextAlignment(TextAlignment.CENTER).setBorder(Border.NO_BORDER).setBackgroundColor(Color.BLACK, 0.7f));
+            threeCols.addCell(new Cell().add("Ville").setBold().setFontColor(Color.WHITE).setBorder(Border.NO_BORDER).setTextAlignment(TextAlignment.CENTER).setBackgroundColor(Color.BLACK, 0.7f));
+            threeCols.addCell(new Cell().add("Pays").setBold().setFontColor(Color.WHITE).setTextAlignment(TextAlignment.CENTER).setBorder(Border.NO_BORDER).setBackgroundColor(Color.BLACK, 0.7f));
             for (RolePerson rolePerson : role) {
-                if ((rolePerson.getCustomer() != null && roles == CUSTOMER) || (rolePerson.getSupplier() != null && roles == SUPPLIER)) {
-                    // Créer la cellule avec une disposition personnalisée
+                if ((roles == CUSTOMER && rolePerson.getCustomer().getMoral_person() == null) || (roles == SUPPLIER && rolePerson.getSupplier().getMoral_person() == null)){
+                    //Créer la cellule avec une disposition personnalisée
                     Cell mergedCell = new Cell().setTextAlignment(TextAlignment.CENTER).setBorder(Border.NO_BORDER);
                     // Ajouter les valeurs côte à côte
-                    Paragraph nameAndSurname = new Paragraph().add(rolePerson.getPerson().getName()).add(" ").add(rolePerson.getPerson().getDescription()).setTextAlignment(TextAlignment.LEFT);
+                    Paragraph nameAndSurname = new Paragraph().add(rolePerson.getPerson().getName()).add(" ").add(rolePerson.getPerson().getPrenoms()).setTextAlignment(TextAlignment.LEFT);
                     mergedCell.add(nameAndSurname);
-                    threeCol.addCell(new Cell().add(mergedCell).setTextAlignment(TextAlignment.CENTER));
-                    threeCol.addCell(new Cell().add(rolePerson.getPerson().getGender()).setTextAlignment(TextAlignment.CENTER));
+                    threeCols.addCell(new Cell().add(mergedCell).setTextAlignment(TextAlignment.CENTER));
+                    threeCols.addCell(new Cell().add(rolePerson.getPerson().getGender()).setTextAlignment(TextAlignment.CENTER));
                     for (Location loc : rolePerson.getPerson().getAdres()) {
-                        threeCol.addCell(new Cell().add(loc.getAddress()).setTextAlignment(TextAlignment.CENTER));
-                        threeCol.addCell(new Cell().add(loc.getCity()).setTextAlignment(TextAlignment.CENTER));
-                        threeCol.addCell(new Cell().add(loc.getCountry()).setTextAlignment(TextAlignment.CENTER));
+                        threeCols.addCell(new Cell().add(loc.getAddress()).setTextAlignment(TextAlignment.CENTER));
+                        threeCols.addCell(new Cell().add(loc.getCity()).setTextAlignment(TextAlignment.CENTER));
+                        threeCols.addCell(new Cell().add(loc.getCountry()).setTextAlignment(TextAlignment.CENTER));
                     }
                 }
             }
         }
+
         document.add(table);
         document.add(new Paragraph("\n"));
         document.add(divider);
@@ -363,6 +367,7 @@ public class RoleImpl implements RoleService {
         document.add(divide.setBorder(bord));
         document.add(image);
         document.add(new Paragraph("\n"));
+        document.add(threeCols);
         document.add(threeCol);
         document.add(new Paragraph("\n"));
         document.add(divide.setBorder(bord));
@@ -491,6 +496,5 @@ public class RoleImpl implements RoleService {
         document.close();
         return "edition faite avec succes";
     }
-//rolePerson.getPerson().getPrenoms(),rolePerson.getCustomer().getMoral_person().getRaisonSocial()
 
 }

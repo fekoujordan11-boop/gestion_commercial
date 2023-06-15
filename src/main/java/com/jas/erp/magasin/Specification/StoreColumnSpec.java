@@ -7,7 +7,7 @@ import org.springframework.stereotype.Component;
 @Component
 public class StoreColumnSpec {
 
-    public static Specification<StoreColumn> hasDescription(String col_description){
-        return (root, query, criteriaBuilder) -> criteriaBuilder.like(root.get("col_description"),"%"+col_description+"%");
+    public static Specification<StoreColumn> hasDescription(String description){
+        return (root, query, criteriaBuilder) -> criteriaBuilder.like(root.get("description"),"%"+description+"%");
     }
 }

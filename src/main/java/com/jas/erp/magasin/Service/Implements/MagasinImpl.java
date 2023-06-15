@@ -37,56 +37,41 @@ public class MagasinImpl implements MagasinService {
 
 
     @Override
-    public Magasin createmagasin(MagasinDTO magasinDTO) {
+    public Magasin createMagasin(MagasinDTO magasinDTO) {
 
         Magasin mag = new Magasin();
 
-        mag.setStr_code(generateId(magasinDTO.getStr_nom()));
-        mag.setStr_nom(magasinDTO.getStr_nom());
-        mag.setStr_manager(magasinDTO.getStr_manager());
-        mag.setStr_location(magasinDTO.getStr_location());
+        mag.setCode(generateId(magasinDTO.getNom()));
+        mag.setNom(magasinDTO.getNom());
+        mag.setManager(magasinDTO.getManager());
+        mag.setLocation(magasinDTO.getLocation());
         magasinRepository.save(mag);
 
         return mag;
     }
 
     @Override
-    public Magasin updatemagasin(MagasinDTO magasinDTO) {
+    public Magasin updateMagasin(MagasinDTO magasinDTO) {
         Magasin mag = new Magasin();
 
-        mag.setStr_id(magasinDTO.getStr_id());
-        mag.setStr_code(generateId(magasinDTO.getStr_nom()));
-        mag.setStr_nom(magasinDTO.getStr_nom());
-        mag.setStr_manager(magasinDTO.getStr_manager());
-        mag.setStr_location(magasinDTO.getStr_location());
+        mag.setId(magasinDTO.getId());
+        mag.setCode(generateId(magasinDTO.getNom()));
+        mag.setNom(magasinDTO.getNom());
+        mag.setManager(magasinDTO.getManager());
+        mag.setLocation(magasinDTO.getLocation());
         magasinRepository.save(mag);
 
         return mag;
     }
 
     @Override
-    public void deletemagasin(int id) {magasinRepository.deleteById(id);}
-
-//    @Override
-//    public String generatereport(HttpServletResponse response) throws IOException, JRException {
-//
-//        List<Magasin> mag = magasinRepository.findAll();
-//        JRBeanCollectionDataSource datasource = new JRBeanCollectionDataSource(mag);
-//        JasperReport report = JasperCompileManager.compileReport(new FileInputStream("src/main/resources/Magasin.jrxml"));
-//        Map<String, Object> parameters = new HashMap<>();
-//        JasperPrint print = JasperFillManager.fillReport(report,parameters,datasource);
-//        JasperExportManager.exportReportToPdfStream(print, response.getOutputStream());
-//        response.setContentType("application/pdf");
-//
-//        return "Edition faite avec succes";
-//    }
-
+    public void deleteMagasin(int id) {magasinRepository.deleteById(id);}
 
     @Override
-    public String printpdf(HttpServletResponse response, List<Magasin> magasin) throws IOException {
+    public String printPdf(HttpServletResponse response, List<Magasin> magasin) throws IOException {
 
-        PdfWriter pdfwritter = new PdfWriter(response.getOutputStream());
-        PdfDocument pdfDocument = new PdfDocument(pdfwritter);
+        PdfWriter typewriter = new PdfWriter(response.getOutputStream());
+        PdfDocument pdfDocument = new PdfDocument(typewriter);
         pdfDocument. setDefaultPageSize(PageSize.A4);
 
         float col = 555f;
@@ -118,12 +103,12 @@ public class MagasinImpl implements MagasinService {
 
 
 for (Magasin mag: magasin){
-  tables.addCell(new Cell().add(mag.getStr_code()).setTextAlignment(TextAlignment.CENTER));
-    tables.addCell(new Cell().add(mag.getStr_nom()).setTextAlignment(TextAlignment.CENTER));
-    tables.addCell(new Cell().add(mag.getStr_manager()).setTextAlignment(TextAlignment.CENTER));
-    tables.addCell(new Cell().add(mag.getStr_location()).setTextAlignment(TextAlignment.CENTER));
-    tables.addCell(new Cell().add(String.valueOf(mag.getStr_datecreation())).setTextAlignment(TextAlignment.CENTER));
-    tables.addCell(new Cell().add(String.valueOf(mag.getStr_lastupdate())).setTextAlignment(TextAlignment.CENTER));
+  tables.addCell(new Cell().add(mag.getCode()).setTextAlignment(TextAlignment.CENTER));
+    tables.addCell(new Cell().add(mag.getNom()).setTextAlignment(TextAlignment.CENTER));
+    tables.addCell(new Cell().add(mag.getManager()).setTextAlignment(TextAlignment.CENTER));
+    tables.addCell(new Cell().add(mag.getLocation()).setTextAlignment(TextAlignment.CENTER));
+    tables.addCell(new Cell().add(String.valueOf(mag.getDateCreation())).setTextAlignment(TextAlignment.CENTER));
+    tables.addCell(new Cell().add(String.valueOf(mag.getLastUpdate())).setTextAlignment(TextAlignment.CENTER));
 }
 
         Document document = new Document(pdfDocument);

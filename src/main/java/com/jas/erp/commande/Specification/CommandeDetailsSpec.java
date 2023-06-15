@@ -8,11 +8,11 @@ import org.springframework.stereotype.Component;
 @Component
 public class CommandeDetailsSpec {
 
-    public static Specification<CommandeDetails> hasReference(String ood_reference){
-        return (root, query, criteriaBuilder) -> criteriaBuilder.like(root.get("ood_reference"),"%"+ood_reference+"%");
+    public static Specification<CommandeDetails> hasReference(String reference){
+        return (root, query, criteriaBuilder) -> criteriaBuilder.like(root.get("reference"),"%"+reference+"%");
     }
 
-    public static Specification<CommandeDetails> hasProductName(String ood_productDesignation){
-        return (root, query, criteriaBuilder) -> criteriaBuilder.like(root.get("ood_productDesignation"),"%"+ood_productDesignation+"%");
+    public static Specification<CommandeDetails> hasProductName(String productDesignation){
+        return (root, query, criteriaBuilder) -> criteriaBuilder.like(root.get("productDesignation"),"%"+productDesignation+"%");
     }
 }

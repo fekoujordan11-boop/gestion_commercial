@@ -18,22 +18,22 @@ public class StoreLevel {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int stl_id;
+    private int id;
     @Column(updatable = false)
-    private int stl_code;
-    private int stl_nombre;
+    private int codeL;
+    private int number;
     @Column(length = 1000)
-    private String stl_description;
+    private String description;
     @Temporal(TemporalType.DATE)
     @CreationTimestamp
     @Column(updatable = false)
-    private Date stl_datecreation;
+    private Date dateCreation;
     @Temporal(TemporalType.DATE)
     @UpdateTimestamp
-    private Date stl_lastupdate;
+    private Date lastUpdate;
 
     @ManyToOne
-    @JoinColumn(name = "storecol", referencedColumnName = "col_id")
+    @JoinColumn(name = "storecol", referencedColumnName = "id")
     @JsonManagedReference
     private StoreColumn storeColumn;
 }

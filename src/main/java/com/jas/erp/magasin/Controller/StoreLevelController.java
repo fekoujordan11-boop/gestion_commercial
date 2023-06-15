@@ -35,24 +35,14 @@ public class StoreLevelController {
     }
 
     @PostMapping("/create")
-    public ResponseEntity<StoreLevel> createstorelvl(@RequestBody StoreLevelDTO storeLevelDTO){
-        return new ResponseEntity<>(storeLevelService.createstorelvl(storeLevelDTO), HttpStatus.CREATED);
-    }
+    public ResponseEntity<StoreLevel> createStoreLvl(@RequestBody StoreLevelDTO storeLevelDTO){return new ResponseEntity<>(storeLevelService.createStoreLvl(storeLevelDTO), HttpStatus.CREATED);}
 
     @PutMapping("/update")
-    public ResponseEntity<StoreLevel> updatestorelvl(@RequestBody StoreLevelDTO storeLevelDTO){
-        return new ResponseEntity<>(storeLevelService.updatestorelvl(storeLevelDTO), HttpStatus.CREATED);
-    }
+    public ResponseEntity<StoreLevel> updateStoreLvl(@RequestBody StoreLevelDTO storeLevelDTO){return new ResponseEntity<>(storeLevelService.updateStoreLvl(storeLevelDTO), HttpStatus.CREATED);}
 
     @DeleteMapping("{id}")
-    public void deletestorelvl(@PathVariable("id") int id){storeLevelService.deletestorelvl(id);}
-
-//    @GetMapping("/report")
-//    public String generateReport(HttpServletResponse response) throws IOException, JRException {return storeLevelService.generatereport(response);}
+    public void deleteStoreLvl(@PathVariable("id") int id){storeLevelService.deleteStoreLvl(id);}
 
     @GetMapping("/print")
-    public String printpdf(HttpServletResponse response) throws IOException {
-        response.setContentType("application/pdf");
-        return storeLevelService.printpdf(response);
-    }
+    public String printPdf(HttpServletResponse response) throws IOException {response.setContentType("application/pdf");return storeLevelService.printPdf(response);}
 }

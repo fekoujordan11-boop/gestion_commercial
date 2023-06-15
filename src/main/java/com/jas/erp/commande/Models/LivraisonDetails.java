@@ -18,17 +18,17 @@ public class LivraisonDetails {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int dld_id;
-    private String dld_productDesignation;
-    private double dld_quantityOrder;
-    private String dld_productReference;
-    private double dld_quantitySupply;
-    private String dld_unitOrder;
-    private String dld_unitSupply;
-    private double dld_quantityRemain;
+    private int id;
+    private String productDesignation;
+    private double quantityOrder;
+    private String productReference;
+    private double quantitySupply;
+    private String unitOrder;
+    private String unitSupply;
+    private double quantityRemain;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "liv_id", referencedColumnName = "del_id")
+    @JoinColumn(name = "livraison", referencedColumnName = "id")
     @JsonBackReference
     private Livraison livraison;
 

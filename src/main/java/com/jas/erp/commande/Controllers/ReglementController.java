@@ -26,12 +26,11 @@ public class ReglementController {
     private final ReglementService reglementService;
     private final ReglementRepository reglementRepository;
 
-
     @GetMapping
     public List<Reglement> findAll(){return reglementService.findAll();}
 
     @GetMapping("/list/{id}")
-    public Optional<Reglement> getpayment(@PathVariable int id){return reglementService.getpayment(id);}
+    public Optional<Reglement> getPayment(@PathVariable int id){return reglementService.getPayment(id);}
 
     @PostMapping("/create")
     public ResponseEntity<Reglement> create(@RequestBody ReglementDTO reglementDTO){
@@ -44,13 +43,14 @@ public class ReglementController {
     }
 
     @GetMapping("/print")
-    public String printpdf(HttpServletResponse response) throws IOException {
+    public String printPdf(HttpServletResponse response) throws IOException {
         response.setContentType("application/pdf");
-        return reglementService.printpdf(response,reglementRepository.findAll());
+        return reglementService.printPdf(response,reglementRepository.findAll());
     }
+
     @PostMapping("/confirm/{id}")
     public Optional<Reglement> confirm(@PathVariable int id){
-        return reglementService.confirmpayment(id);
+        return reglementService.confirmPayment(id);
     }
 
 }

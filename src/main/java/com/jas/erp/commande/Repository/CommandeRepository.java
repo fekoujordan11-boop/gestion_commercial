@@ -10,6 +10,6 @@ import org.springframework.stereotype.Repository;
 @Repository
 public interface CommandeRepository extends JpaRepository<Commande,Integer>, JpaSpecificationExecutor<Commande> {
 
-    @Query("SELECT MAX(c.ord_id) FROM Commande c")
+    @Query("SELECT MAX(c.id) FROM Commande c")
     Integer lastId();
 }

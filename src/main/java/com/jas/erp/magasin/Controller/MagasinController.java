@@ -38,35 +38,29 @@ MagasinController {
     }
 
     @PostMapping(value = {"/create"})
-    public ResponseEntity<Magasin> createmagasin(@RequestBody MagasinDTO magasinDTO){
-        return new ResponseEntity<>(magasinService.createmagasin(magasinDTO), HttpStatus.CREATED);
+    public ResponseEntity<Magasin> createMagasin(@RequestBody MagasinDTO magasinDTO){
+        return new ResponseEntity<>(magasinService.createMagasin(magasinDTO), HttpStatus.CREATED);
     }
 
     @PutMapping("/update")
-    public ResponseEntity<Magasin> updatemagasin(@RequestBody MagasinDTO magasinDTO){
-        return new ResponseEntity<>(magasinService.updatemagasin(magasinDTO), HttpStatus.CREATED);
+    public ResponseEntity<Magasin> updateMagasin(@RequestBody MagasinDTO magasinDTO){
+        return new ResponseEntity<>(magasinService.updateMagasin(magasinDTO), HttpStatus.CREATED);
     }
 
     @DeleteMapping("{id}")
-    public void deletemagasin(@PathVariable("id") int id){magasinService.deletemagasin(id);}
+    public void deleteMagasin(@PathVariable("id") int id){magasinService.deleteMagasin(id);}
 
     @GetMapping("/search")
-    public List<Magasin> searchMagasin(@RequestParam(value = "location", required = false) String str_location,
-                                       @RequestParam(value = "manager", required = false) String str_manager) {
-        Specification<Magasin> specification = Specification.where(MagasinSpec.haslocation(str_location).or(MagasinSpec.hasManager(str_manager)));
+    public List<Magasin> searchMagasin(@RequestParam(value = "location", required = false) String location,
+                                       @RequestParam(value = "manager", required = false) String manager) {
+        Specification<Magasin> specification = Specification.where(MagasinSpec.hasLocation(location).or(MagasinSpec.hasManager(manager)));
         return magasinRepository.findAll(specification);
     }
 
-//    @GetMapping("/report")
-//    public String generateReport(HttpServletResponse response) throws IOException, JRException
-//    {
-//        return magasinService.generatereport(response);
-//    }
-
     @GetMapping("/print")
-    public String printpdf(HttpServletResponse response) throws IOException {
+    public String printPdf(HttpServletResponse response) throws IOException {
         response.setContentType("application/pdf");
-        return magasinService.printpdf(response,magasinRepository.findAll());
+        return magasinService.printPdf(response,magasinRepository.findAll());
     }
 
 

@@ -10,19 +10,19 @@ import java.util.Date;
 
 public class CommandeSpec {
 
-    public static Specification<Commande> hasObject(String ord_object){
-        return (root, query, criteriaBuilder) -> criteriaBuilder.like(root.get("ord_object"),"%"+ord_object+"%");
+    public static Specification<Commande> hasObject(String object){
+        return (root, query, criteriaBuilder) -> criteriaBuilder.like(root.get("object"),"%"+object+"%");
     }
 
-    public static Specification<Commande> hasReference(String ord_reference){
-        return (root, query, criteriaBuilder) -> criteriaBuilder.like(root.get("ord_reference"),"%"+ord_reference+"%");
+    public static Specification<Commande> hasReference(String reference){
+        return (root, query, criteriaBuilder) -> criteriaBuilder.like(root.get("reference"),"%"+reference+"%");
     }
 
-    public static Specification<Commande> hasTypeOrder(String ord_TypeOrder){
-        return (root, query, criteriaBuilder) -> criteriaBuilder.like(root.get("ord_TypeOrder"),"%"+ord_TypeOrder+"%");
+    public static Specification<Commande> hasTypeOrder(String typeOrder){
+        return (root, query, criteriaBuilder) -> criteriaBuilder.like(root.get("typeOrder"),"%"+typeOrder+"%");
     }
 
-    public static Specification<Commande> hasOrderCategory(String ord_OrderCategory){
-        return (root, query, criteriaBuilder) -> criteriaBuilder.like(root.get("ord_ord_OrderCategory"),"%"+ord_OrderCategory+"%");
+    public static Specification<Commande> hasOrderCategory(String orderCategory){
+        return (root, query, criteriaBuilder) -> criteriaBuilder.like(root.get("orderCategory"),"%"+orderCategory+"%");
     }
 }

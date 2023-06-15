@@ -11,6 +11,6 @@ public interface MagasinRepository extends JpaRepository<Magasin,Integer>, JpaSp
 //    @Query(value = "SELECT magasin.str_nom FROM magasin INNER JOIN section ON section.magasin = magasin.str_id",nativeQuery = true)
 //    List<Magasin> findbyprints();
 
-    @Query("SELECT MAX(m.str_id) FROM Magasin m")
+    @Query("SELECT MAX(m.id) FROM Magasin m")
     int lastId();
 }

@@ -43,7 +43,7 @@ public class LivraisonController {
     @GetMapping("/print/{id}")
     public String printPdf(HttpServletResponse response,@PathVariable int id) throws IOException {
         response.setContentType("application/pdf");
-        return livraisonService.printpdf(response,id);
+        return livraisonService.printPdf(response,id);
     }
 
 }

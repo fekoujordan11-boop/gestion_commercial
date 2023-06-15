@@ -21,12 +21,12 @@ public class Livraison {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int del_id;
+    private int id;
     @JsonFormat(pattern = "yyyy-MM-dd")
-    private Date del_deliveryDate;
-    private String del_order;
-    private String del_reference;
-    private String del_supplier;
+    private Date deliveryDate;
+    private String order;
+    private String reference;
+    private String supplier;
 
     @ManyToOne
     @JoinColumn(name = "commande", referencedColumnName = "ord_id")

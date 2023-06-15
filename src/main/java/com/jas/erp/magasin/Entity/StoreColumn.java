@@ -22,25 +22,25 @@ public class StoreColumn {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int col_id;
+    private int id;
     @Column(updatable = false)
-    private int col_code;
+    private int codeS;
     @Column(length = 1000)
-    private String col_description;
+    private String description;
     @Temporal(TemporalType.DATE)
     @CreationTimestamp
     @Column(updatable = false)
-    private Date col_creationdate;
+    private Date creationDate;
     @Temporal(TemporalType.DATE)
     @UpdateTimestamp
-    private Date col_lastupdate;
+    private Date lastUpdate;
 
     @ManyToOne
-    @JoinColumn(name = "section", referencedColumnName = "sec_id")
+    @JoinColumn(name = "section", referencedColumnName = "id")
     @JsonManagedReference
     private Section section;
 
     @OneToMany(mappedBy = "storeColumn")
     @JsonBackReference
-    private List<StoreLevel> storelevel;
+    private List<StoreLevel> storeLevel;
 }

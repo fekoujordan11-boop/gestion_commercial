@@ -11,12 +11,12 @@ import java.util.Date;
 @NoArgsConstructor
 @Data
 @ToString
-public class ResultPrintsec {
+public class ResultPrintSec {
 
-    private String sec_code;
-    private String sec_manager;
-    private String str_nom;
-    private String sec_description;
-    private Date sec_creationdate;
-    private Date sec_lastupdate;
+    private String codec;
+    private String manager;
+    private String nom;
+    private String description;
+    private Date creationDate;
+    private Date lastUpdate;
 }

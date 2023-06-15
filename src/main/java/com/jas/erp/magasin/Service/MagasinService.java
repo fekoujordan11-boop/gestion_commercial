@@ -10,10 +10,9 @@ import java.util.List;
 
 public interface MagasinService {
 
-    Magasin createmagasin(MagasinDTO magasinDTO);
-    Magasin updatemagasin(MagasinDTO magasinDTO);
-    void deletemagasin(int id);
-//    String generatereport(HttpServletResponse response) throws IOException, JRException;
-    String printpdf(HttpServletResponse response, List<Magasin> magasin)throws IOException;
+    Magasin createMagasin(MagasinDTO magasinDTO);
+    Magasin updateMagasin(MagasinDTO magasinDTO);
+    void deleteMagasin(int id);
+    String printPdf(HttpServletResponse response, List<Magasin> magasin)throws IOException;
 
 }
