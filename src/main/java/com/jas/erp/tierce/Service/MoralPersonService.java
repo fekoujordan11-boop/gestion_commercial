@@ -1,4 +1,4 @@
-package com.jas.erp.tierce.Service.Implements;
+package com.jas.erp.tierce.Service;
 
 import com.jas.erp.tierce.DTO.MoralPersonDTO;
 import com.jas.erp.tierce.model.MoralPerson;

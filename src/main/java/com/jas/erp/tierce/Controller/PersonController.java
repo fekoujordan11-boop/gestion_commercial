@@ -6,11 +6,15 @@ import com.jas.erp.tierce.Service.PersonService;
 import com.jas.erp.tierce.Specification.PersonSpec;
 import com.jas.erp.tierce.model.Person;
 import lombok.AllArgsConstructor;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
+
+import static com.itextpdf.kernel.pdf.PdfName.Sort;
 
 @RestController
 @RequestMapping("/person")
@@ -22,8 +26,8 @@ public class PersonController {
     @DeleteMapping("{id}")
     public void delete(@PathVariable  long id) {personService.delete(id);}
 
-    @GetMapping
-    public List<Person> liste() {return personService.liste();}
+    @GetMapping("/{sort}")
+    public List<Person> liste(@PathVariable String sort){return personService.liste(sort);}
 
     @PostMapping("/create")
     public ResponseEntity<Person> create(@RequestBody PersonDTO personDTO){

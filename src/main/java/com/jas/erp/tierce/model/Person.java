@@ -43,6 +43,7 @@ public class Person {
     private Date last_update;
     private String name;
     private String pseudo;
+    @Enumerated(EnumType.STRING)
     private Statuts statuts;
     @OneToMany(mappedBy = "user_id", cascade = CascadeType.ALL)
     @JsonManagedReference

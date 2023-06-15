@@ -23,7 +23,9 @@ public class Location {
     private String country;
     private int phoneIndicator;
     private String postalCode;
+    @Enumerated(EnumType.STRING)
     private GeographicalArea geographicalArea;
+    @Enumerated(EnumType.STRING)
     private Statuts statuts;
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "person_id",referencedColumnName = "id")

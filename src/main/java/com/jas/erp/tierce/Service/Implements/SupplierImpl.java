@@ -2,6 +2,7 @@ package com.jas.erp.tierce.Service.Implements;
 
 import com.jas.erp.tierce.DTO.SupplierDTO;
 import com.jas.erp.tierce.Repository.SupplierRepo;
+import com.jas.erp.tierce.Service.MoralPersonService;
 import com.jas.erp.tierce.Service.SupplierService;
 import com.jas.erp.tierce.model.MoralPerson;
 import com.jas.erp.tierce.model.Supplier;

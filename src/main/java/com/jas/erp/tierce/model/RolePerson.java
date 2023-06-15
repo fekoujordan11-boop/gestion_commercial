@@ -16,6 +16,7 @@ public class RolePerson {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long id ;
+    @Enumerated(EnumType.STRING)
     private Roles role;
     @OneToOne
     @JoinColumn( name="person_id" )

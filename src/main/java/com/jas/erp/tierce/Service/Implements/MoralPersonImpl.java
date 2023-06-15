@@ -4,6 +4,7 @@ import com.jas.erp.tierce.DTO.MoralPersonDTO;
 import com.jas.erp.tierce.Enums.Devise;
 import com.jas.erp.tierce.Repository.MoralPersonRepo;
 
+import com.jas.erp.tierce.Service.MoralPersonService;
 import com.jas.erp.tierce.model.MoralPerson;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;

@@ -19,7 +19,9 @@ public class Customer{
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long id ;
+    @Enumerated(EnumType.STRING)
     private DefaultPerson isDefault;
+    @Enumerated(EnumType.STRING)
     private Statuts statuts;
     @OneToOne(cascade = CascadeType.ALL)
     @JoinColumn( name="moralperson_id")
