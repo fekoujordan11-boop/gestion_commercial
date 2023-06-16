@@ -41,6 +41,10 @@ public class PaymentServiceImpl implements PaymentService {
             throw new Exception("La caisse est fermée. Impossible d'effectuer le paiement.");
         }
 
+        if(cash != null){
+
+        }
+
         Payment payment = new Payment();
         payment.setPay_amount(paymentDTO.getPay_amount());
         payment.setPay_amount_letter(commandeService.convert(paymentDTO.getPay_amount()));
@@ -52,7 +56,18 @@ public class PaymentServiceImpl implements PaymentService {
         payment.setStatus(Status.COMPLETED);
         payment.setInvoice(invoice);
         cash.setCSH_entries(paymentDTO.getPay_amount());
+        cash.getPaymentList().add(payment);
+
+        // Mettre à jour la valeur de csh_entries en ajoutant le montant du nouveau paiement à la valeur précédent
         payment.setCash(cash);
+        double totalEntries = 0.0;
+        List<Payment> payments = cash.getPaymentList();
+        if (payments != null) {
+            for (Payment p : payments) {
+                totalEntries += p.getPay_amount();
+            }
+        }
+        cash.setCSH_entries(totalEntries);
         cashRepository.save(cash);
         invoiceRepository.save(invoice);
         Payment savedPayment = paymentRepository.save(payment);
@@ -61,10 +76,10 @@ public class PaymentServiceImpl implements PaymentService {
         double totalPaymentsAmount = 0.0;
 
         // Récupérer tous les paiements liés à la facture
-        List<Payment> payments = paymentRepository.findAllByInvoice(invoice);
+        List<Payment> payments1 = paymentRepository.findAllByInvoice(invoice);
 
         // Calculer le montant total des paiements
-        for (Payment p : payments) {
+        for (Payment p : payments1) {
             totalPaymentsAmount += p.getPay_amount();
         }
 
@@ -77,7 +92,6 @@ public class PaymentServiceImpl implements PaymentService {
 
         return savedPayment;
     }
-
 
     @Override
     public void removePaymentFromInvoice(long invoiceId, long paymentId) {
