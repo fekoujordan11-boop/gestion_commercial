@@ -1,6 +1,7 @@
 package com.jas.erp.commande.Models;
 
 import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.jas.erp.commande.Enums.Statut;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;

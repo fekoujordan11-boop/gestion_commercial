@@ -46,5 +46,7 @@ public class Person {
     @OneToMany(mappedBy = "user_id", cascade = CascadeType.ALL)
     @JsonManagedReference
     private List<Location> adres = new ArrayList<>();
+    @OneToOne(mappedBy = "person")
+    private RolePerson rolePerson;
 
 }

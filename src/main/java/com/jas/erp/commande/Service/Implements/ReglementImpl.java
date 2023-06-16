@@ -4,7 +4,7 @@ import com.jas.erp.commande.DTO.ReglementDTO;
 import com.jas.erp.commande.Exception.ResourceNotFoundException;
 import com.jas.erp.commande.Models.Facture;
 import com.jas.erp.commande.Models.Reglement;
-import com.jas.erp.commande.Models.Statut;
+import com.jas.erp.commande.Enums.Statut;
 import com.jas.erp.commande.Repository.FactureRepository;
 import com.jas.erp.commande.Repository.ReglementRepository;
 import com.jas.erp.commande.Service.ReglementService;

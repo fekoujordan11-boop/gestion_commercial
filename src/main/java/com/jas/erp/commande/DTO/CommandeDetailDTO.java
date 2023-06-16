@@ -5,7 +5,6 @@ import lombok.Data;
 @Data
 public class CommandeDetailDTO {
 
-
     private int id;
     private double incommodeTAAxe;
     private double quantity;
@@ -18,6 +17,8 @@ public class CommandeDetailDTO {
     private double valueAddTAxe;
     private double amountAddTAAxe;
     private double incommodeAmount;
+    private double discountRates;
+    private double discountAmount;
 
     private int commande;
     private Long product;

@@ -27,6 +27,8 @@ import com.itextpdf.layout.element.Table;
 import com.itextpdf.layout.property.TextAlignment;
 import com.jas.erp.produit.Models.Product;
 import com.jas.erp.produit.Repositories.ProductRepo;
+import com.jas.erp.tierce.Repository.PersonRepo;
+import com.jas.erp.tierce.model.Person;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -45,11 +47,13 @@ public class CommandeImpl implements CommandeService {
     private final CommandeRepository commandeRepository;
     private  final CommandeDetailsRepository commandeDetailsRepository;
     private  final ProductRepo productRepo;
+    private final PersonRepo personRepo;
 
     @Override
     public Commande create(CommandeDTO commandeDTO) {
         Commande com = new Commande();
-
+        Person person = personRepo.findById(commandeDTO.getPerson().getId()).orElseThrow(EntityNotFoundException::new);
+        com.setPerson(person);
         List<CommandeDetails> orderDetails = new ArrayList<>();
         for (CommandeDetailDTO commandeDetailDTO : commandeDTO.getCommandeDetails()){
             CommandeDetails cmd = new CommandeDetails();
@@ -97,8 +101,8 @@ public class CommandeImpl implements CommandeService {
         com.setTotalAddTAxe(tva);
         com.setTotalAmountLetter(convert(com.getTotalTAxe()));
         com.setReference(generateCommandeNumber());
-        com.setIdSupplier(commandeDTO.getIdSupplier());
-        com.setIdCustomer(commandeDTO.getIdCustomer());
+        com.setIdSupplier(person.getRolePerson().getSupplier().getId());
+        com.setIdCustomer(person.getRolePerson().getCustomer().getId());
         com.setObject(commandeDTO.getObject());
         com.setTypeOrder(commandeDTO.getTypeOrder());
         com.setDeliveryDateDesired(commandeDTO.getDeliveryDateDesired());
@@ -122,7 +126,7 @@ public class CommandeImpl implements CommandeService {
             cmd.setReference(generateComDetailsNumber());
             cmd.setQuantity(commandeDetailDTO.getQuantity());
             cmd.setIncomeTAxe(commandeDetailDTO.getIncommodeTAAxe());
-            Double pht = cmd.getQuantity() * cmd.getUnitPrice();
+            double pht = cmd.getQuantity() * cmd.getUnitPrice();
             cmd.setPretaxTotal(pht);
             cmd.setValueAddTAxe(commandeDetailDTO.getValueAddTAxe());
             double ttc1 = 0;double ir = 0;double ttc = 0;

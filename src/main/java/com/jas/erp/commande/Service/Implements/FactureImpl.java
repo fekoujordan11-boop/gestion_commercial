@@ -19,7 +19,7 @@ import com.itextpdf.layout.property.HorizontalAlignment;
 import com.itextpdf.layout.property.TextAlignment;
 import com.itextpdf.layout.property.VerticalAlignment;
 import com.jas.erp.commande.DTO.FactureDTO;
-import com.jas.erp.commande.DTO.ReglementDTO;
+import com.jas.erp.commande.Enums.Statut;
 import com.jas.erp.commande.Exception.ResourceNotFoundException;
 import com.jas.erp.commande.Models.*;
 import com.jas.erp.commande.Repository.CommandeRepository;
@@ -53,9 +53,9 @@ public class FactureImpl implements FactureService {
 
         List<Reglement> paie = new ArrayList<>();
 
-        facture.setTypeInvoice(commande.getTypeOrder());
+        facture.setTypeInvoice(String.valueOf(commande.getTypeOrder()));
         facture.setCustomerRef(String.valueOf(commande.getIdCustomer()));
-        facture.setTypeOrder(commande.getTypeOrder());
+        facture.setTypeOrder(String.valueOf(commande.getTypeOrder()));
         facture.setReference(generateInvoiceNumber());
         facture.setSupplierRef(String.valueOf(commande.getIdSupplier()));
         facture.setValidationDate(LocalDate.now().plusDays(30));
