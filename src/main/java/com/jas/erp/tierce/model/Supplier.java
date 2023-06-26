@@ -1,6 +1,5 @@
 package com.jas.erp.tierce.model;
 
-import com.jas.erp.commande.Models.Statut;
 import com.jas.erp.tierce.Enums.DefaultPerson;
 import com.jas.erp.tierce.Enums.Statuts;
 import lombok.AllArgsConstructor;

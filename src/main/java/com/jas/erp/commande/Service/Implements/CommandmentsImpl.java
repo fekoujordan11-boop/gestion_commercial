@@ -50,7 +50,7 @@ public class CommandmentsImpl implements CommandeDetailsService {
         cmd.setReference(generateComDetailsNumber());
         cmd.setQuantity(commandeDetailDTO.getQuantity());
         cmd.setIncomeTAxe(commandeDetailDTO.getIncommodeTAAxe());
-        Double pht = cmd.getQuantity() * cmd.getUnitPrice();
+        double pht = cmd.getQuantity() * cmd.getUnitPrice();
         cmd.setPretaxTotal(pht);
         cmd.setValueAddTAxe(commandeDetailDTO.getValueAddTAxe());
         double ttc1 = 0;double ir = 0;double ttc = 0;

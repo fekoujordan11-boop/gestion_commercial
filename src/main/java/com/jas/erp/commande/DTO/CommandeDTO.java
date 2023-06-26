@@ -1,5 +1,7 @@
 package com.jas.erp.commande.DTO;
 
+import com.jas.erp.commande.Enums.TypeOrder;
+import com.jas.erp.tierce.model.Person;
 import lombok.Data;
 
 import java.util.ArrayList;
@@ -20,10 +22,10 @@ public class CommandeDTO {
     private  double preTAxAmount;
     private double totalIncome;
     private String totalAmountLetter;
-    private String typeOrder;
+    private TypeOrder typeOrder;
     private int idSupplier;
     private Date deliveryDateDesired;
     private String orderedCategory;
-
+    private Person person;
     private List<CommandeDetailDTO> commandeDetails = new ArrayList<>();
 }

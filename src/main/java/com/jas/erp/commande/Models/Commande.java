@@ -2,7 +2,9 @@ package com.jas.erp.commande.Models;
 
 import com.fasterxml.jackson.annotation.JsonBackReference;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
+import com.jas.erp.commande.Enums.TypeOrder;
 import com.jas.erp.sales.model.Invoice;
+import com.jas.erp.tierce.model.Person;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -34,18 +36,23 @@ public class Commande {
     private String reference;
     private double totalTAxe;
     private double totalAddTAxe;
-    private int idCustomer;
+    private long idCustomer;
     private  double preTAxAmount;
     private double totalIncome;
     private String totalAmountLetter;
-    private String typeOrder;
-    private int idSupplier;
+    @Enumerated(EnumType.STRING)
+    private TypeOrder typeOrder;
+    private long idSupplier;
     private Date deliveryDateDesired;
     private String orderCategory;
     @OneToOne
     @JsonBackReference
     @JoinColumn(name = "inv_command")
     private Invoice invoice;
+
+    @OneToOne
+    @JoinColumn(name = "person", referencedColumnName = "id")
+    private Person person;
 
     @OneToMany(mappedBy = "commande", cascade = CascadeType.ALL,fetch=FetchType.EAGER)
     @JsonManagedReference

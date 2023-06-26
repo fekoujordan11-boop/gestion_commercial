@@ -31,6 +31,8 @@ public class CommandeDetails {
     private double valueAddTAxe;
     private double amountAddTAxe;
     private double incomeAmount;
+    private double discountRates;
+    private double discountAmount;
 
 
     @ManyToOne(fetch=FetchType.LAZY)

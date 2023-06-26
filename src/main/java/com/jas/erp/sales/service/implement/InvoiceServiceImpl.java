@@ -45,15 +45,15 @@ public class InvoiceServiceImpl implements InvoiceService {
         Invoice invoice = new Invoice();
         invoice.setValidation_Date(invoiceDTO.getValidation_Date());
         invoice.setPaymentDeadLine(invoiceDTO.getPaymentDeadLine());
-        invoice.setTotal_amount(command.getOrd_PreTAxAmount());
-        invoice.setTotal_amount_letter(command.getOrd_TotalAmountLetter());
+        invoice.setTotal_amount(command.getPreTAxAmount());
+        invoice.setTotal_amount_letter(command.getTotalAmountLetter());
         invoice.setDiscount_rate(invoiceDTO.getDiscount_rate());
-        invoice.setValueAddedTax(commandeDetails.getOod_valueAddTAxe());
-        invoice.setDiscount_amount(calculateDiscount(command.getOrd_PreTAxAmount(),invoice.getDiscount_rate()));
+        invoice.setValueAddedTax(commandeDetails.getValueAddTAxe());
+        invoice.setDiscount_amount(calculateDiscount(command.getPreTAxAmount(),invoice.getDiscount_rate()));
         invoice.setPaymentDeadLine(invoiceDTO.getPaymentDeadLine());
         invoice.setRegisteredDate(invoiceDTO.getRegisteredDate());
-        invoice.setTotal_amount(command.getOrd_PreTAxAmount());
-        invoice.setTotal_amount_letter(command.getOrd_TotalAmountLetter());
+        invoice.setTotal_amount(command.getPreTAxAmount());
+        invoice.setTotal_amount_letter(command.getTotalAmountLetter());
 
 //        List<Payment> payments = new ArrayList<>();
 //
