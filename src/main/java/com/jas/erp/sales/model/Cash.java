@@ -1,14 +1,10 @@
 package com.jas.erp.sales.model;
 
-import com.fasterxml.jackson.annotation.JsonBackReference;
-import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
-import com.jas.erp.sales.Enums.CaisseStatus;
+import com.jas.erp.sales.Enums.CashStatus;
 import lombok.AllArgsConstructor;
 import lombok.Data;
-import lombok.Getter;
 import lombok.NoArgsConstructor;
-import org.hibernate.annotations.CreationTimestamp;
 
 import javax.persistence.*;
 import java.util.Date;
@@ -30,7 +26,7 @@ public class Cash {
     private Date openCash;
     private double CSH_entries;
     @Enumerated(value = EnumType.STRING)
-    private CaisseStatus status;
+    private CashStatus status;
     private double CSH_outflows;
     @OneToMany(mappedBy = "cash")
     @JsonManagedReference
@@ -38,7 +34,7 @@ public class Cash {
 
     public void openCash() {
         this.openCash = new Date();
-        this.status = CaisseStatus.OUVERTE;
+        this.status = CashStatus.OPEN;
     }
 
     public boolean isTempsCashSpend() {
@@ -51,7 +47,7 @@ public class Cash {
     }
 
     public boolean isCashOpen() {
-        return this.status == CaisseStatus.OUVERTE && !isTempsCashSpend();
+        return this.status == CashStatus.OPEN && !isTempsCashSpend();
     }
 
      //Getter et Setter pour paymentList

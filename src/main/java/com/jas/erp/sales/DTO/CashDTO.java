@@ -1,10 +1,8 @@
 package com.jas.erp.sales.DTO;
 
-import com.jas.erp.sales.Enums.CaisseStatus;
-import com.jas.erp.sales.model.Payment;
+import com.jas.erp.sales.Enums.CashStatus;
 import lombok.Data;
 import java.util.Date;
-import java.util.List;
 import java.util.UUID;
 
 
@@ -17,7 +15,7 @@ public class CashDTO {
     private Date closeCash;
     private Date openCash;
     private double CSH_entries;
-    private CaisseStatus status;
+    private CashStatus status;
     private double CSH_outflows;
 
 
