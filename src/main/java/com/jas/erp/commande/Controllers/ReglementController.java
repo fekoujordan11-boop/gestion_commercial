@@ -1,7 +1,5 @@
 package com.jas.erp.commande.Controllers;
 
-
-
 import com.jas.erp.commande.DTO.ReglementDTO;
 import com.jas.erp.commande.Models.Reglement;
 import com.jas.erp.commande.Repository.ReglementRepository;
@@ -17,7 +15,6 @@ import java.io.IOException;
 import java.util.List;
 import java.util.Optional;
 
-
 @AllArgsConstructor
 @RestController
 @RequestMapping("/payment")
@@ -32,9 +29,10 @@ public class ReglementController {
     @GetMapping("/list/{id}")
     public Optional<Reglement> getPayment(@PathVariable int id){return reglementService.getPayment(id);}
 
-    @PostMapping("/create")
-    public ResponseEntity<Reglement> create(@RequestBody ReglementDTO reglementDTO){
-        return  new ResponseEntity<>(reglementService.create(reglementDTO), HttpStatus.CREATED);
+
+    @PostMapping("/create/{custId}/{supId}")
+    public ResponseEntity<Reglement> create(@RequestBody ReglementDTO reglementDTO,@PathVariable long custId,@PathVariable long supId) throws Exception {
+        return  new ResponseEntity<>(reglementService.create(reglementDTO,custId,supId), HttpStatus.CREATED);
     }
 
     @PutMapping("/update")
@@ -52,5 +50,8 @@ public class ReglementController {
     public Optional<Reglement> confirm(@PathVariable int id){
         return reglementService.confirmPayment(id);
     }
+
+    @DeleteMapping("{invId}/{payId}")
+    public void delete(@PathVariable int invId,@PathVariable int payId){reglementService.delete(invId,payId);}
 
 }

@@ -30,6 +30,7 @@ public class AccountDetails {
     private String invoiceNumber;
     private Date reportDate;
     private int transactionReason;
+    @Enumerated(EnumType.STRING)
     private TransactionType transactionType;
 
     @ManyToOne(fetch=FetchType.LAZY)

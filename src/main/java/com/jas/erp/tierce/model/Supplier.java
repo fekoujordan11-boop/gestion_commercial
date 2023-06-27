@@ -24,5 +24,7 @@ public class Supplier {
     @OneToOne(cascade = CascadeType.ALL)
     @JoinColumn( name="moralperson_id" )
     private MoralPerson moral_person;
+    @OneToOne(mappedBy = "person")
+    private RolePerson rolePerson;
 
 }

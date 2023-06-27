@@ -13,7 +13,7 @@ import java.util.Optional;
 
 public interface CommandeService {
 
-    Commande create(CommandeDTO commandeDTO);
+    Commande create(CommandeDTO commandeDTO, long id);
     Commande update(CommandeDTO commandeDTO);
     void delete(int id);
     List<Commande> findAll();

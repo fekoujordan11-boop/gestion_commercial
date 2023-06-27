@@ -48,9 +48,9 @@ public class FactureController {
         return factureRepository.findAll(specification);
     }
 
-    @PostMapping("create")
-    ResponseEntity<Facture> create(@RequestBody FactureDTO factureDTO){
-        return new ResponseEntity<>(factureService.create(factureDTO), HttpStatus.CREATED);
+    @PostMapping("create/{custId}/{supId}")
+    ResponseEntity<Facture> create(@RequestBody FactureDTO factureDTO,@PathVariable long custId,@PathVariable long supId){
+        return new ResponseEntity<>(factureService.create(factureDTO,custId,supId), HttpStatus.CREATED);
     }
 
     @GetMapping("/print/{id}")

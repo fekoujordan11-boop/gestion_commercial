@@ -14,7 +14,7 @@ import java.util.Optional;
 public interface FactureService {
 
 
-    Facture create(FactureDTO factureDTO);
+    Facture create(FactureDTO factureDTO,long custId,long supId);//
     List<Facture> findAll();
     Optional<Facture> getInvoice(int id);
     String printPdf(HttpServletResponse response, int id)throws IOException;

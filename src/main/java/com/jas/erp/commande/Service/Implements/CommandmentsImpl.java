@@ -30,6 +30,10 @@ import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.List;
 
+import static com.jas.erp.commande.Enums.TypeOrder.PURCHASE;
+import static com.jas.erp.commande.Enums.TypeOrder.SALES;
+import static com.jas.erp.tierce.Enums.Regime.*;
+
 
 @RequiredArgsConstructor
 @Service
@@ -43,30 +47,46 @@ public class CommandmentsImpl implements CommandeDetailsService {
     public CommandeDetails create(CommandeDetailDTO commandeDetailDTO) {
 
         CommandeDetails cmd = new CommandeDetails();
+        Commande commande = commandeRepository.findById(commandeDetailDTO.getCommande()).orElseThrow(EntityNotFoundException::new);
         Product product = productRepo.findById(commandeDetailDTO.getProduct()).orElseThrow(EntityNotFoundException::new);
         cmd.setProductDesignation(product.getDesignation());
         cmd.setProductReference(product.getReference());
         cmd.setUnitPrice(product.getUnitPrice());
         cmd.setReference(generateComDetailsNumber());
         cmd.setQuantity(commandeDetailDTO.getQuantity());
-        cmd.setIncomeTAxe(commandeDetailDTO.getIncommodeTAAxe());
         double pht = cmd.getQuantity() * cmd.getUnitPrice();
-        cmd.setPretaxTotal(pht);
-        cmd.setValueAddTAxe(commandeDetailDTO.getValueAddTAxe());
-        double ttc1 = 0;double ir = 0;double ttc = 0;
-        ir = cmd.getPretaxTotal() * (cmd.getIncomeTAxe()/100);
-        cmd.setIncomeAmount(ir);
-        if (cmd.getValueAddTAxe() != 0){
+        double dr = 0;
+        if (cmd.getCommande().getTypeOrder() == SALES){
+            cmd.setDiscountRates(commandeDetailDTO.getDiscountRates());
+            if (cmd.getDiscountRates() != 0){
+                dr = pht * (cmd.getDiscountRates()/100);
+                cmd.setPretaxTotal(pht - dr);
+            }else{
+                cmd.setPretaxTotal(pht);
+            }
+        }else if (cmd.getCommande().getTypeOrder() == PURCHASE){
+            cmd.setPretaxTotal(pht);
+        }
+        double ttc1 = 0;double ttc = 0;
+        if (cmd.getCommande().getSupplier().getMoral_person().getRegime() == SIMPLIFIE){
+            cmd.setIncomeTAxe(commandeDetailDTO.getIncommodeTAAxe());
+            cmd.setIncomeAmount(cmd.getPretaxTotal() * (cmd.getIncomeTAxe()/100));
+            ttc = pht +  cmd.getIncomeAmount();
+            cmd.setTotalPrice(ttc);
+        }else
+        if (cmd.getCommande().getSupplier().getMoral_person().getRegime() == REEL){
+            cmd.setValueAddTAxe(cmd.getCommande().getSupplier().getMoral_person().getTva());
+            cmd.setIncomeTAxe(commandeDetailDTO.getIncommodeTAAxe());
+            cmd.setIncomeAmount(cmd.getPretaxTotal() * (cmd.getIncomeTAxe()/100));
             ttc1 = cmd.getPretaxTotal() * (cmd.getValueAddTAxe()/100);
             ttc = pht + ttc1 + cmd.getIncomeAmount();
             cmd.setAmountAddTAxe(ttc1);
             cmd.setTotalPrice(ttc);
-        }else {
-            ttc = pht +  cmd.getIncomeAmount();
-            cmd.setTotalPrice(ttc);
+        }else
+        if (cmd.getCommande().getCustomer().getMoral_person().getRegime() == IMPOT_LIBERATOIRE){
+            cmd.setTotalPrice(cmd.getPretaxTotal());
         }
         cmd.setProduct(product);
-        Commande commande = commandeRepository.findById(commandeDetailDTO.getCommande()).orElseThrow(EntityNotFoundException::new);
         cmd.setCommande(commande);
         commande.getCommandeDetails().add(cmd);
         commande.setPreTAxAmount(commande.getPreTAxAmount() + cmd.getPretaxTotal());
@@ -74,7 +94,7 @@ public class CommandmentsImpl implements CommandeDetailsService {
         commande.setTotalIncome(commande.getTotalIncome() + cmd.getIncomeAmount());
         commande.setTotalAmountLetter(convert(commande.getTotalTAxe()));
 
-            return    commandeDetailsRepository.save(cmd);
+        return    commandeDetailsRepository.save(cmd);
 
     }
 
