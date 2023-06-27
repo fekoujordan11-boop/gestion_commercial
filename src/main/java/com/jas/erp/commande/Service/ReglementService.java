@@ -12,11 +12,13 @@ import java.util.Optional;
 
 public interface ReglementService {
 
-    Reglement create(ReglementDTO reglementDTO);
+    Reglement create(ReglementDTO reglementDTO,long custId,long supId) throws Exception;
     Reglement update(ReglementDTO reglementDTO);
+    void delete(int inId,int payId);
     Optional<Reglement> confirmPayment(int id);
     List<Reglement> findAll();
     Optional<Reglement> getPayment(int id);
     String printPdf(HttpServletResponse response, List<Reglement> reglement)throws IOException;
+
 
 }

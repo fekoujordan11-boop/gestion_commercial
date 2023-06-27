@@ -34,8 +34,6 @@ public class InvoiceServiceImpl implements InvoiceService {
     private final PaymentRepository paymentRepository;
     private final CommandeService commandeService;
 
-
-
     @Override
     @Transactional
     public Invoice GenerateInvoice(InvoiceDTO invoiceDTO, int commandId,int cmDetailsId) {

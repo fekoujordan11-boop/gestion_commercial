@@ -18,6 +18,10 @@ import com.itextpdf.layout.element.Table;
 import com.itextpdf.layout.property.HorizontalAlignment;
 import com.itextpdf.layout.property.TextAlignment;
 import com.itextpdf.layout.property.VerticalAlignment;
+import com.jas.erp.PersonnalAccount.Model.AccountDetails;
+import com.jas.erp.PersonnalAccount.Model.PersonalAccount;
+import com.jas.erp.PersonnalAccount.Repository.AccountDetailsRepo;
+import com.jas.erp.PersonnalAccount.Repository.PersonalAccountRepo;
 import com.jas.erp.commande.DTO.FactureDTO;
 import com.jas.erp.commande.Enums.Statut;
 import com.jas.erp.commande.Exception.ResourceNotFoundException;
@@ -36,6 +40,8 @@ import java.text.SimpleDateFormat;
 import java.time.LocalDate;
 import java.util.*;
 
+import static com.jas.erp.PersonnalAccount.Enum.TransactionType.NP;
+
 
 @RequiredArgsConstructor
 @Service
@@ -43,40 +49,42 @@ public class FactureImpl implements FactureService {
 
     private final FactureRepository factureRepository;
     private final CommandeRepository commandeRepository;
+    private final AccountDetailsRepo detailsRepo;
+    private final PersonalAccountRepo personalAccountRepo;
+
 
     @Override
-    public Facture create(FactureDTO factureDTO) {
+    public Facture create(FactureDTO factureDTO,long custId,long supId) {
         Facture facture = new Facture();
 
         Commande commande = commandeRepository.findById(factureDTO.getCommande()).orElseThrow(EntityNotFoundException::new);
         facture.setCommande(commande);
-
-        List<Reglement> paie = new ArrayList<>();
+        PersonalAccount personalCust = personalAccountRepo.findById(custId).orElseThrow(EntityNotFoundException::new);
+        PersonalAccount personalSup =  personalAccountRepo.findById(supId).orElseThrow(EntityNotFoundException::new);
 
         facture.setTypeInvoice(String.valueOf(commande.getTypeOrder()));
-        facture.setCustomerRef(String.valueOf(commande.getIdCustomer()));
+        facture.setCustomerRef(commande.getCustomer().getMoral_person().getRaisonSocial());
         facture.setTypeOrder(String.valueOf(commande.getTypeOrder()));
         facture.setReference(generateInvoiceNumber());
-        facture.setSupplierRef(String.valueOf(commande.getIdSupplier()));
+        facture.setSupplierRef(commande.getSupplier().getMoral_person().getRaisonSocial());
         facture.setValidationDate(LocalDate.now().plusDays(30));
         facture.setStatut(Statut.ON_HOLD);
-
-        for (Reglement paies : paie){
-            if (paies.getAmount() < commande.getTotalTAxe()){
-                facture.setAdvanceAmount(paies.getAmount());
-                facture.setRemainingAmount(commande.getTotalTAxe() - facture.getAdvanceAmount());
-                facture.setLastReceiptCost(facture.getAdvanceAmount());
-                facture.setTotalAmount(facture.getAdvanceAmount());
-            }
-            if (paies.getAmount() == commande.getTotalTAxe()){
-                facture.setValidationDate(LocalDate.now());
-                facture.setTotalAmount(paies.getAmount());
-            }
-        }
-
         facture.setTotalAmountLetter(commande.getTotalAmountLetter());
         facture.setPaymentDeadline(LocalDate.now().plusDays(30));
         facture.setPreTAxtTotal(commande.getPreTAxAmount());
+
+        AccountDetails custAccount = new AccountDetails();
+        custAccount.setPersonalAccount(personalCust);
+        custAccount.setAmount(commande.getTotalTAxe());
+        custAccount.setInvoiceNumber(facture.getReference());
+        custAccount.setTransactionType(NP);
+        detailsRepo.save(custAccount);
+        AccountDetails supAccount = new AccountDetails();
+        supAccount.setPersonalAccount(personalSup);
+        supAccount.setAmount(commande.getTotalTAxe());
+        supAccount.setInvoiceNumber(facture.getReference());
+        supAccount.setTransactionType(NP);
+        detailsRepo.save(supAccount);
         return factureRepository.save(facture);
     }
 

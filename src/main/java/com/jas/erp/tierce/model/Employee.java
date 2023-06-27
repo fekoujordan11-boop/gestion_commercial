@@ -26,5 +26,7 @@ public class Employee {
     private String socialNumber;
     @Enumerated(EnumType.STRING)
     private Statuts statuts;
+    @OneToOne(mappedBy = "person")
+    private RolePerson rolePerson;
 
 }

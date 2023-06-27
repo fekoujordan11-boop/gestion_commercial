@@ -18,14 +18,13 @@ public class CommandeDTO {
     private String reference;
     private double totalTAxe;
     private double totalAddTAxe;
-    private int idCustomer;
     private  double preTAxAmount;
     private double totalIncome;
     private String totalAmountLetter;
     private TypeOrder typeOrder;
-    private int idSupplier;
     private Date deliveryDateDesired;
     private String orderedCategory;
-    private Person person;
+    private long customer;
+    private long supplier;
     private List<CommandeDetailDTO> commandeDetails = new ArrayList<>();
 }

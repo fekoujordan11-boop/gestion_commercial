@@ -24,4 +24,6 @@ public class SalesRepresentatives {
     private String reference;
     @Enumerated(EnumType.STRING)
     private Statuts statuts;
+    @OneToOne(mappedBy = "person")
+    private RolePerson rolePerson;
 }

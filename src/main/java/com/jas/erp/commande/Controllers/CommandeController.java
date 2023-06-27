@@ -55,9 +55,9 @@ public class CommandeController {
     }
 
 
-    @PostMapping("create")
-    ResponseEntity<Commande> create(@RequestBody CommandeDTO commandeDTO){
-        return new ResponseEntity<>(commandeService.create(commandeDTO), HttpStatus.CREATED);
+    @PostMapping("create/{id}")
+    ResponseEntity<Commande> create(@RequestBody CommandeDTO commandeDTO, @PathVariable long id){
+        return new ResponseEntity<>(commandeService.create(commandeDTO,id), HttpStatus.CREATED);
     }
 
     @PutMapping("update")

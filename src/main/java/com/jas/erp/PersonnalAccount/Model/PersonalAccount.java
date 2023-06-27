@@ -1,7 +1,7 @@
 package com.jas.erp.PersonnalAccount.Model;
 
 
-import com.jas.erp.tierce.model.RolePerson;
+
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
