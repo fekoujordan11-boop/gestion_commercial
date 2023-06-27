@@ -29,7 +29,7 @@ public class Reglement {
     private Statut statut;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "facture_id", referencedColumnName = "inv_id")
+    @JoinColumn(name = "facture_id", referencedColumnName = "id")
     @JsonBackReference
     private Facture facture;
 
