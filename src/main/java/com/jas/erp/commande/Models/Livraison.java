@@ -29,7 +29,7 @@ public class Livraison {
     private String supplier;
 
     @ManyToOne
-    @JoinColumn(name = "commande", referencedColumnName = "ord_id")
+    @JoinColumn(name = "commande", referencedColumnName = "id")
     private Commande commande;
 
     @OneToMany(mappedBy = "livraison", cascade = CascadeType.ALL)

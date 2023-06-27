@@ -49,7 +49,7 @@ public class Facture {
     private List<Reglement> reglement = new ArrayList<>();
 
     @ManyToOne
-    @JoinColumn(name = "commande_id", referencedColumnName = "ord_id")
+    @JoinColumn(name = "commande_id", referencedColumnName = "id")
     private Commande commande;
 
 
