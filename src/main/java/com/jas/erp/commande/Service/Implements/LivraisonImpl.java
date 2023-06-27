@@ -55,7 +55,7 @@ public class LivraisonImpl implements LivraisonService {
         Livraison del = new Livraison();
         Commande ord =  commandeRepository.findById(livraisonDTO.getCommande()).orElseThrow(EntityNotFoundException::new);
         del.setCommande(ord);
-        del.setOrder(ord.getTypeOrder());
+        del.setOrder(String.valueOf(ord.getTypeOrder()));
         del.setReference(generateDeliveryNumber());
         del.setSupplier(livraisonDTO.getSupplier());
         del.setDeliveryDate(livraisonDTO.getDelivery());
@@ -87,7 +87,7 @@ public class LivraisonImpl implements LivraisonService {
         del.setId(livraisonDTO.getId());
         Commande ord =  commandeRepository.findById(livraisonDTO.getCommande()).orElseThrow(EntityNotFoundException::new);
         del.setCommande(ord);
-        del.setOrder(ord.getTypeOrder());
+        del.setOrder(String.valueOf(ord.getTypeOrder()));
         del.setReference(generateDeliveryNumber());
         del.setSupplier(livraisonDTO.getSupplier());
         del.setDeliveryDate(livraisonDTO.getDelivery());
