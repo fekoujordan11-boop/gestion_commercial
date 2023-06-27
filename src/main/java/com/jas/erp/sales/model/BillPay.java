@@ -1,5 +1,6 @@
 package com.jas.erp.sales.model;
 
+import com.jas.erp.sales.Enums.PaymentMode;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -13,12 +14,13 @@ import javax.persistence.Id;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-public class InvoicePayment {
+public class BillPay {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long Id;
-    private String modePayment;
-    private float invoiceAmount;
-    private float receiveAmount;
-    private float returnAmount;
+    private PaymentMode modePayment;
+    private double invoiceAmount;
+    private double receiveAmount;
+    private double returnAmount;
+    private double sold;
 }
