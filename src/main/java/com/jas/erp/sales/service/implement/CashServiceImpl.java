@@ -2,28 +2,32 @@ package com.jas.erp.sales.service.implement;
 
 import com.jas.erp.commande.Repository.CommandeDetailsRepository;
 import com.jas.erp.commande.Repository.CommandeRepository;
+import com.jas.erp.exceptions.ApiRequestException;
 import com.jas.erp.sales.DTO.CashDTO;
-import com.jas.erp.sales.Enums.CaisseStatus;
+import com.jas.erp.sales.Enums.CashStatus;
 import com.jas.erp.sales.model.Cash;
+import com.jas.erp.sales.model.Payment;
 import com.jas.erp.sales.repository.CashRepository;
+import com.jas.erp.sales.repository.PaymentRepository;
 import com.jas.erp.sales.service.CashService;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
-import java.util.Calendar;
-import java.util.Date;
-import java.util.Optional;
-import java.util.UUID;
+import java.util.*;
 
 @Service
+@Transactional
 
 public class CashServiceImpl implements CashService {
 
     private final CashRepository cashRepository;
+    private final PaymentRepository paymentRepository;
 
 
-    public CashServiceImpl(CashRepository cashRepository, CommandeRepository commandRepository, CommandeDetailsRepository commandeDetailsRepository) {
+    public CashServiceImpl(CashRepository cashRepository, CommandeRepository commandRepository, CommandeDetailsRepository commandeDetailsRepository, PaymentRepository paymentRepository) {
         this.cashRepository = cashRepository;
 
+        this.paymentRepository = paymentRepository;
     }
 
 
@@ -35,7 +39,7 @@ public class CashServiceImpl implements CashService {
         cash.setCSH_entries(0.0);
         cash.setCSH_outflows(0.0);
         cash.setCashCode(UUID.randomUUID());
-        cash.setStatus(CaisseStatus.OUVERTE);
+        cash.setStatus(CashStatus.OPEN);
         cash.setOpenCash(new Date());
 
         // Calcul de la date de fermeture en ajoutant 8 heures à la date de création
@@ -67,6 +71,20 @@ public class CashServiceImpl implements CashService {
     public Optional<Cash> getCash(Long cash_id) {
         return cashRepository.findById(cash_id);
     }
+
+    @Override
+    public List<Payment> getCashPayment(Long cash_id) {
+        Cash cash = cashRepository.findById(cash_id).orElseThrow();
+        cash.getPaymentList();
+        return paymentRepository.findAll();
+    }
+
+    @Override
+    public void closeCash(Long cash_id) {
+        Cash cash = cashRepository.findById(cash_id).orElseThrow(()-> new ApiRequestException("cette caisse n'existe pas"));
+        cash.setStatus(CashStatus.CLOSE);
+    }
+
 
 }
 

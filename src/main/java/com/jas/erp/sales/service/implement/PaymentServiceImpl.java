@@ -2,6 +2,7 @@ package com.jas.erp.sales.service.implement;
 
 
 import com.jas.erp.commande.Service.CommandeService;
+import com.jas.erp.exceptions.ApiRequestException;
 import com.jas.erp.sales.DTO.PaymentDTO;
 import com.jas.erp.sales.Enums.Status;
 import com.jas.erp.sales.model.Cash;
@@ -33,16 +34,8 @@ public class PaymentServiceImpl implements PaymentService {
         Cash cash = cashRepository.findById(cashId).orElseThrow(EntityNotFoundException::new);
         Invoice invoice = invoiceRepository.findById(inv_id).orElseThrow(EntityNotFoundException::new);
 
-        if (cash == null) {
-            throw new Exception("La caisse n'existe pas.");
-        }
-
         if (!cash.isCashOpen()) {
-            throw new Exception("La caisse est fermée. Impossible d'effectuer le paiement.");
-        }
-
-        if(cash != null){
-
+            throw new ApiRequestException("La caisse est fermée. Impossible d'effectuer le paiement.");
         }
 
         Payment payment = new Payment();
@@ -100,7 +93,7 @@ public class PaymentServiceImpl implements PaymentService {
 
         // Vérifier si le paiement appartient à la facture spécifiée
         if (!invoice.getPayments().contains(payment)) {
-            throw new IllegalArgumentException("Le paiement spécifié n'est pas associé à la facture.");
+            throw new ApiRequestException("Le paiement spécifié n'est pas associé à la facture.");
         }
 
         // Mettre à jour le remaining_amount en ajoutant le montant du paiement à supprimer
