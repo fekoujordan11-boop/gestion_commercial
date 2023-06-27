@@ -24,7 +24,7 @@ public class Livraison {
     private int id;
     @JsonFormat(pattern = "yyyy-MM-dd")
     private Date deliveryDate;
-    private String order;
+    private String orders;
     private String reference;
     private String supplier;
 

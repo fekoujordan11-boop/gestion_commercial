@@ -11,7 +11,7 @@ public class LivraisonDTO {
 
     private int id;
     private Date delivery;
-    private String order;
+    private String orders;
     private String reference;
     private String supplier;
 
