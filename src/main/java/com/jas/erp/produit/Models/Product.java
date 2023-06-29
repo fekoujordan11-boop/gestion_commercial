@@ -1,5 +1,6 @@
 package com.jas.erp.produit.Models;
 
+import com.jas.erp.inventory.models.Stock;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -43,6 +44,9 @@ public class Product {
     @JoinTable(name = "prod_media", joinColumns = {@JoinColumn(name = "prod_id")},
             inverseJoinColumns = {@JoinColumn(name = "media_id")})
     private Set<Media>  media;
+//
+//    @ManyToOne
+//    private Stock stock;
 //
 //    @OneToOne
 //    private QrCode qrCode;
