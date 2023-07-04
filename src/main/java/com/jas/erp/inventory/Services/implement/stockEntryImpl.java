@@ -1,7 +1,7 @@
 package com.jas.erp.inventory.Services.implement;
 
 import com.jas.erp.inventory.DTO.StocksEntryDTO;
-import com.jas.erp.inventory.Services.StockEntryService;
+import com.jas.erp.inventory.Services.StocksEntryService;
 import com.jas.erp.inventory.models.Stock;
 import com.jas.erp.inventory.models.StocksEntry;
 import com.jas.erp.inventory.repositories.StockEntryRepo;
@@ -15,7 +15,7 @@ import javax.persistence.EntityNotFoundException;
 
 @Service
 @AllArgsConstructor
-public class stockEntryImpl implements StockEntryService {
+public class stockEntryImpl implements StocksEntryService {
 
     private final StockEntryRepo stockEntryRepo;
     private final ProductRepo productRepo;
