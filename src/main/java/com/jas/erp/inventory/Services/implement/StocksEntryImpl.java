@@ -15,14 +15,15 @@ import javax.persistence.EntityNotFoundException;
 
 @Service
 @AllArgsConstructor
-public class StockEntryImpl implements StocksEntryService {
+public class StocksEntryImpl implements StocksEntryService {
+
 
     private final StockEntryRepo stockEntryRepo;
     private final ProductRepo productRepo;
     private final StockRepository stockRepository;
 
     @Override
-    public StocksEntry addStock(StocksEntryDTO stocksEntryDTO,long prodId ,long stkId) {
+    public StocksEntry addStock(StocksEntryDTO stocksEntryDTO, long prodId , long stkId) {
         Product prod = productRepo.findById(prodId).orElseThrow(EntityNotFoundException::new);
         Stock stock  = stockRepository.findById(stkId).orElseThrow(EntityNotFoundException::new);
         StocksEntry ste = new StocksEntry();
