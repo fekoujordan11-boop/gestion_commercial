@@ -15,7 +15,7 @@ import javax.persistence.EntityNotFoundException;
 
 @Service
 @AllArgsConstructor
-public class stockEntryImpl implements StocksEntryService {
+public class StockEntryImpl implements StocksEntryService {
 
     private final StockEntryRepo stockEntryRepo;
     private final ProductRepo productRepo;
