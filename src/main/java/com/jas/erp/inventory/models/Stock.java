@@ -20,20 +20,8 @@ public class Stock {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
 
     private Long STK_id;
-    private String designation;
-    private double maximumThreshold;
-    private String minimumThreshold;
-    private String observation;
-    private boolean perishable;
-    private Date perishableDate;
-    private double quantity;
-    private String reference;
     @Enumerated(value = EnumType.STRING)
     private StockType type;
-    private String unit;
-    private double unitPrice;
-    @OneToMany
-    @JoinTable(name = "prod_stock", joinColumns = {@JoinColumn(name = "prod_id")},
-            inverseJoinColumns = {@JoinColumn(name = "STK_id")})
-    private List<Product> products;
+//    @OneToMany
+//    private List<Product> products;
 }

@@ -21,10 +21,9 @@ public class StockServiceImpl implements StockService {
     private final ProductRepo productRepo;
 
     @Override
-    public Stock addStock(StockDTO stockDTO,Long pro_id) {
-
-        Product product = productRepo.findById(pro_id).orElseThrow(()-> new ApiRequestException("ce produit n'existe pas "));
+    public Stock addStock(StockDTO stockDTO) {
         Stock stock= new Stock();
-        return null;
+        stock.setType(stockDTO.getType());
+        return stockRepository.save(stock);
     }
 }
