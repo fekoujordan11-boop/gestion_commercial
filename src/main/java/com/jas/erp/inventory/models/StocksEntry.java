@@ -20,7 +20,6 @@ public class StocksEntry {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-
     private Long EN_id;
     @CreationTimestamp
     private Date SEN_EntryDate;
@@ -29,7 +28,6 @@ public class StocksEntry {
     private String reference;
     private double SEN_TotalAmount;
     private String SEN_Unit;
-
     @ManyToOne(fetch=FetchType.LAZY)
     @JoinColumn(name = "stock", referencedColumnName = "STK_id")
     @JsonBackReference
@@ -37,5 +35,4 @@ public class StocksEntry {
 
     @OneToOne
     private Product products;
-
 }

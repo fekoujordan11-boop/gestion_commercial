@@ -32,4 +32,5 @@ public class StockInventory {
     @UpdateTimestamp
     private Date lastUpdate;
     private String RemovalSlipId;
+
 }

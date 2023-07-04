@@ -11,7 +11,7 @@ import java.util.Date;
 public class StockDTO {
 
     private Long STK_id;
-    //    private String designation;
+//    private String designation;
 //    private double maximumThreshold;
 //    private String minimumThreshold;
 //    private String observation;

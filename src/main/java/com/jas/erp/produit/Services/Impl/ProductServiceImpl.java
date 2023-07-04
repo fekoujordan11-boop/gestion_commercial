@@ -43,7 +43,7 @@ public class ProductServiceImpl implements ProductService {
         Product product = new Product();
         product.setDescription(productDTO.getDescription());
         product.setDesignation(productDTO.getDesignation());
-        product.setCurrentQuantity(productDTO.getCurrentQuantity());
+//        product.setCurrentQuantity(productDTO.getCurrentQuantity());
         product.setMinimumThreshold(productDTO.getMinimumThreshold());
         product.setPerishable(false);
         product.setState(productDTO.getState());

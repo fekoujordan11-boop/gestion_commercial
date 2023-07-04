@@ -27,6 +27,7 @@ public class Product {
     private float minimumThreshold;
     private Double unitPrice;
     private String reference;
+    private double qtityEntry;
     @Lob
     private byte[] qrCode;
     @ManyToOne

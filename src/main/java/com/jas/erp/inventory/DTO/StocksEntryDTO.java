@@ -1,9 +1,9 @@
 package com.jas.erp.inventory.DTO;
 
-import lombok.Data;
 
+import lombok.Data;
 import java.util.Date;
-import java.util.List;
+
 
 @Data
 public class StocksEntryDTO {
@@ -16,5 +16,5 @@ public class StocksEntryDTO {
     private double SEN_TotalAmount;
     private String SEN_Unit;
     private long stock;
-    private Long products;
+    private long products;
 }
