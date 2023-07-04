@@ -16,6 +16,7 @@ import org.springframework.web.bind.annotation.RestController;
 public class StockControllers {
 
     private final StockService stockService;
+
      public ResponseEntity<Stock> add(@RequestBody StockDTO stockDTO){
          return new ResponseEntity<>(stockService.addStock(stockDTO), HttpStatus.CREATED);
      }

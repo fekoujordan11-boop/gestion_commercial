@@ -22,6 +22,7 @@ public class StocksEntryImpl implements StocksEntryService {
     private final ProductRepo productRepo;
     private final StockRepository stockRepository;
 
+
     @Override
     public StocksEntry addStock(StocksEntryDTO stocksEntryDTO, long prodId , long stkId) {
         Product prod = productRepo.findById(prodId).orElseThrow(EntityNotFoundException::new);
