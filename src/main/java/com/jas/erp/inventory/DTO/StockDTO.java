@@ -11,16 +11,16 @@ import java.util.Date;
 public class StockDTO {
 
     private Long STK_id;
-    private String designation;
-    private double maximumThreshold;
-    private String minimumThreshold;
-    private String observation;
-    private boolean perishable;
-    private Date perishableDate;
-    private double quantity;
-    private String reference;
+//    private String designation;
+//    private double maximumThreshold;
+//    private String minimumThreshold;
+//    private String observation;
+//    private boolean perishable;
+//    private Date perishableDate;
+//    private double quantity;
+//    private String reference;
     @Enumerated(value = EnumType.STRING)
     private StockType type;
-    private String unit;
-    private double unitPrice;
+//    private String unit;
+//    private double unitPrice;
 }

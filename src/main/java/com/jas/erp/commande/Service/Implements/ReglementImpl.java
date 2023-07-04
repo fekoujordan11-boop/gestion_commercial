@@ -65,6 +65,14 @@ public class ReglementImpl implements ReglementService {
         double am = facture.getTotalAmount();
         facture.setTotalAmount(am + facture.getLastReceiptCost());
         facture.setRemainingAmount(facture.getCommande().getTotalTAxe() - facture.getTotalAmount());
+        accountSupplier.setAmount(pay.getAmount());
+        accountCustomer.setAmount(pay.getAmount());
+        double bal = accountSupplier.getBalance();
+        double bal1 = accountCustomer.getBalance();
+        bal+= pay.getAmount();
+        bal1-= accountCustomer.getAmount();
+        accountCustomer.setBalance(bal1);
+        accountSupplier.setBalance(bal);
         if (facture.getTotalAmount() == facture.getCommande().getTotalTAxe()){
             facture.setValidationDate(LocalDate.now());
             pay.setStatut(CONFIRMED);

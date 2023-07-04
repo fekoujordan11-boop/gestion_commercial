@@ -75,13 +75,11 @@ public class FactureImpl implements FactureService {
 
         AccountDetails custAccount = new AccountDetails();
         custAccount.setPersonalAccount(personalCust);
-        custAccount.setAmount(commande.getTotalTAxe());
         custAccount.setInvoiceNumber(facture.getReference());
         custAccount.setTransactionType(NP);
         detailsRepo.save(custAccount);
         AccountDetails supAccount = new AccountDetails();
         supAccount.setPersonalAccount(personalSup);
-        supAccount.setAmount(commande.getTotalTAxe());
         supAccount.setInvoiceNumber(facture.getReference());
         supAccount.setTransactionType(NP);
         detailsRepo.save(supAccount);
