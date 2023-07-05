@@ -12,6 +12,8 @@ public class StocksEntryDTO {
     private Date SEN_EntryDate;
     private int SN_EntryQuantity;
     private double SN_EntryUnitPrice;
+    private int stock_minimum;
+    private int stock_maximum;
     private String reference;
     private double SEN_TotalAmount;
     private String SEN_Unit;

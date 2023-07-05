@@ -1,6 +1,7 @@
 package com.jas.erp.magasin.Entity;
 
 import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.jas.erp.inventory.models.Stock;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -38,4 +39,8 @@ public class Magasin {
     @OneToMany(mappedBy = "magasin")
     @JsonBackReference
     private List<Section> section;
+
+    @OneToOne
+    @JsonBackReference
+    private Stock stock;
 }
