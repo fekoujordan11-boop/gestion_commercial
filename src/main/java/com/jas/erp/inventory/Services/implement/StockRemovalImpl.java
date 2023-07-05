@@ -21,6 +21,7 @@ public class StockRemovalImpl implements StockRemovalService {
     private final  StockRemovalRepo stockRemovalRepo;
     private final  StockRepository stockRepo;
     private final ProductRepo productRepo;
+
     @Override
     public StockRemoval addSort(StockRemovalDTO stockRemovalDTO, long steId, long prodId) {
         Stock stock = stockRepo.findById(steId).orElseThrow(EntityNotFoundException::new);

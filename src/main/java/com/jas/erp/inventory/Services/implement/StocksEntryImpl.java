@@ -30,9 +30,12 @@ public class StocksEntryImpl implements StocksEntryService {
         StocksEntry ste = new StocksEntry();
         ste.setSN_EntryQuantity(stocksEntryDTO.getSN_EntryQuantity());
         ste.setSN_EntryUnitPrice(prod.getUnitPrice());
+        ste.setStock_maximum(stocksEntryDTO.getStock_maximum());
+        ste.setStock_minimum(stocksEntryDTO.getStock_minimum());
         ste.setSEN_Unit(prod.getUnit().getName());
         ste.setReference(prod.getReference());
         ste.setSEN_TotalAmount(ste.getSN_EntryQuantity() * ste.getSN_EntryUnitPrice());
+        prod.setQtityEntry(stocksEntryDTO.getSN_EntryQuantity());
         ste.setProducts(prod);
         ste.setStock(stock);
         return stockEntryRepo.save(ste);

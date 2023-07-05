@@ -6,6 +6,7 @@ import com.jas.erp.inventory.models.Stock;
 import lombok.AllArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -17,7 +18,8 @@ public class StockControllers {
 
     private final StockService stockService;
 
-     public ResponseEntity<Stock> add(@RequestBody StockDTO stockDTO){
-         return new ResponseEntity<>(stockService.addStock(stockDTO), HttpStatus.CREATED);
+    @PostMapping("/add")
+     public ResponseEntity<Stock> add(@RequestBody StockDTO stockDTO, int mag_id){
+         return new ResponseEntity<>(stockService.addStock(stockDTO,mag_id), HttpStatus.CREATED);
      }
 }

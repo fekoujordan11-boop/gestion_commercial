@@ -1,6 +1,7 @@
 package com.jas.erp.inventory.models;
 
 import com.jas.erp.inventory.Enums.StockType;
+import com.jas.erp.magasin.Entity.Magasin;
 import com.jas.erp.produit.Models.Product;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -21,18 +22,12 @@ public class Stock {
     private Long STK_id;
     @Enumerated(value = EnumType.STRING)
     private StockType type;
-    //    private String designation;
-//    private double maximumThreshold;
-//    private String minimumThreshold;
-//    private String observation;
-//    private boolean perishable;
-//    private Date perishableDate;
-//    private double quantity;
-//    private String reference;
-//    private String unit;
-//    private double unitPrice;
-//    @OneToMany
-//    @JoinTable(name = "prod_stock", joinColumns = {@JoinColumn(name = "prod_id")},
-//            inverseJoinColumns = {@JoinColumn(name = "STK_id")})
-//    private List<Product> products;
+    @OneToOne(mappedBy = "stock")
+    private Magasin magasin;
+    private int alert;
+    private double maximumThreshold;
+    private String minimumThreshold;
+    private boolean perishable;
+    private Date perishableDate;
+
 }

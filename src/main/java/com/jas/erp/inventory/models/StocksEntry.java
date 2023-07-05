@@ -24,6 +24,8 @@ public class StocksEntry {
     @CreationTimestamp
     private Date SEN_EntryDate;
     private int SN_EntryQuantity;
+    private int stock_minimum;
+    private int stock_maximum;
     private double SN_EntryUnitPrice;
     private String reference;
     private double SEN_TotalAmount;
