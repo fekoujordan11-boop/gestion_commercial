@@ -1,6 +1,6 @@
 package com.jas.erp.magasin.Service.Implements;
 
-import com.jas.erp.magasin.DTO.ResultPrintLev;
+import com.jas.erp.magasin.utils.ResultPrintLev;
 import com.jas.erp.magasin.DTO.StoreLevelDTO;
 import com.jas.erp.magasin.Entity.StoreColumn;
 import com.jas.erp.magasin.Entity.StoreLevel;
@@ -120,8 +120,14 @@ public class StoreLevelImpl implements StoreLevelService {
     }
 
     public int generateId(){
-        int last = storeColumnRepository.lastId() + 1;
-        String reference = String.format("%05d", last);
-        return Integer.parseInt(reference+"-"+new SimpleDateFormat("yyyyMMdd").format(new Date()));
+        int lastID;
+        if (storeLevelRepository.lastId() == null){
+            lastID = 1;
+        }else {
+            lastID = storeLevelRepository.lastId() + 1;
+            }
+    String reference = String.format("%05d", lastID);
+        return Integer.parseInt(reference);
     }
+
 }

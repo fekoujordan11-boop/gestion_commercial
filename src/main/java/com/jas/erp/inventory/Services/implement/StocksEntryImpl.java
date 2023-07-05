@@ -10,7 +10,6 @@ import com.jas.erp.produit.Models.Product;
 import com.jas.erp.produit.Repositories.ProductRepo;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
-
 import javax.persistence.EntityNotFoundException;
 
 @Service
@@ -32,10 +31,12 @@ public class StocksEntryImpl implements StocksEntryService {
         ste.setSN_EntryUnitPrice(prod.getUnitPrice());
         ste.setStock_maximum(stocksEntryDTO.getStock_maximum());
         ste.setStock_minimum(stocksEntryDTO.getStock_minimum());
+        prod.setStock_maximum(ste.getStock_maximum());
+        prod.setStock_minimum(ste.getStock_minimum());
         ste.setSEN_Unit(prod.getUnit().getName());
         ste.setReference(prod.getReference());
         ste.setSEN_TotalAmount(ste.getSN_EntryQuantity() * ste.getSN_EntryUnitPrice());
-        prod.setQtityEntry(stocksEntryDTO.getSN_EntryQuantity());
+        prod.setCurrentQuantity(Double.valueOf(stocksEntryDTO.getSN_EntryQuantity()));
         ste.setProducts(prod);
         ste.setStock(stock);
         return stockEntryRepo.save(ste);

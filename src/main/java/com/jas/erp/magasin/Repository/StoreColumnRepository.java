@@ -10,6 +10,6 @@ import org.springframework.stereotype.Repository;
 public interface StoreColumnRepository extends JpaRepository<StoreColumn, Integer>, JpaSpecificationExecutor<StoreColumn> {
 
     @Query("SELECT MAX(sc.id) FROM StoreColumn sc")
-    int lastId();
+    Integer lastId();
 
 }

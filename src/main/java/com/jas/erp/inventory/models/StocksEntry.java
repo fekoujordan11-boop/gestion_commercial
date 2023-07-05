@@ -34,7 +34,7 @@ public class StocksEntry {
     @JoinColumn(name = "stock", referencedColumnName = "STK_id")
     @JsonBackReference
     private Stock stock;
-
     @OneToOne
     private Product products;
+
 }

@@ -1,15 +1,13 @@
 package com.jas.erp.inventory.models;
 
+import com.jas.erp.produit.Models.Product;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
-import javax.persistence.Entity;
-import javax.persistence.GeneratedValue;
-import javax.persistence.GenerationType;
-import javax.persistence.Id;
+import javax.persistence.*;
 import java.util.Date;
 
 @Entity
@@ -28,9 +26,13 @@ public class StockInventory {
     private Date creationDate;
     private Double stockDifference;
     private int inputQuantity;
-    private String entrySLIREF;
+//    private String entrySLIREF;
     @UpdateTimestamp
     private Date lastUpdate;
-    private String RemovalSlipId;
+    private double RemovalSlipId;
+
+    @ManyToOne(fetch=FetchType.LAZY)
+    @JoinColumn(name = "products", referencedColumnName = "prod_id")
+    private Product products;
 
 }

@@ -120,9 +120,14 @@ for (Magasin mag: magasin){
     }
 
     public String generateId(String nom){
-        int last = magasinRepository.lastId() + 1;
-        String reference = String.format("%05d", last);
-        return nom + new SimpleDateFormat("yyyyMMdd").format(new Date())+"-"+reference;
+        int lastID;
+        if (magasinRepository.lastId() == null){
+            lastID = 1;
+        }else {
+            lastID = magasinRepository.lastId() + 1;
+        }
+        String reference = String.format("%05d", lastID);
+        return nom+"-"+reference;
     }
 
 }

@@ -1,6 +1,8 @@
 package com.jas.erp.produit.Models;
 
 import com.jas.erp.inventory.models.Stock;
+import com.jas.erp.inventory.models.StockRemoval;
+import com.jas.erp.inventory.models.StocksEntry;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -27,7 +29,8 @@ public class Product {
     private float minimumThreshold;
     private Double unitPrice;
     private String reference;
-    private double qtityEntry;
+    private int stock_minimum;
+    private int stock_maximum;
     @Lob
     private byte[] qrCode;
     @ManyToOne
@@ -45,6 +48,11 @@ public class Product {
     @JoinTable(name = "prod_media", joinColumns = {@JoinColumn(name = "prod_id")},
             inverseJoinColumns = {@JoinColumn(name = "media_id")})
     private Set<Media>  media;
+
+    @OneToOne(mappedBy = "products")
+    private StocksEntry stocksEntry;
+    @OneToOne(mappedBy = "products")
+    private StockRemoval stockRemoval;
 //
 //    @ManyToOne
 //    private Stock stock;

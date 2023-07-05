@@ -1,6 +1,6 @@
 package com.jas.erp.magasin.Service.Implements;
 
-import com.jas.erp.magasin.DTO.ResultPrintSec;
+import com.jas.erp.magasin.utils.ResultPrintSec;
 import com.jas.erp.magasin.DTO.SectionDTO;
 import com.jas.erp.magasin.Entity.Magasin;
 import com.jas.erp.magasin.Entity.Section;
@@ -127,8 +127,13 @@ public class SectionImpl implements SectionService {
     }
 
     public String generateId(String nom){
-        int last = sectionRepository.lastId() + 1;
-        String reference = String.format("%05d", last);
-        return nom + new SimpleDateFormat("yyyyMMdd").format(new Date())+"-"+reference;
+        int lastID;
+        if (sectionRepository.lastId() == null){
+            lastID = 1;
+        }else {
+            lastID = sectionRepository.lastId() + 1;
+        }
+        String reference = String.format("%05d", lastID);
+        return nom+"-"+reference;
     }
 }
