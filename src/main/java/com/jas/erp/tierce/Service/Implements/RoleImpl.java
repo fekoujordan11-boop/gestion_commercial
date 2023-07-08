@@ -88,61 +88,76 @@ public class RoleImpl implements RoleService {
         return roleRepo.save(rp);
     }
 
-    @Override
-    public List<ListeEmployee> listeEmployee(String tri,String sortBy) {
-        Sort sort;
-        List<ListeEmployee> personList = null;
-        if (tri.equals("AZ")){
-            sort = Sort.by(Sort.Direction.ASC, sortBy);
-            personList =  roleRepo.findAllByEmployee(sort);
-        }else if (tri.equals("ZA")){
-            sort = Sort.by(Sort.Direction.DESC, sortBy);
-            personList =  roleRepo.findAllByEmployee(sort);
-        }
-        return personList;
-    }
+//    @Override
+//    public List<ListeEmployee> listeEmployee(String tri,String sortBy) {
+//        Sort sort;
+//        List<ListeEmployee> personList = null;
+//        if (tri.equals("AZ")){
+//            sort = Sort.by(Sort.Direction.ASC, sortBy);
+//            personList =  roleRepo.findAllByEmployee(sort);
+//        }else if (tri.equals("ZA")){
+//            sort = Sort.by(Sort.Direction.DESC, sortBy);
+//            personList =  roleRepo.findAllByEmployee(sort);
+//        }
+//        return personList;
+//    }
+//
+//    @Override
+//    public List<ListeCustomer> listeCustomer(String tri,String sortBy) {
+//        Sort sort;
+//        List<ListeCustomer> personList = null;
+//        if (tri.equals("AZ")){
+//            sort = Sort.by(Sort.Direction.ASC, sortBy);
+//            personList =  roleRepo.findAllByCustomer(sort);
+//        }else if (tri.equals("ZA")){
+//            sort = Sort.by(Sort.Direction.DESC, sortBy);
+//            personList =  roleRepo.findAllByCustomer(sort);
+//        }
+//        return personList;
+//    }
+//
+//    @Override
+//    public List<ListeSales> listeSales(String tri, String sortBy) {
+//        Sort sort;
+//        List<ListeSales> personList = null;
+//        if (tri.equals("AZ")){
+//            sort = Sort.by(Sort.Direction.ASC, sortBy);
+//            personList =  roleRepo.findAllBySales(sort);
+//        }else if (tri.equals("ZA")){
+//            sort = Sort.by(Sort.Direction.DESC, sortBy);
+//            personList =  roleRepo.findAllBySales(sort);
+//        }
+//        return personList;
+//    }
+//
+//    @Override
+//    public List<ListeSupplier> listeSupplier(String tri, String sortBy) {
+//        Sort sort;
+//        List<ListeSupplier> personList = null;
+//        if (tri.equals("AZ")){
+//            sort = Sort.by(Sort.Direction.ASC, sortBy);
+//            personList =  roleRepo.findAllBySupplier(sort);
+//        }else if (tri.equals("ZA")){
+//            sort = Sort.by(Sort.Direction.DESC, sortBy);
+//            personList =  roleRepo.findAllBySupplier(sort);
+//        }
+//        return personList;
+//    }
 
-    @Override
-    public List<ListeCustomer> listeCustomer(String tri,String sortBy) {
-        Sort sort;
-        List<ListeCustomer> personList = null;
-        if (tri.equals("AZ")){
-            sort = Sort.by(Sort.Direction.ASC, sortBy);
-            personList =  roleRepo.findAllByCustomer(sort);
-        }else if (tri.equals("ZA")){
-            sort = Sort.by(Sort.Direction.DESC, sortBy);
-            personList =  roleRepo.findAllByCustomer(sort);
-        }
-        return personList;
-    }
-
-    @Override
-    public List<ListeSales> listeSales(String tri, String sortBy) {
-        Sort sort;
-        List<ListeSales> personList = null;
-        if (tri.equals("AZ")){
-            sort = Sort.by(Sort.Direction.ASC, sortBy);
-            personList =  roleRepo.findAllBySales(sort);
-        }else if (tri.equals("ZA")){
-            sort = Sort.by(Sort.Direction.DESC, sortBy);
-            personList =  roleRepo.findAllBySales(sort);
-        }
-        return personList;
-    }
-
-    @Override
-    public List<ListeSupplier> listeSupplier(String tri, String sortBy) {
-        Sort sort;
-        List<ListeSupplier> personList = null;
-        if (tri.equals("AZ")){
-            sort = Sort.by(Sort.Direction.ASC, sortBy);
-            personList =  roleRepo.findAllBySupplier(sort);
-        }else if (tri.equals("ZA")){
-            sort = Sort.by(Sort.Direction.DESC, sortBy);
-            personList =  roleRepo.findAllBySupplier(sort);
-        }
-        return personList;
-    }
+//    @Override
+//    public List<RolePerson> listePerson(Roles roles) {
+//        List<RolePerson> list = null;
+//        if (roles == SALESREPRESENTATIVE){
+//             list = roleRepo.findAllBySupplier();
+//        }/*else if (roles == SUPPLIER){
+//               list = roleRepo.findAllBySupplier();
+//        }else if (roles == SALESREPRESENTATIVE){
+//            list = roleRepo.findAllBySales();
+//        }else if (roles == EMPLOYEE){
+//             list = roleRepo.findAllByEmployee();
+//        }*/
+//        return list;
+//    }
 
     @Override
     public String printPdf(HttpServletResponse response, Roles roles) throws IOException {

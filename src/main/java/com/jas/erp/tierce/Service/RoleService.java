@@ -18,10 +18,12 @@ public interface RoleService {
     String printPdf(HttpServletResponse response, Roles roles)throws IOException;
     String printCostSupp(HttpServletResponse response, Roles roles, DefaultPerson defaultPerson)throws IOException;
     String printTiers(HttpServletResponse response, long id)throws IOException;
-    List<ListeEmployee> listeEmployee(String tri,String sortBy);
-    List<ListeCustomer> listeCustomer(String tri,String sortBy);
-    List<ListeSales> listeSales(String tri, String sortBy);
-    List<ListeSupplier> listeSupplier(String tri, String sortBy);
+//    List<ListeEmployee> listeEmployee(String tri,String sortBy);
+//    List<ListeCustomer> listeCustomer(String tri,String sortBy);
+//    List<ListeSales> listeSales(String tri, String sortBy);
+//    List<ListeSupplier> listeSupplier(String tri, String sortBy);
+//     List<RolePerson> listePerson(Roles roles);
+
 
 
 }

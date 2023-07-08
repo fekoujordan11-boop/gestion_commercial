@@ -1,5 +1,6 @@
 package com.jas.erp.tierce.model;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import com.jas.erp.tierce.Enums.Statuts;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -27,6 +28,7 @@ public class Employee {
     @Enumerated(EnumType.STRING)
     private Statuts statuts;
     @OneToOne(mappedBy = "person")
+    @JsonBackReference
     private RolePerson rolePerson;
 
 }

@@ -26,6 +26,7 @@ public class StockRemovalImpl implements StockRemovalService {
         Stock stock = stockRepo.findById(steId).orElseThrow(EntityNotFoundException::new);
         Product prod = productRepo.findById(prodId).orElseThrow(EntityNotFoundException::new);
         StockRemoval str = new StockRemoval();
+        str.setOutputDate(stockRemovalDTO.getOutputDate());
         str.setBS_ask_quantity(stockRemovalDTO.getBS_ask_quantity());
         str.setBS_unit_outPut(prod.getUnitPrice());
         str.setBS_Price_output(str.getBS_ask_quantity() * str.getBS_unit_outPut());

@@ -7,7 +7,6 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.hibernate.annotations.CreationTimestamp;
-
 import javax.persistence.*;
 import java.util.Date;
 
@@ -15,13 +14,12 @@ import java.util.Date;
 @AllArgsConstructor
 @Data
 @NoArgsConstructor
-
 public class StockRemoval {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long RM_id;
-    @CreationTimestamp
+//    @CreationTimestamp
     private Date outputDate;
     private double BS_Price_output;
     private double BS_ask_quantity;
@@ -32,6 +30,8 @@ public class StockRemoval {
     @JsonBackReference
     private Stock stock;
 
-    @OneToOne
+    @ManyToOne(fetch=FetchType.LAZY)
+    @JoinColumn(name = "produits", referencedColumnName = "pro_id")
+    @JsonBackReference
     private Product products;
 }

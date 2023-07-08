@@ -2,7 +2,10 @@ package com.jas.erp.tierce.DTO;
 
 import com.jas.erp.PersonnalAccount.DTO.PersonnalAccountDTO;
 import com.jas.erp.tierce.Enums.Roles;
+import lombok.AllArgsConstructor;
 import lombok.Data;
+import lombok.NoArgsConstructor;
+import lombok.ToString;
 
 @Data
 public class RoleDTO {

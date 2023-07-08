@@ -1,5 +1,7 @@
 package com.jas.erp.tierce.model;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 import com.jas.erp.tierce.Enums.Statuts;
 import lombok.AllArgsConstructor;
@@ -7,7 +9,6 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
-
 import javax.persistence.*;
 import java.util.ArrayList;
 import java.util.Date;
@@ -47,6 +48,7 @@ public class Person {
     @JsonManagedReference
     private List<Location> adres = new ArrayList<>();
     @OneToOne(mappedBy = "person")
+    @JsonBackReference
     private RolePerson rolePerson;
 
 }

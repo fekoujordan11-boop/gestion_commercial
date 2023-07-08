@@ -13,9 +13,9 @@ public class StockInventoryDTO {
     private String reference;
     private Date creationDate;
     private Double stockDifference;
-    private int inputQuantity;
+//    private int inputQuantity;
 //    private String entrySLIREF;
     private Date lastUpdate;
-    private double RemovalSlipId;
+//    private double RemovalSlipId;
     private long products;
 }

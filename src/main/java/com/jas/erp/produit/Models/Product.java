@@ -1,14 +1,14 @@
 package com.jas.erp.produit.Models;
 
-import com.jas.erp.inventory.models.Stock;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import com.jas.erp.inventory.models.StockRemoval;
 import com.jas.erp.inventory.models.StocksEntry;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-
 import javax.persistence.*;
+import java.util.List;
 import java.util.Set;
 
 @Entity
@@ -22,7 +22,7 @@ public class Product {
     private long pro_id ;
     private String description;
     private String designation;
-    private Double currentQuantity;
+    private double currentQuantity;
     private String mark;
     private boolean perishable;
     private int state;
@@ -49,10 +49,13 @@ public class Product {
             inverseJoinColumns = {@JoinColumn(name = "media_id")})
     private Set<Media>  media;
 
-    @OneToOne(mappedBy = "products")
-    private StocksEntry stocksEntry;
-    @OneToOne(mappedBy = "products")
-    private StockRemoval stockRemoval;
+    @OneToMany(mappedBy = "products",cascade = CascadeType.ALL)
+    @JsonManagedReference
+    private List<StocksEntry> stocksEntry;
+
+    @OneToMany(mappedBy = "products", cascade = CascadeType.ALL)
+    @JsonManagedReference
+    private List<StockRemoval> stockRemoval;
 //
 //    @ManyToOne
 //    private Stock stock;

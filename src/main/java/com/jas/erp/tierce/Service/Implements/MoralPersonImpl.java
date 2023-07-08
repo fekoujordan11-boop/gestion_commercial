@@ -15,7 +15,8 @@ import static com.jas.erp.tierce.Enums.Regime.*;
 
 @Service
 @AllArgsConstructor
-public class MoralPersonImpl implements MoralPersonService {
+public class
+MoralPersonImpl implements MoralPersonService {
 
     private final MoralPersonRepo moralPersonRepo;
 
