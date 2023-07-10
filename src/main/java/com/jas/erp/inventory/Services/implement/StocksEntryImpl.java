@@ -28,6 +28,7 @@ public class StocksEntryImpl implements StocksEntryService {
         Product prod = productRepo.findById(prodId).orElseThrow(EntityNotFoundException::new);
         Stock stock  = stockRepository.findById(stkId).orElseThrow(EntityNotFoundException::new);
         StocksEntry ste = new StocksEntry();
+        ste.setType(stocksEntryDTO.getType());
         ste.setSEN_EntryDate(stocksEntryDTO.getSEN_EntryDate());
         ste.setSN_EntryQuantity(stocksEntryDTO.getSN_EntryQuantity());
         ste.setSN_EntryUnitPrice(prod.getUnitPrice());

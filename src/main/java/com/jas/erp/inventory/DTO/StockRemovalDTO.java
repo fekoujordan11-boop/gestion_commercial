@@ -2,8 +2,7 @@ package com.jas.erp.inventory.DTO;
 
 import com.jas.erp.inventory.Enums.StockMovementType;
 import lombok.Data;
-
-import java.util.Date;
+import java.sql.Date;
 
 @Data
 public class StockRemovalDTO {

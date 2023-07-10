@@ -126,7 +126,7 @@ public class StockInventoryImpl implements StockInventoryService {
         Border bord = new DashedBorder(Color.GRAY,0.5f);
 
         Paragraph product = new Paragraph("Produits");
-        NumberFormat numberFormat = NumberFormat.getNumberInstance(Locale.CANADA);
+        NumberFormat numberFormat = NumberFormat.getNumberInstance(Locale.CANADA_FRENCH);
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yyyy");
         float InfoCol2[]={80,100,100,100};
         Table threecol2 = new Table(InfoCol2);
@@ -170,14 +170,16 @@ public class StockInventoryImpl implements StockInventoryService {
         parentTable.addCell(threecol3);
         parentTable.setBorder(Border.NO_BORDER);
 
-        float bilan[] = {100,100,100,100,100,100};
+        float bilan[] = {110,100,100,100,110,90,100,100};
         Table bil = new Table(bilan);
-        bil.addCell(new Cell().add(String.valueOf(qtiteEntry)).setBold().setTextAlignment(TextAlignment.CENTER));
-        bil.addCell(new Cell().add(String.valueOf(prod.getUnitPrice())).setTextAlignment(TextAlignment.CENTER).setBold());
-        bil.addCell(new Cell().add(String.valueOf(amountE)).setBold().setTextAlignment(TextAlignment.CENTER));
-        bil.addCell(new Cell().add(String.valueOf(qtitesort)).setTextAlignment(TextAlignment.CENTER).setBold());
-        bil.addCell(new Cell().add(String.valueOf(prod.getUnitPrice())).setBold().setTextAlignment(TextAlignment.CENTER));
-        bil.addCell(new Cell().add(String.valueOf(amountSort)).setTextAlignment(TextAlignment.CENTER).setBold());
+        bil.addCell(new Cell().add("Report").setBold().setTextAlignment(TextAlignment.CENTER));
+        bil.addCell(new Cell().add(String.valueOf(numberFormat.format(qtiteEntry))).setBold().setTextAlignment(TextAlignment.CENTER));
+        bil.addCell(new Cell().add(numberFormat.format(prod.getUnitPrice())).setTextAlignment(TextAlignment.CENTER).setBold());
+        bil.addCell(new Cell().add(String.valueOf(numberFormat.format(amountE))).setBold().setTextAlignment(TextAlignment.CENTER));
+        bil.addCell(new Cell().add("Report").setBold().setTextAlignment(TextAlignment.CENTER));
+        bil.addCell(new Cell().add(String.valueOf(numberFormat.format(qtitesort))).setTextAlignment(TextAlignment.CENTER).setBold());
+        bil.addCell(new Cell().add(numberFormat.format(prod.getUnitPrice())).setBold().setTextAlignment(TextAlignment.CENTER));
+        bil.addCell(new Cell().add(String.valueOf(numberFormat.format(amountSort))).setTextAlignment(TextAlignment.CENTER).setBold());
 
         document.add(table);
         document.add(divider);

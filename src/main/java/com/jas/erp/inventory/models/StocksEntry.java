@@ -1,13 +1,14 @@
 package com.jas.erp.inventory.models;
 
 import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.jas.erp.inventory.Enums.StockType;
 import com.jas.erp.produit.Models.Product;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.hibernate.annotations.CreationTimestamp;
 import javax.persistence.*;
-import java.util.Date;
+import java.sql.Date;
 
 @Entity
 @Data
@@ -27,6 +28,8 @@ public class StocksEntry {
     private String reference;
     private double SEN_TotalAmount;
     private String SEN_Unit;
+    @Enumerated(value = EnumType.STRING)
+    private StockType type;
     @ManyToOne(fetch=FetchType.LAZY)
     @JoinColumn(name = "stock", referencedColumnName = "STK_id")
     @JsonBackReference

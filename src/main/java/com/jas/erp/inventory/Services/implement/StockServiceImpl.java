@@ -28,7 +28,7 @@ public class StockServiceImpl implements StockService {
 //        stock.setMinimumThreshold(stockDTO.getMinimumThreshold());
 //        stock.setPerishable(false);
 //        stock.setPerishableDate(stockDTO.getPerishableDate());
-        stock.setType(stockDTO.getType());
+//        stock.setType(stockDTO.getType());
         return stockRepository.save(stock);
     }
 }

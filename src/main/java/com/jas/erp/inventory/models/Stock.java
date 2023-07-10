@@ -18,8 +18,8 @@ public class Stock {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long STK_id;
-    @Enumerated(value = EnumType.STRING)
-    private StockType type;
+//    @Enumerated(value = EnumType.STRING)
+//    private StockType type;
     @OneToOne(mappedBy = "stock")
     private Magasin magasin;
 //    private int alert;
