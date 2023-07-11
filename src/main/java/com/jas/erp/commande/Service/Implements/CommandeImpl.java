@@ -31,6 +31,7 @@ import com.jas.erp.tierce.Repository.CustomerRepo;
 import com.jas.erp.tierce.Repository.PersonRepo;
 import com.jas.erp.tierce.Repository.SupplierRepo;
 import com.jas.erp.tierce.model.Customer;
+import com.jas.erp.tierce.model.Location;
 import com.jas.erp.tierce.model.Supplier;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -217,29 +218,39 @@ public class CommandeImpl implements CommandeService {
         float col2=190f;
         float col = 285f;
         float col1 = col+150f;
-        float column[] = {100f,col1};
+        float column[] = {100,col1,100};
         float colm[]={col2*3};
 
-        String imgPath = "https://www.emploi.cm/sites/emploi.cm/files/styles/medium/public/logo/jas.png?itok=kLWuUerN";
+        String imgPath = "C:\\Users\\JAS\\Downloads\\JAS logo1.png";
         ImageData imgData = ImageDataFactory.create(imgPath);
+        imgData.setWidth(90f);
+        imgData.setHeight(90f);
         Image img = new Image(imgData);
 
         ImageData imgDates = ImageDataFactory.create(imgPath);
         Image image = new Image(imgDates);
 
-        float x = pdfDocument.getDefaultPageSize().getWidth()/2-115;
-        float y = pdfDocument.getDefaultPageSize().getHeight()/2-105;
+        float x = pdfDocument.getDefaultPageSize().getWidth()/2-150;
+        float y = pdfDocument.getDefaultPageSize().getHeight()/2-150;
         image.setFixedPosition(x,y);
-        image.setOpacity(0.3f);
+        image.setOpacity(0.2f);
 
+        float fos[]={100};
+        Table custInfos = new Table(fos);
+        custInfos.addCell(new Cell().add(commande.getCustomer().getMoral_person().getRaisonSocial()).setBorder(Border.NO_BORDER).setBold());
+        for (Location loc : commande.getCustomer().getRolePerson().getPerson().getAdres()){
+            custInfos.addCell(new Cell().add(loc.getAddress()).setBorder(Border.NO_BORDER).setBold());
+        }
+        custInfos.addCell(new Cell().add(String.valueOf(commande.getCustomer().getRolePerson().getPerson().getCon_mobilePhoneNumber())).setBorder(Border.NO_BORDER).setBold());
+        custInfos.addCell(new Cell().add(commande.getCustomer().getMoral_person().getTradeRegister()).setBorder(Border.NO_BORDER).setBold());
+        custInfos.addCell(new Cell().add(commande.getCustomer().getMoral_person().getNUI()).setBorder(Border.NO_BORDER).setBold());
 
         Table table = new Table(column);
+        table.addCell(new Cell().add(custInfos).setBorder(Border.NO_BORDER));
+        table.addCell(new Cell().add("ORDER FORM").setFontSize(30f).setBorder(Border.NO_BORDER).setBold().setTextAlignment(TextAlignment.CENTER).setVerticalAlignment(VerticalAlignment.MIDDLE));
         table.addCell(new Cell().add(img).setBorder(Border.NO_BORDER));
-        table.addCell(new Cell().add("ORDER FORM").setFontSize(30f).setBorder(Border.NO_BORDER).setBold().setTextAlignment(TextAlignment.CENTER).setPaddingLeft(10f).setVerticalAlignment(VerticalAlignment.MIDDLE));
-
 
         float ordinfo[]={300,300};
-
         Table tables = new Table(ordinfo);
         tables.addCell(new Cell().add("Order N°").setBorder(Border.NO_BORDER).setTextAlignment(TextAlignment.LEFT).setMarginLeft(10f).setBold());
         tables.addCell(new Cell().add("Order Date").setBorder(Border.NO_BORDER).setTextAlignment(TextAlignment.RIGHT).setMarginRight(10f).setBold());
@@ -250,21 +261,31 @@ public class CommandeImpl implements CommandeService {
         Table divides= new Table(colm);
         Border borde = new DashedBorder(Color.GRAY,0.5f);
 
-        float Infos[]={120,120,150,200};
+        float Infos[]={200,200,200,200};
         Table bilshi = new Table(Infos);
 
         bilshi.addCell(new Cell(0,4).add("Shipping/Billing Information").setBold()
                 .setTextAlignment(TextAlignment.CENTER).setBorder(Border.NO_BORDER).setFontSize(12.5f));
 
-        bilshi.addCell(new Cell().add("Name supplier").setTextAlignment(TextAlignment.CENTER).setBorder(Border.NO_BORDER).setBold());
-        bilshi.addCell(new Cell().add("Reference").setTextAlignment(TextAlignment.CENTER).setBorder(Border.NO_BORDER).setBold());
-        bilshi.addCell(new Cell().add("Name Customer").setTextAlignment(TextAlignment.CENTER).setBorder(Border.NO_BORDER).setBold());
-        bilshi.addCell(new Cell().add("Date pour livraison").setTextAlignment(TextAlignment.CENTER).setBorder(Border.NO_BORDER).setBold());
+        bilshi.addCell(new Cell().add("Name supplier:").setBorder(Border.NO_BORDER).setBold().setBold());
+        bilshi.addCell(new Cell().add(commande.getSupplier().getMoral_person().getRaisonSocial()).setBorder(Border.NO_BORDER).setTextAlignment(TextAlignment.LEFT));
+        bilshi.addCell(new Cell().add("localisation:").setBorder(Border.NO_BORDER).setBold().setTextAlignment(TextAlignment.RIGHT));
+        for (Location loc : commande.getSupplier().getRolePerson().getPerson().getAdres()){
+            bilshi.addCell(new Cell().add(loc.getAddress()).setBorder(Border.NO_BORDER));
+        }
+        bilshi.addCell(new Cell().add("RCCM:").setBorder(Border.NO_BORDER).setBold().setBold());
+        bilshi.addCell(new Cell().add(commande.getSupplier().getMoral_person().getTradeRegister()).setBorder(Border.NO_BORDER).setTextAlignment(TextAlignment.LEFT));
+        bilshi.addCell(new Cell().add("N°Contribuable:").setBorder(Border.NO_BORDER).setBold().setBold().setTextAlignment(TextAlignment.RIGHT));
+        bilshi.addCell(new Cell().add(commande.getSupplier().getMoral_person().getNUI()).setBorder(Border.NO_BORDER));
 
-        bilshi.addCell(new Cell().add(commande.getSupplier().getMoral_person().getRaisonSocial()).setTextAlignment(TextAlignment.CENTER).setBorder(Border.NO_BORDER));
-        bilshi.addCell(new Cell().add("commande").setTextAlignment(TextAlignment.CENTER).setBorder(Border.NO_BORDER));
-        bilshi.addCell(new Cell().add(commande.getCustomer().getMoral_person().getRaisonSocial()).setTextAlignment(TextAlignment.CENTER).setBorder(Border.NO_BORDER));
-        bilshi.addCell(new Cell().add(String.valueOf(commande.getDeliveryDateDesired())).setTextAlignment(TextAlignment.CENTER).setBorder(Border.NO_BORDER));
+         bilshi.addCell(new Cell().add("Tel:").setBorder(Border.NO_BORDER).setBold().setBold());
+        bilshi.addCell(new Cell().add(String.valueOf(commande.getSupplier().getRolePerson().getPerson().getCon_mobilePhoneNumber())).setBorder(Border.NO_BORDER).setTextAlignment(TextAlignment.LEFT));
+        bilshi.addCell(new Cell().add("Date livraison:").setBorder(Border.NO_BORDER).setBold().setBold().setTextAlignment(TextAlignment.RIGHT));
+        bilshi.addCell(new Cell().add(String.valueOf(commande.getDeliveryDateDesired())).setBorder(Border.NO_BORDER));
+
+
+
+
 
         Border bor = new SolidBorder(Color.GRAY,2f);
         Table divider = new Table(colm);
@@ -320,11 +341,8 @@ public class CommandeImpl implements CommandeService {
         Paragraph merci = new Paragraph("Nous vous remercions de votre confiance").setTextAlignment(TextAlignment.CENTER);
 
         document.add(table);
-        document.add(new Paragraph("\n"));
         document.add(divider);
-        document.add(new Paragraph("\n"));
         document.add(tables);
-
         document.add(divides.setBorder(borde));
         document.add(new Paragraph("\n"));
         document.add(bilshi);

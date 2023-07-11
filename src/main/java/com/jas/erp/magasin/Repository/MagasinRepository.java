@@ -8,9 +8,7 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface MagasinRepository extends JpaRepository<Magasin,Integer>, JpaSpecificationExecutor<Magasin> {
-//    @Query(value = "SELECT magasin.str_nom FROM magasin INNER JOIN section ON section.magasin = magasin.str_id",nativeQuery = true)
-//    List<Magasin> findbyprints();
 
     @Query("SELECT MAX(m.id) FROM Magasin m")
-    int lastId();
+    Integer lastId();
 }

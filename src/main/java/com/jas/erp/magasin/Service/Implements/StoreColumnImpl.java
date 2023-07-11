@@ -51,8 +51,15 @@ public class StoreColumnImpl implements StoreColumnService {
     public void deletesCol(int id) {storeColumnRepository.deleteById(id);}
 
     public int generateId(){
-        int last = storeColumnRepository.lastId() + 1;
-        String reference = String.format("%05d", last);
-        return Integer.parseInt(reference+"-"+new SimpleDateFormat("yyyyMMdd").format(new Date()));
+        int lastID;
+        if (storeColumnRepository.lastId() == null){
+            lastID = 1;
+        }else {
+            lastID = storeColumnRepository.lastId() + 1;
+        }
+        String reference = String.format("%05d", lastID);
+        return Integer.parseInt(reference);
     }
+
+
 }

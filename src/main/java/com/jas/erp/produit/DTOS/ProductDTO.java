@@ -7,7 +7,7 @@ public class ProductDTO {
     private long pro_id ;
     private String description;
     private String designation;
-    private Double currentQuantity;
+    private double currentQuantity;
     private String mark;
     private boolean perishable;
     private int state;

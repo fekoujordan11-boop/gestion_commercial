@@ -26,17 +26,11 @@ public class RolePersonController {
 
     private final RoleService roleService;
 
-    @GetMapping("/employee/{sortBy}/{tri}")
-    public List<ListeEmployee> listePersonEmployee(@PathVariable String sortBy,@PathVariable String tri){return roleService.listeEmployee(tri,sortBy);}
+    @GetMapping("/person/{roles}")
+    public List<Object> listePerson(@PathVariable Roles roles){return roleService.listePerson(roles);}
 
-    @GetMapping("/customer/{sortBy}/{tri}")
-    public List<ListeCustomer> listePersonCustomer(@PathVariable String sortBy, @PathVariable String tri){return roleService.listeCustomer(tri,sortBy);}
-
-     @GetMapping("/sales/{sortBy}/{tri}")
-    public List<ListeSales> listePersonSales(@PathVariable String sortBy, @PathVariable String tri){return roleService.listeSales(tri,sortBy);}
-
-      @GetMapping("/supplier/{sortBy}/{tri}")
-    public List<ListeSupplier> listePersonSuppliers(@PathVariable String sortBy, @PathVariable String tri){return roleService.listeSupplier(tri,sortBy);}
+    @GetMapping("/person")
+    public List<RolePerson> listeAllByPerson(){return roleService.listeAllByPerson();}
 
     @PostMapping("/create")
     public ResponseEntity<RolePerson> create(@RequestBody RoleDTO roleDTO){

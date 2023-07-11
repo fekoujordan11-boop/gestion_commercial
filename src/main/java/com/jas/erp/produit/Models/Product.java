@@ -1,12 +1,14 @@
 package com.jas.erp.produit.Models;
 
-import com.jas.erp.inventory.models.Stock;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
+import com.jas.erp.inventory.models.StockRemoval;
+import com.jas.erp.inventory.models.StocksEntry;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-
 import javax.persistence.*;
+import java.util.List;
 import java.util.Set;
 
 @Entity
@@ -20,14 +22,15 @@ public class Product {
     private long pro_id ;
     private String description;
     private String designation;
-    private Double currentQuantity;
+    private double currentQuantity;
     private String mark;
     private boolean perishable;
     private int state;
     private float minimumThreshold;
     private Double unitPrice;
     private String reference;
-    private double qtityEntry;
+    private int stock_minimum;
+    private int stock_maximum;
     @Lob
     private byte[] qrCode;
     @ManyToOne
@@ -45,6 +48,14 @@ public class Product {
     @JoinTable(name = "prod_media", joinColumns = {@JoinColumn(name = "prod_id")},
             inverseJoinColumns = {@JoinColumn(name = "media_id")})
     private Set<Media>  media;
+
+    @OneToMany(mappedBy = "products",cascade = CascadeType.ALL)
+    @JsonManagedReference
+    private List<StocksEntry> stocksEntry;
+
+    @OneToMany(mappedBy = "products", cascade = CascadeType.ALL)
+    @JsonManagedReference
+    private List<StockRemoval> stockRemoval;
 //
 //    @ManyToOne
 //    private Stock stock;

@@ -1,4 +1,4 @@
-package com.jas.erp.magasin.DTO;
+package com.jas.erp.magasin.utils;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -11,12 +11,12 @@ import java.util.Date;
 @NoArgsConstructor
 @Data
 @ToString
-public class ResultPrintLev {
+public class ResultPrintSec {
 
-    private int code;
-    private Date dateCreation;
+    private String codec;
+    private String manager;
+    private String nom;
     private String description;
+    private Date creationDate;
     private Date lastUpdate;
-    private int number;
-    private int codes;
 }

@@ -1,5 +1,6 @@
 package com.jas.erp.tierce.model;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import com.jas.erp.tierce.Enums.DefaultPerson;
 import com.jas.erp.tierce.Enums.Statuts;
 import lombok.AllArgsConstructor;
@@ -25,6 +26,7 @@ public class Supplier {
     @JoinColumn( name="moralperson_id" )
     private MoralPerson moral_person;
     @OneToOne(mappedBy = "person")
+    @JsonBackReference
     private RolePerson rolePerson;
 
 }

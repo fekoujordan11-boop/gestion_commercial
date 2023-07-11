@@ -9,12 +9,12 @@ import java.util.Date;
 public class StockDTO {
 
     private Long STK_id;
-    private StockType type;
-    private Magasin magasin;
-    private int alert;
-    private double maximumThreshold;
-    private String minimumThreshold;
-    private boolean perishable;
-    private Date perishableDate;
+//    private StockType type;
+    private int magasin;
+//    private int alert;
+//    private double maximumThreshold;
+//    private double minimumThreshold;
+//    private boolean perishable;
+//    private Date perishableDate;
 
 }

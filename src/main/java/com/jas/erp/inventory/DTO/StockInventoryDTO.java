@@ -1,5 +1,6 @@
 package com.jas.erp.inventory.DTO;
 
+import com.jas.erp.produit.Models.Product;
 import lombok.Data;
 
 import java.util.Date;
@@ -12,8 +13,9 @@ public class StockInventoryDTO {
     private String reference;
     private Date creationDate;
     private Double stockDifference;
-    private int inputQuantity;
-    private String entrySLIREF;
+//    private int inputQuantity;
+//    private String entrySLIREF;
     private Date lastUpdate;
-    private String RemovalSlipId;
+//    private double RemovalSlipId;
+    private long products;
 }
