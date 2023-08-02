@@ -6,6 +6,7 @@ import com.jas.erp.commande.Enums.TypeOrder;
 import com.jas.erp.sales.model.Invoice;
 import com.jas.erp.tierce.model.Customer;
 import com.jas.erp.tierce.model.Person;
+import com.jas.erp.tierce.model.RolePerson;
 import com.jas.erp.tierce.model.Supplier;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -45,19 +46,25 @@ public class Commande {
     private TypeOrder typeOrder;
     private Date deliveryDateDesired;
     private String orderCategory;
-    @OneToOne
+
+    @OneToOne(mappedBy = "command")
     @JsonBackReference
     @JoinColumn(name = "inv_command")
     private Invoice invoice;
 
+//    @ManyToOne
+//    @JoinColumn(name = "customer", referencedColumnName = "id")
+//    @JsonBackReference
+//    private Customer customer;
+//    @ManyToOne
+//    @JoinColumn(name = "supplier", referencedColumnName = "id")
+//    @JsonBackReference
+//    private Supplier supplier;
+
     @ManyToOne
-    @JoinColumn(name = "customer", referencedColumnName = "id")
+    @JoinColumn(name = "role", referencedColumnName = "id")
     @JsonBackReference
-    private Customer customer;
-    @ManyToOne
-    @JoinColumn(name = "supplier", referencedColumnName = "id")
-    @JsonBackReference
-    private Supplier supplier;
+    private RolePerson rolePerson;
 
     @OneToMany(mappedBy = "commande", cascade = CascadeType.ALL,fetch=FetchType.EAGER)
     @JsonManagedReference

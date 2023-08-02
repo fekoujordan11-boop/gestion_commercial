@@ -16,9 +16,9 @@ import java.util.List;
 public interface RoleService {
 
     RolePerson create(RoleDTO roleDTO);
-    String printPdf(HttpServletResponse response, Roles roles)throws IOException;
-    String printCostSupp(HttpServletResponse response, Roles roles, DefaultPerson defaultPerson)throws IOException;
-    String printTiers(HttpServletResponse response, long id)throws IOException;
+    void printPdf(HttpServletResponse response, Roles roles)throws IOException;
+    void printCostSupp(HttpServletResponse response, Roles roles, DefaultPerson defaultPerson)throws IOException;
+    void printTiers(HttpServletResponse response, long id)throws IOException;
     List<Object> listePerson(Roles roles);
     List<RolePerson> listeAllByPerson();
 }

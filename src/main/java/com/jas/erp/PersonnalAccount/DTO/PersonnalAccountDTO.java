@@ -11,11 +11,12 @@ public class PersonnalAccountDTO {
 
     private Long id;
     private String accountName;
-    private int accountNumber;
-    private String creatorName;
+    private String accountNumber;
+//    private String creatorName;
     private double currentBalance;
     private double initialBalance;
     private String reference;
+    private long rolePerson;
     private List<AccountDetailsDTO> accountDetail = new ArrayList<>();
 
 

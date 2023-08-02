@@ -49,9 +49,9 @@ public class CommandeController {
     }
 
     @GetMapping("/print/{id}")
-    public String printPdf(HttpServletResponse response, @PathVariable int id) throws IOException {
-        response.setContentType("application/pdf");
-        return commandeService.printPdf(response, id);
+    public void printPdf(HttpServletResponse response, @PathVariable int id) throws IOException {
+//        response.setContentType("application/pdf");
+         commandeService.printPdf(response, id);
     }
 
 
@@ -60,9 +60,9 @@ public class CommandeController {
         return new ResponseEntity<>(commandeService.create(commandeDTO,id), HttpStatus.CREATED);
     }
 
-    @PutMapping("update")
-    ResponseEntity<Commande> update(@RequestBody CommandeDTO commandeDTO){
-        return new ResponseEntity<>(commandeService.update(commandeDTO), HttpStatus.CREATED);
+    @PutMapping("update/{id}")
+    ResponseEntity<Commande> update(@RequestBody CommandeDTO commandeDTO, @PathVariable long id){
+        return new ResponseEntity<>(commandeService.update(commandeDTO,id), HttpStatus.CREATED);
     }
 
 }

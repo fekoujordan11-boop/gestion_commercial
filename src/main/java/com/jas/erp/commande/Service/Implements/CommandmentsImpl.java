@@ -21,6 +21,7 @@ import com.jas.erp.produit.Models.Product;
 import com.jas.erp.produit.Repositories.ProductRepo;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.web.bind.annotation.PathVariable;
 
 
 import javax.persistence.EntityNotFoundException;
@@ -44,11 +45,18 @@ public class CommandmentsImpl implements CommandeDetailsService {
     private  final ProductRepo productRepo;
 
     @Override
-    public CommandeDetails create(CommandeDetailDTO commandeDetailDTO) {
+    public CommandeDetails create(CommandeDetailDTO commandeDetailDTO,int id) {
 
         CommandeDetails cmd = new CommandeDetails();
-        Commande commande = commandeRepository.findById(commandeDetailDTO.getCommande()).orElseThrow(EntityNotFoundException::new);
+        return getCommandeDetails(commandeDetailDTO, id, cmd);
+
+    }
+
+    private CommandeDetails getCommandeDetails(CommandeDetailDTO commandeDetailDTO, int id, CommandeDetails cmd) {
+        Commande commande = commandeRepository.findById(id).orElseThrow(EntityNotFoundException::new);
+        cmd.setCommande(commande);
         Product product = productRepo.findById(commandeDetailDTO.getProduct()).orElseThrow(EntityNotFoundException::new);
+        cmd.setProduct(product);
         cmd.setProductDesignation(product.getDesignation());
         cmd.setProductReference(product.getReference());
         cmd.setUnitPrice(product.getUnitPrice());
@@ -56,7 +64,7 @@ public class CommandmentsImpl implements CommandeDetailsService {
         cmd.setQuantity(commandeDetailDTO.getQuantity());
         double pht = cmd.getQuantity() * cmd.getUnitPrice();
         double dr = 0;
-        if (cmd.getCommande().getTypeOrder() == SALES){
+        if (cmd.getCommande().getTypeOrder()==SALES){
             cmd.setDiscountRates(commandeDetailDTO.getDiscountRates());
             if (cmd.getDiscountRates() != 0){
                 dr = pht * (cmd.getDiscountRates()/100);
@@ -64,18 +72,19 @@ public class CommandmentsImpl implements CommandeDetailsService {
             }else{
                 cmd.setPretaxTotal(pht);
             }
-        }else if (cmd.getCommande().getTypeOrder() == PURCHASE){
+        }else if (cmd.getCommande().getTypeOrder()==PURCHASE){
             cmd.setPretaxTotal(pht);
         }
-        double ttc1 = 0;double ttc = 0;
-        if (cmd.getCommande().getSupplier().getMoral_person().getRegime() == SIMPLIFIE){
+        double ttc1 = 0;
+        double ttc = 0;
+        if (cmd.getCommande().getRolePerson().getSupplier().getMoral_person().getRegime() == SIMPLIFIE){
             cmd.setIncomeTAxe(commandeDetailDTO.getIncommodeTAAxe());
             cmd.setIncomeAmount(cmd.getPretaxTotal() * (cmd.getIncomeTAxe()/100));
             ttc = pht +  cmd.getIncomeAmount();
             cmd.setTotalPrice(ttc);
         }else
-        if (cmd.getCommande().getSupplier().getMoral_person().getRegime() == REEL){
-            cmd.setValueAddTAxe(cmd.getCommande().getSupplier().getMoral_person().getTva());
+        if (cmd.getCommande().getRolePerson().getSupplier().getMoral_person().getRegime() == REEL){
+            cmd.setValueAddTAxe(cmd.getCommande().getRolePerson().getSupplier().getMoral_person().getTva());
             cmd.setIncomeTAxe(commandeDetailDTO.getIncommodeTAAxe());
             cmd.setIncomeAmount(cmd.getPretaxTotal() * (cmd.getIncomeTAxe()/100));
             ttc1 = cmd.getPretaxTotal() * (cmd.getValueAddTAxe()/100);
@@ -83,11 +92,9 @@ public class CommandmentsImpl implements CommandeDetailsService {
             cmd.setAmountAddTAxe(ttc1);
             cmd.setTotalPrice(ttc);
         }else
-        if (cmd.getCommande().getCustomer().getMoral_person().getRegime() == IMPOT_LIBERATOIRE){
+        if (cmd.getCommande().getRolePerson().getCustomer().getMoral_person().getRegime() == IMPOT_LIBERATOIRE){
             cmd.setTotalPrice(cmd.getPretaxTotal());
         }
-        cmd.setProduct(product);
-        cmd.setCommande(commande);
         commande.getCommandeDetails().add(cmd);
         commande.setPreTAxAmount(commande.getPreTAxAmount() + cmd.getPretaxTotal());
         commande.setTotalTAxe(commande.getTotalTAxe() + cmd.getTotalPrice());
@@ -95,44 +102,12 @@ public class CommandmentsImpl implements CommandeDetailsService {
         commande.setTotalAmountLetter(convert(commande.getTotalTAxe()));
 
         return    commandeDetailsRepository.save(cmd);
-
     }
 
     @Override
     public CommandeDetails update(CommandeDetailDTO commandeDetailDTO,int id,int ide) {
         CommandeDetails cmd = commandeDetailsRepository.findById(id).orElseThrow(EntityNotFoundException::new);
-        Product product = productRepo.findById(commandeDetailDTO.getProduct()).orElseThrow(EntityNotFoundException::new);
-        cmd.setProductDesignation(product.getDesignation());
-        cmd.setProductReference(product.getReference());
-        cmd.setUnitPrice(product.getUnitPrice());
-        cmd.setReference(generateComDetailsNumber());
-        cmd.setQuantity(commandeDetailDTO.getQuantity());
-        cmd.setIncomeTAxe(commandeDetailDTO.getIncommodeTAAxe());
-        Double pht = cmd.getQuantity() * cmd.getUnitPrice();
-        cmd.setPretaxTotal(pht);
-        cmd.setValueAddTAxe(commandeDetailDTO.getValueAddTAxe());
-        double ttc1 = 0;double ir = 0;double ttc = 0;
-        ir = cmd.getPretaxTotal() * (cmd.getIncomeTAxe()/100);
-        cmd.setIncomeAmount(ir);
-        if (cmd.getValueAddTAxe() != 0){
-            ttc1 = cmd.getPretaxTotal() * (cmd.getValueAddTAxe()/100);
-            ttc = pht + ttc1 + cmd.getIncomeAmount();
-            cmd.setAmountAddTAxe(ttc1);
-            cmd.setTotalPrice(ttc);
-        }else {
-            ttc = pht +  cmd.getIncomeAmount();
-            cmd.setTotalPrice(ttc);
-        }
-        cmd.setProduct(product);
-        Commande commande = commandeRepository.findById(ide).orElseThrow(EntityNotFoundException::new);
-        cmd.setCommande(commande);
-        commande.getCommandeDetails().add(cmd);
-        commande.setPreTAxAmount(commande.getPreTAxAmount() + cmd.getPretaxTotal());
-        commande.setTotalTAxe(commande.getTotalTAxe() + cmd.getTotalPrice());
-        commande.setTotalIncome(commande.getTotalIncome() + cmd.getIncomeAmount());
-        commande.setTotalAmountLetter(convert(commande.getTotalTAxe()));
-
-        return  commandeDetailsRepository.save(cmd);
+        return getCommandeDetails(commandeDetailDTO, ide, cmd);
     }
 
     @Override
@@ -142,56 +117,6 @@ public class CommandmentsImpl implements CommandeDetailsService {
     @Override
     public List<CommandeDetails> findAll() {return commandeDetailsRepository.findAll();}
 
-    @Override
-    public String printPdf(HttpServletResponse response) throws IOException {
-
-        PdfWriter pdfWriter = new PdfWriter(response.getOutputStream());
-        PdfDocument pdfDocument = new PdfDocument(pdfWriter);
-        pdfDocument. setDefaultPageSize(PageSize.A4);
-
-        float col = 555f;
-        float column[] = {col};
-        Table table = new Table(column);
-
-        table.setBackgroundColor(Color.DARK_GRAY).setFontColor(Color.WHITE);
-        table.setMarginLeft(10f);
-        table.setMarginRight(10f);
-        table.addCell(new Cell().add(new Cell().add("DETAILS COMMANDES").setBold())
-                .setTextAlignment(TextAlignment.CENTER)
-                .setVerticalAlignment(VerticalAlignment.MIDDLE)
-                .setMarginTop(50f)
-                .setPaddingTop(20f)
-                .setMarginBottom(50f)
-                .setPaddingBottom(20f)
-                .setFontSize(30f)
-                .setBorder(com.itextpdf.layout.border.Border.NO_BORDER));
-
-        Table tables = new Table(new float[]{90f, 100f, 90f, 100f, 100f});
-
-        tables.addCell(new Cell().add("P.REFERENCE").setTextAlignment(TextAlignment.CENTER).setBold().setBackgroundColor(new DeviceRgb(63,169,219)).setFontColor(Color.WHITE));
-        tables.addCell(new Cell().add("P.DESIGNATION").setTextAlignment(TextAlignment.CENTER).setBold().setBackgroundColor(new DeviceRgb(63,169,219)).setFontColor(Color.WHITE));
-        tables.addCell(new Cell().add("QUANTITY").setTextAlignment(TextAlignment.CENTER).setBold().setBackgroundColor(new DeviceRgb(63,169,219)).setFontColor(Color.WHITE));
-        tables.addCell(new Cell().add("UNIT PRICE").setTextAlignment(TextAlignment.CENTER).setBold().setBackgroundColor(new DeviceRgb(63,169,219)).setFontColor(Color.WHITE));
-        tables.addCell(new Cell().add("Prix HT").setTextAlignment(TextAlignment.CENTER).setBold().setBackgroundColor(new DeviceRgb(63,169,219)).setFontColor(Color.WHITE));
-
-
-        List<CommandeDetails> cmd = commandeDetailsRepository.findAll();
-
-        for (CommandeDetails cmdd: cmd){
-            tables.addCell(new Cell().add(String.valueOf(cmdd.getProductReference())).setTextAlignment(TextAlignment.CENTER));
-            tables.addCell(new Cell().add(cmdd.getProductDesignation()).setTextAlignment(TextAlignment.CENTER));
-            tables.addCell(new Cell().add(String.valueOf(cmdd.getQuantity())).setTextAlignment(TextAlignment.CENTER));
-            tables.addCell(new Cell().add(String.valueOf(cmdd.getUnitPrice())).setTextAlignment(TextAlignment.CENTER));
-            tables.addCell(new Cell().add(String.valueOf(cmdd.getPretaxTotal())).setTextAlignment(TextAlignment.CENTER));
-        }
-
-        Document document = new Document(pdfDocument);
-        document.add(table);
-        document.add(new Paragraph("\n"));
-        document.add(tables);
-        document.close();
-        return "edition faite avec succes";
-    }
 
     private String generateComDetailsNumber() {
         int lastId  ;

@@ -42,18 +42,12 @@ public class CommandeDetailsController {
         return commandeDetailsRepository.findAll(specification);
     }
 
-    @GetMapping("/print")
-    public String printPdf(HttpServletResponse response) throws IOException {
-        response.setContentType("application/pdf");
-        return commandeDetailsService.printPdf(response);
+    @PostMapping("create/{id}")
+    ResponseEntity<CommandeDetails> create(@RequestBody CommandeDetailDTO commandeDetailDTO,@PathVariable int id){
+        return new ResponseEntity<>(commandeDetailsService.create(commandeDetailDTO,id), HttpStatus.CREATED);
     }
 
-    @PostMapping("create")
-    ResponseEntity<CommandeDetails> create(@RequestBody CommandeDetailDTO commandeDetailDTO){
-        return new ResponseEntity<>(commandeDetailsService.create(commandeDetailDTO), HttpStatus.CREATED);
-    }
-
-    @PutMapping("update/{id}/prod/{ide}")
+    @PutMapping("update/{id}/{ide}")
     ResponseEntity<CommandeDetails> update(@RequestBody CommandeDetailDTO commandeDetailDTO,@PathVariable int id ,@PathVariable  int ide){
         return new ResponseEntity<>(commandeDetailsService.update(commandeDetailDTO,id,ide), HttpStatus.CREATED);
     }

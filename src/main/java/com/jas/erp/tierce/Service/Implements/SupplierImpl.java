@@ -9,6 +9,8 @@ import com.jas.erp.tierce.model.Supplier;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import static com.jas.erp.tierce.Enums.DefaultPerson.PHYSIQUE;
+
 @Service
 @AllArgsConstructor
 public class SupplierImpl implements SupplierService {
@@ -22,8 +24,10 @@ public class SupplierImpl implements SupplierService {
         Supplier sp = new Supplier();
         sp.setIsDefault(supplierDTO.getIsDefault());
         sp.setStatuts(supplierDTO.getStatuts());
-        MoralPerson mp = mpService.create(supplierDTO.getMoral_person());
-        sp.setMoral_person(mp);
+        if (supplierDTO.getIsDefault() == PHYSIQUE) {
+            MoralPerson mp = mpService.create(supplierDTO.getMoral_person());
+            sp.setMoral_person(mp);
+        }
         return supplierRepo.save(sp);
     }
 

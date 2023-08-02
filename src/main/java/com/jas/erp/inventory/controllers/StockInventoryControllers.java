@@ -8,7 +8,6 @@ import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.util.Date;
@@ -26,7 +25,7 @@ public class StockInventoryControllers {
     }
 
     @GetMapping("/print/{prodId}")
-    public String printPdf(HttpServletResponse response, @PathVariable long prodId, @RequestParam("startDate") @DateTimeFormat(pattern = "yyyy-MM-dd") Date startDate, @RequestParam("endDate") @DateTimeFormat(pattern = "yyyy-MM-dd") Date endDate) throws IOException {
+    public String printPdf(HttpServletResponse response, @PathVariable long prodId, @RequestParam("startDate") @DateTimeFormat(pattern="yyyy-MM-dd") Date startDate, @RequestParam("endDate") @DateTimeFormat(pattern="yyyy-MM-dd") Date endDate) throws IOException {
         response.setContentType("application/pdf");
         return stiService.printPdf(response, prodId,startDate,endDate);
     }

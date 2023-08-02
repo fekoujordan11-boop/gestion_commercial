@@ -14,10 +14,10 @@ import java.util.Optional;
 public interface CommandeService {
 
     Commande create(CommandeDTO commandeDTO, long id);
-    Commande update(CommandeDTO commandeDTO);
+    Commande update(CommandeDTO commandeDTO, long id);
     void delete(int id);
     List<Commande> findAll();
     Optional<Commande> getOrder(int id);
     String convert(double montant);
-    String printPdf(HttpServletResponse response,int id)throws IOException;
+    void printPdf(HttpServletResponse response,int id)throws IOException;
 }

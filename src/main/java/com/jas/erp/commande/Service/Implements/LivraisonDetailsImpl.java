@@ -64,7 +64,6 @@ public class LivraisonDetailsImpl implements LivraisonDetailsService {
     @Override
     public LivraisonDetails update(LivraisonDetailsDTO livraisonDetailsDTO,int id,int ide) {
 
-
         LivraisonDetails ld = livraisonDetailsRepository.findById(id).orElseThrow(EntityNotFoundException::new);
         Livraison livraison = livraisonRepository.findById(ide).orElseThrow(EntityNotFoundException::new);
         Product product = productRepo.findById(livraisonDetailsDTO.getProd()).orElseThrow(EntityNotFoundException::new);

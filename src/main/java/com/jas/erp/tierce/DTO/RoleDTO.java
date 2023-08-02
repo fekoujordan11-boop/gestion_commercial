@@ -17,5 +17,5 @@ public class RoleDTO {
     private EmployeeDTO job;
     private CustomerDTO customer;
     private SupplierDTO supplier;
-    private PersonnalAccountDTO personnalAccount;
+
 }

@@ -50,39 +50,39 @@ public class FactureImpl implements FactureService {
     private final FactureRepository factureRepository;
     private final CommandeRepository commandeRepository;
     private final AccountDetailsRepo detailsRepo;
-    private final PersonalAccountRepo personalAccountRepo;
+//    private final PersonalAccountRepo personalAccountRepo;
 
 
     @Override
-    public Facture create(FactureDTO factureDTO,long custId,long supId) {
+    public Facture create(FactureDTO factureDTO/*,long custId,long supId*/) {
         Facture facture = new Facture();
 
         Commande commande = commandeRepository.findById(factureDTO.getCommande()).orElseThrow(EntityNotFoundException::new);
         facture.setCommande(commande);
-        PersonalAccount personalCust = personalAccountRepo.findById(custId).orElseThrow(EntityNotFoundException::new);
-        PersonalAccount personalSup =  personalAccountRepo.findById(supId).orElseThrow(EntityNotFoundException::new);
+//        PersonalAccount personalCust = personalAccountRepo.findById(custId).orElseThrow(EntityNotFoundException::new);
+//        PersonalAccount personalSup =  personalAccountRepo.findById(supId).orElseThrow(EntityNotFoundException::new);
 
         facture.setTypeInvoice(String.valueOf(commande.getTypeOrder()));
-        facture.setCustomerRef(commande.getCustomer().getMoral_person().getRaisonSocial());
+        facture.setCustomerRef(commande.getReference());
         facture.setTypeOrder(String.valueOf(commande.getTypeOrder()));
         facture.setReference(generateInvoiceNumber());
-        facture.setSupplierRef(commande.getSupplier().getMoral_person().getRaisonSocial());
+        facture.setSupplierRef(commande.getRolePerson().getSupplier().getMoral_person().getRaisonSocial());
         facture.setValidationDate(LocalDate.now().plusDays(30));
         facture.setStatut(Statut.ON_HOLD);
         facture.setTotalAmountLetter(commande.getTotalAmountLetter());
         facture.setPaymentDeadline(LocalDate.now().plusDays(30));
         facture.setPreTAxtTotal(commande.getPreTAxAmount());
 
-        AccountDetails custAccount = new AccountDetails();
-        custAccount.setPersonalAccount(personalCust);
-        custAccount.setInvoiceNumber(facture.getReference());
-        custAccount.setTransactionType(NP);
-        detailsRepo.save(custAccount);
-        AccountDetails supAccount = new AccountDetails();
-        supAccount.setPersonalAccount(personalSup);
-        supAccount.setInvoiceNumber(facture.getReference());
-        supAccount.setTransactionType(NP);
-        detailsRepo.save(supAccount);
+//        AccountDetails custAccount = new AccountDetails();
+//        custAccount.setPersonalAccount(personalCust);
+//        custAccount.setInvoiceNumber(facture.getReference());
+//        custAccount.setTransactionType(NP);
+//        detailsRepo.save(custAccount);
+//        AccountDetails supAccount = new AccountDetails();
+//        supAccount.setPersonalAccount(personalSup);
+//        supAccount.setInvoiceNumber(facture.getReference());
+//        supAccount.setTransactionType(NP);
+//        detailsRepo.save(supAccount);
         return factureRepository.save(facture);
     }
 
@@ -96,8 +96,9 @@ public class FactureImpl implements FactureService {
         return factureRepository.findById(id);
     }
     @Override
-    public String printPdf(HttpServletResponse response, int id) throws IOException {
-
+    public void printPdf(HttpServletResponse response, int id) throws IOException {
+        response.setContentType("application/pdf");
+        response.setHeader("Content-Disposition", "attachment; filename=facture_achat.pdf");
         PdfWriter typewriter = new PdfWriter(response.getOutputStream());
         PdfDocument pdfDocument = new PdfDocument(typewriter);
         pdfDocument. setDefaultPageSize(PageSize.A4);
@@ -111,13 +112,14 @@ public class FactureImpl implements FactureService {
         float column[] = {100f,col1};
         float colm[]={col2*3};
 
-        String imgpth = "https://www.emploi.cm/sites/emploi.cm/files/styles/medium/public/logo/jas.png?itok=kLWuUerN";
-        ImageData imgdata = ImageDataFactory.create(imgpth);
-        Image img = new Image(imgdata);
+        String imgPath = "C:\\Users\\JAS\\Downloads\\JAS logo1.png";
+        ImageData imgData = ImageDataFactory.create(imgPath);
+        imgData.setWidth(90f);
+        imgData.setHeight(90f);
+        Image img = new Image(imgData);
 
-        String imgpath = "https://www.emploi.cm/sites/emploi.cm/files/styles/medium/public/logo/jas.png?itok=kLWuUerN";
-        ImageData imgdatas = ImageDataFactory.create(imgpath);
-        Image image = new Image(imgdatas);
+        ImageData imgDates = ImageDataFactory.create(imgPath);
+        Image image = new Image(imgDates);
 
         float x = pdfDocument.getDefaultPageSize().getWidth()/2-115;
         float y = pdfDocument.getDefaultPageSize().getHeight()/2-105;
@@ -229,7 +231,6 @@ public class FactureImpl implements FactureService {
         document.add(divider.setBorder(new SolidBorder(Color.GRAY,1)).setMarginBottom(15f));
         document.add(merci);
         document.close();
-        return "edition faite avec succes";
     }
 
     private String generateInvoiceNumber() {

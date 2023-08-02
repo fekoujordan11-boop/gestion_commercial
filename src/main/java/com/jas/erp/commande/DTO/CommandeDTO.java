@@ -24,7 +24,8 @@ public class CommandeDTO {
     private TypeOrder typeOrder;
     private Date deliveryDateDesired;
     private String orderedCategory;
-    private long customer;
-    private long supplier;
+//    private long customer;
+//    private long supplier;
+    private long rolePerson;
     private List<CommandeDetailDTO> commandeDetails = new ArrayList<>();
 }
