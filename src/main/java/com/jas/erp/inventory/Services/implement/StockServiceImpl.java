@@ -20,7 +20,7 @@ public class StockServiceImpl implements StockService {
     private final MagasinRepository magasinRepository;
 
     @Override
-    public Stock addStock(StockDTO stockDTO,int mag_id) {
+    public Stock addStock(int mag_id) {
         Magasin magasin = magasinRepository.findById(mag_id).orElseThrow(()-> new ApiRequestException("ce magasin n'existe pas"));
         Stock stock= new Stock();
         stock.setMagasin(magasin);

@@ -78,8 +78,7 @@ public class RoleImpl implements RoleService {
             }
             default -> throw new IllegalStateException("Unexpected value: " + roleDTO.getRole());
         }
-        PersonalAccount personalAccount = personalService.create(roleDTO.getPersonnalAccount());
-        rp.setPersonalAccount(personalAccount);
+
         return roleRepo.save(rp);
     }
 
@@ -119,7 +118,9 @@ public class RoleImpl implements RoleService {
     public List<RolePerson> listeAllByPerson() {return roleRepo.findAllRole();}
 
     @Override
-    public String printPdf(HttpServletResponse response, Roles roles) throws IOException {
+    public void printPdf(HttpServletResponse response, Roles roles) throws IOException {
+        response.setContentType("application/pdf");
+        response.setHeader("Content-Disposition", "attachment; filename=liste_person.pdf");
         List<RolePerson> role = roleRepo.findAllRole();
         PdfWriter pdfWriter = new PdfWriter(response.getOutputStream());
         PdfDocument pdfDocument = new PdfDocument(pdfWriter);
@@ -220,11 +221,13 @@ public class RoleImpl implements RoleService {
         document.add(new Paragraph("\n"));
         document.add(divider.setBorder(new SolidBorder(Color.GRAY,1)).setMarginBottom(15f));
         document.close();
-        return "edition faite avec succes";
+
     }
 
     @Override
-    public String printCostSupp(HttpServletResponse response, Roles roles, DefaultPerson defaultPerson) throws IOException {
+    public void printCostSupp(HttpServletResponse response, Roles roles, DefaultPerson defaultPerson) throws IOException {
+        response.setContentType("application/pdf");
+        response.setHeader("Content-Disposition", "attachment; filename=liste_cust_supp.pdf");
         List<RolePerson> role = roleRepo.findAllRole();
         PdfWriter pdfWriter = new PdfWriter(response.getOutputStream());
         PdfDocument pdfDocument = new PdfDocument(pdfWriter);
@@ -236,12 +239,14 @@ public class RoleImpl implements RoleService {
         float[] column = {100f,col1};
         float[] colm ={col2*3};
 
-        String imgPath = "https://www.emploi.cm/sites/emploi.cm/files/styles/medium/public/logo/jas.png?itok=kLWuUerN";
+        String imgPath = "C:\\Users\\JAS\\Downloads\\JAS logo1.png";
         ImageData imgData = ImageDataFactory.create(imgPath);
+        imgData.setWidth(90f);
+        imgData.setHeight(90f);
         Image img = new Image(imgData);
 
-        ImageData imgDate = ImageDataFactory.create(imgPath);
-        Image image = new Image(imgDate);
+        ImageData imgDates = ImageDataFactory.create(imgPath);
+        Image image = new Image(imgDates);
 
         float x = pdfDocument.getDefaultPageSize().getWidth()/2-115;
         float y = pdfDocument.getDefaultPageSize().getHeight()/2-105;
@@ -348,11 +353,12 @@ public class RoleImpl implements RoleService {
         document.add(new Paragraph("\n"));
         document.add(divider.setBorder(new SolidBorder(Color.GRAY,1)).setMarginBottom(15f));
         document.close();
-        return "edition faite avec succes";
     }
 
     @Override
-    public String printTiers(HttpServletResponse response, long id) throws IOException {
+    public void printTiers(HttpServletResponse response, long id) throws IOException {
+        response.setContentType("application/pdf");
+        response.setHeader("Content-Disposition", "attachment; filename=liste_Tierce.pdf");
         RolePerson rolePerson = roleRepo.findById(id).orElseThrow(EntityNotFoundException::new);
         PdfWriter pdfWriter = new PdfWriter(response.getOutputStream());
         PdfDocument pdfDocument = new PdfDocument(pdfWriter);
@@ -364,12 +370,14 @@ public class RoleImpl implements RoleService {
         float[] column = {100f,col1};
         float[] colm ={col2*3};
 
-        String imgPath = "https://www.emploi.cm/sites/emploi.cm/files/styles/medium/public/logo/jas.png?itok=kLWuUerN";
+        String imgPath = "C:\\Users\\JAS\\Downloads\\JAS logo1.png";
         ImageData imgData = ImageDataFactory.create(imgPath);
+        imgData.setWidth(90f);
+        imgData.setHeight(90f);
         Image img = new Image(imgData);
 
-        ImageData imgDate = ImageDataFactory.create(imgPath);
-        Image image = new Image(imgDate);
+        ImageData imgDates = ImageDataFactory.create(imgPath);
+        Image image = new Image(imgDates);
 
         float x = pdfDocument.getDefaultPageSize().getWidth()/2-115;
         float y = pdfDocument.getDefaultPageSize().getHeight()/2-1;
@@ -468,7 +476,6 @@ public class RoleImpl implements RoleService {
         document.add(new Paragraph("\n"));
         document.add(divider.setBorder(new SolidBorder(Color.GRAY,1)).setMarginBottom(15f));
         document.close();
-        return "edition faite avec succes";
     }
 
 }

@@ -6,5 +6,5 @@ import com.jas.erp.PersonnalAccount.Repository.PersonalAccountRepo;
 
 public interface PersonalAccountService {
 
-    PersonalAccount create(PersonnalAccountDTO personalDTO);
+    PersonalAccount create(long id);
 }

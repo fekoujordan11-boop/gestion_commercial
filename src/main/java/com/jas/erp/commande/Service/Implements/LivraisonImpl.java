@@ -57,7 +57,7 @@ public class LivraisonImpl implements LivraisonService {
         del.setCommande(ord);
         del.setOrders(String.valueOf(ord.getTypeOrder()));
         del.setReference(generateDeliveryNumber());
-        del.setSupplier(livraisonDTO.getSupplier());
+        del.setSupplier(del.getCommande().getRolePerson().getSupplier().getMoral_person().getRaisonSocial());
         del.setDeliveryDate(livraisonDTO.getDelivery());
 
             List<LivraisonDetails> livraisonDetails = new ArrayList<>();
@@ -89,35 +89,24 @@ public class LivraisonImpl implements LivraisonService {
         del.setCommande(ord);
         del.setOrders(String.valueOf(ord.getTypeOrder()));
         del.setReference(generateDeliveryNumber());
-        del.setSupplier(livraisonDTO.getSupplier());
+        del.setSupplier(del.getCommande().getRolePerson().getSupplier().getMoral_person().getRaisonSocial());
         del.setDeliveryDate(livraisonDTO.getDelivery());
 
         List<LivraisonDetails> livraisonDetails = new ArrayList<>();
-
-        double qti=0,sup=0,rest=0; String prod, ref;
-        for (CommandeDetails comd : ord.getCommandeDetails()){
-            prod = comd.getProductDesignation();
-            ref = comd.getProductReference();
-            qti = comd.getQuantity();
-
+        for (LivraisonDetailsDTO cmd : livraisonDTO.getLivraisonDetails()){
             LivraisonDetails lide = new LivraisonDetails();
-            lide.setProductDesignation(prod);
-            lide.setProductReference(ref);
-            lide.setQuantityOrder(qti);
-            for (LivraisonDetailsDTO cmd : livraisonDTO.getLivraisonDetails()) {
-                System.out.println(cmd.getProd());
-                System.out.println(comd.getProduct().getPro_id());
-                if(cmd.getProd() == comd.getProduct().getPro_id()){
-                    lide.setId(cmd.getId());
-                    Product product = productRepo.findById(cmd.getProd()).orElseThrow(EntityNotFoundException::new);
-                    sup = cmd.getQuantitatively();
-                    rest = qti - sup;
-                    lide.setProduct(product);
+            Product product = productRepo.findById(cmd.getProd()).orElseThrow(EntityNotFoundException::new);
+            lide.setProductDesignation(product.getDesignation());
+            lide.setProductReference(product.getReference());
+            for (CommandeDetails com : ord.getCommandeDetails()){
+                if (cmd.getProd() == com.getProduct().getPro_id()){
+                    lide.setQuantityOrder(com.getQuantity());
                 }
             }
-            lide.setQuantitySupply(sup);
-            lide.setQuantityRemain(rest);
+            lide.setQuantitySupply(cmd.getQuantitatively());
+            lide.setQuantityRemain(lide.getQuantityOrder() - lide.getQuantitySupply());
             lide.setLivraison(del);
+            lide.setProduct(product);
             livraisonDetails.add(lide);
         }
         del.setLivraisonDetails(livraisonDetails);

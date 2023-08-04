@@ -12,10 +12,9 @@ import java.util.List;
 
 public interface CommandeDetailsService {
 
-    CommandeDetails create(CommandeDetailDTO commandeDetailDTO);
+    CommandeDetails create(CommandeDetailDTO commandeDetailDTO,int id);
     CommandeDetails update(CommandeDetailDTO commandeDetailDTO,int id,int ide);
     void delete(int id);
     List<CommandeDetails> findAll();
-    String printPdf(HttpServletResponse response)throws IOException;
 
 }

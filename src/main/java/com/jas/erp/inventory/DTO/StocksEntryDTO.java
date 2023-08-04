@@ -3,8 +3,7 @@ package com.jas.erp.inventory.DTO;
 
 import com.jas.erp.inventory.Enums.StockType;
 import lombok.Data;
-
-import java.sql.Date;
+import java.util.Date;
 
 
 @Data

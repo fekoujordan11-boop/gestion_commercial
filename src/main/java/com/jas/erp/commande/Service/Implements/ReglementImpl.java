@@ -21,19 +21,14 @@ import com.itextpdf.layout.element.Paragraph;
 import com.itextpdf.layout.element.Table;
 import com.itextpdf.layout.property.TextAlignment;
 import com.itextpdf.layout.property.VerticalAlignment;
-
-
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-
-
 import javax.persistence.EntityNotFoundException;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
-
 import static com.jas.erp.PersonnalAccount.Enum.TransactionType.*;
 import static com.jas.erp.commande.Enums.Statut.CONFIRMED;
 import static com.jas.erp.commande.Enums.Statut.PAY;
@@ -86,7 +81,6 @@ public class ReglementImpl implements ReglementService {
             accountCustomer.setTransactionType(NP);
             accountSupplier.setTransactionType(NP);
         }
-
         return reglementRepository.save(pay);
     }
 

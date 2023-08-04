@@ -1,8 +1,5 @@
 package com.jas.erp.commande.Service;
 
-
-
-
 import com.jas.erp.commande.DTO.FactureDTO;
 import com.jas.erp.commande.Models.Facture;
 
@@ -14,8 +11,8 @@ import java.util.Optional;
 public interface FactureService {
 
 
-    Facture create(FactureDTO factureDTO,long custId,long supId);//
+    Facture create(FactureDTO factureDT/*,long custId,long supId*/);//
     List<Facture> findAll();
     Optional<Facture> getInvoice(int id);
-    String printPdf(HttpServletResponse response, int id)throws IOException;
+    void printPdf(HttpServletResponse response, int id)throws IOException;
 }

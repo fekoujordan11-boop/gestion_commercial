@@ -20,7 +20,7 @@ public class CommandeDetailDTO {
     private double discountRates;
     private double discountAmount;
 
-    private int commande;
+    private int command;
     private Long product;
 
 

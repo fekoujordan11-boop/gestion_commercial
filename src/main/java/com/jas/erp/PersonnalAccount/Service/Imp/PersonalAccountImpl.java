@@ -6,10 +6,13 @@ import com.jas.erp.PersonnalAccount.Repository.PersonalAccountRepo;
 import com.jas.erp.PersonnalAccount.Service.PersonalAccountService;
 import com.jas.erp.tierce.DTO.PersonDTO;
 import com.jas.erp.tierce.DTO.RoleDTO;
+import com.jas.erp.tierce.Repository.RoleRepo;
 import com.jas.erp.tierce.model.Person;
+import com.jas.erp.tierce.model.RolePerson;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import javax.persistence.EntityNotFoundException;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 
@@ -18,15 +21,14 @@ import java.util.Date;
 public class PersonalAccountImpl implements PersonalAccountService {
 
     private final PersonalAccountRepo personalRepo;
+    private final RoleRepo roleRepo;
 
     @Override
-    public PersonalAccount create(PersonnalAccountDTO personalDTO) {
+    public PersonalAccount create(long id) {
         PersonalAccount pers = new PersonalAccount();
-        pers.setAccountName(pers.getAccountName());
-        pers.setAccountName(personalDTO.getAccountName());
-        pers.setCreatorName(personalDTO.getCreatorName());
-        pers.setCurrentBalance(personalDTO.getCurrentBalance());
-        pers.setInitialBalance(personalDTO.getInitialBalance());
+        RolePerson rp = roleRepo.findById(id).orElseThrow(EntityNotFoundException::new);
+        pers.setAccountName(rp.getPerson().getName());
+//        pers.setCreatorName(personalDTO.getCreatorName());
         pers.setReference(generateAccountRef());
         return personalRepo.save(pers);
     }

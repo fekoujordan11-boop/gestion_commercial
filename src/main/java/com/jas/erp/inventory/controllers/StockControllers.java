@@ -16,7 +16,7 @@ public class StockControllers {
     private final StockService stockService;
 
     @PostMapping("/add/{mag_id}")
-     public ResponseEntity<Stock> add(@RequestBody StockDTO stockDTO,@PathVariable int mag_id){
-         return new ResponseEntity<>(stockService.addStock(stockDTO,mag_id), HttpStatus.CREATED);
+     public ResponseEntity<Stock> add(@PathVariable int mag_id){
+         return new ResponseEntity<>(stockService.addStock(mag_id), HttpStatus.CREATED);
      }
 }

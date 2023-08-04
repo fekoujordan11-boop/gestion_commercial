@@ -38,21 +38,18 @@ public class RolePersonController {
     }
 
     @GetMapping("/print/{role}")
-    public String printPdf(HttpServletResponse response,@PathVariable Roles role) throws IOException {
-        response.setContentType("application/pdf");
-        return roleService.printPdf(response,role);
+    public void printPdf(HttpServletResponse response,@PathVariable Roles role) throws IOException {
+        roleService.printPdf(response,role);
     }
 
  @GetMapping("/print/{defaultPerson}/{role}")
-    public String printCostSupp(HttpServletResponse response, @PathVariable Roles role, @PathVariable DefaultPerson defaultPerson) throws IOException {
-        response.setContentType("application/pdf");
-        return roleService.printCostSupp(response,role,defaultPerson);
+    public void printCostSupp(HttpServletResponse response, @PathVariable Roles role, @PathVariable DefaultPerson defaultPerson) throws IOException {
+         roleService.printCostSupp(response,role,defaultPerson);
     }
 
     @GetMapping("/prints/{id}")
-    public String printTiers(HttpServletResponse response,@PathVariable long id) throws IOException {
-        response.setContentType("application/pdf");
-        return roleService.printTiers(response,id);
+    public void printTiers(HttpServletResponse response,@PathVariable long id) throws IOException {
+        roleService.printTiers(response,id);
     }
 
 

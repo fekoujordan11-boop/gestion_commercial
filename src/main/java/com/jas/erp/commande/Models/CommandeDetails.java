@@ -34,7 +34,7 @@ public class CommandeDetails {
     private double discountRates;
     private double discountAmount;
 
-    @ManyToOne(fetch=FetchType.LAZY)
+    @ManyToOne
     @JoinColumn(name = "commande_id", referencedColumnName = "id")
     @JsonBackReference
     private Commande commande;

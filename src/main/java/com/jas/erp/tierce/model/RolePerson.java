@@ -1,5 +1,6 @@
 package com.jas.erp.tierce.model;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 import com.jas.erp.PersonnalAccount.Model.PersonalAccount;
 import com.jas.erp.tierce.Enums.Roles;
@@ -38,9 +39,8 @@ public class RolePerson {
     @JoinColumn( name="supplier_id" )
     @JsonManagedReference
     private Supplier supplier;
-    @OneToOne(cascade = CascadeType.ALL)
-    @JoinColumn( name="persAcc_id")
-    @JsonManagedReference
+    @OneToOne(mappedBy = "rolePerson")
+    @JsonBackReference
     private PersonalAccount personalAccount;
 
 }

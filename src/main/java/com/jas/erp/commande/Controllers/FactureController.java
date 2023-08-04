@@ -11,8 +11,6 @@ import org.springframework.data.jpa.domain.Specification;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
-
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.util.Date;
@@ -48,14 +46,13 @@ public class FactureController {
         return factureRepository.findAll(specification);
     }
 
-    @PostMapping("create/{custId}/{supId}")
-    ResponseEntity<Facture> create(@RequestBody FactureDTO factureDTO,@PathVariable long custId,@PathVariable long supId){
-        return new ResponseEntity<>(factureService.create(factureDTO,custId,supId), HttpStatus.CREATED);
+    @PostMapping("create")//{custId}/{supId}
+    ResponseEntity<Facture> create(@RequestBody FactureDTO factureDTO/*,@PathVariable long custId,@PathVariable long supId*/){
+        return new ResponseEntity<>(factureService.create(factureDTO/*,custId,supId*/), HttpStatus.CREATED);
     }
 
     @GetMapping("/print/{id}")
-    public String printPdf(HttpServletResponse response, @PathVariable int id) throws IOException {
-        response.setContentType("application/pdf");
-        return factureService.printPdf(response, id);
+    public void printPdf(HttpServletResponse response, @PathVariable int id) throws IOException {
+        factureService.printPdf(response, id);
     }
 }
