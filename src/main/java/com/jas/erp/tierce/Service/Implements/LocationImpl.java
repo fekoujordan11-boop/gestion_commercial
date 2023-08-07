@@ -18,8 +18,14 @@ public class LocationImpl implements LocationService {
     private final LocationRepo locationRepo;
     private final PersonRepo personrepo;
     @Override
-    public Location create(LocationDTO locationDTO) {
+    public Location create(LocationDTO locationDTO, long piers_id) {
         Location lo = new Location();
+        return getLocation(locationDTO, piers_id, lo);
+    }
+
+    private Location getLocation(LocationDTO locationDTO, long piers_id, Location lo) {
+        Person per = personrepo.findById(piers_id).orElseThrow(EntityNotFoundException::new);
+        lo.setUser_id(per);
         lo.setAddress(locationDTO.getAddress());
         lo.setCity(locationDTO.getCity());
         lo.setCountry(locationDTO.getCountry());
@@ -27,8 +33,12 @@ public class LocationImpl implements LocationService {
         lo.setPostalCode(locationDTO.getPostcode());
         lo.setGeographicalArea(locationDTO.getGeographicalArea());
         lo.setStatuts(locationDTO.getStatuts());
-        Person per = personrepo.findById(locationDTO.getUser_id()).orElseThrow(EntityNotFoundException::new);
-        lo.setUser_id(per);
         return locationRepo.save(lo);
+    }
+
+    @Override
+    public Location update(LocationDTO locationDTO, long id, long piers_id) {
+        Location lo = locationRepo.findById(id).orElseThrow(EntityNotFoundException::new);
+        return getLocation(locationDTO, piers_id, lo);
     }
 }

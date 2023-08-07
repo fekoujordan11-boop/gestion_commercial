@@ -5,5 +5,7 @@ import com.jas.erp.tierce.model.Location;
 
 public interface LocationService {
 
-    Location create(LocationDTO locationDTO);
+    Location create(LocationDTO locationDTO, long piers_id);
+      Location update(LocationDTO locationDTO, long id,long piers_id);
+
 }
