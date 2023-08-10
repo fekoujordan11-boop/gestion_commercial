@@ -38,20 +38,20 @@ public class PersonImpl implements PersonService {
         pers.setPrenoms(personDTO.getPrenoms());
         pers.setStatuts(personDTO.getStatuts());
 
-        List<Location> adress = new ArrayList<>();
-        for (LocationDTO loc : personDTO.getAres()){
-            Location lo = new Location();
-            lo.setAddress(loc.getAddress());
-            lo.setCity(loc.getCity());
-            lo.setCountry(loc.getCountry());
-            lo.setPhoneIndicator(loc.getPhoneIndicator());
-            lo.setPostalCode(loc.getPostcode());
-            lo.setGeographicalArea(loc.getGeographicalArea());
-            lo.setStatuts(loc.getStatuts());
-            lo.setUser_id(pers);
-            adress.add(lo);
-        }
-        pers.setAdres(adress);
+//        List<Location> adress = new ArrayList<>();
+//        for (LocationDTO loc : personDTO.getAres()){
+//            Location lo = new Location();
+//            lo.setAddress(loc.getAddress());
+//            lo.setCity(loc.getCity());
+//            lo.setCountry(loc.getCountry());
+//            lo.setPhoneIndicator(loc.getPhoneIndicator());
+//            lo.setPostalCode(loc.getPostcode());
+//            lo.setGeographicalArea(loc.getGeographicalArea());
+//            lo.setStatuts(loc.getStatuts());
+//            lo.setUser_id(pers);
+//            adress.add(lo);
+//        }
+//        pers.setAdres(adress);
         return personrepo.save(pers);
     }
 
@@ -74,21 +74,21 @@ public class PersonImpl implements PersonService {
         pers.setPrenoms(personDTO.getPrenoms());
         pers.setStatuts(personDTO.getStatuts());
 
-        List<Location> adress = new ArrayList<>();
-        for (LocationDTO loc : personDTO.getAres()){
-            Location lo = new Location();
-            lo.setId(loc.getId());
-            lo.setAddress(loc.getAddress());
-            lo.setCity(loc.getCity());
-            lo.setCountry(loc.getCountry());
-            lo.setPhoneIndicator(loc.getPhoneIndicator());
-            lo.setPostalCode(loc.getPostcode());
-            lo.setGeographicalArea(loc.getGeographicalArea());
-            lo.setStatuts(loc.getStatuts());
-            lo.setUser_id(pers);
-            adress.add(lo);
-        }
-        pers.setAdres(adress);
+//        List<Location> adress = new ArrayList<>();
+//        for (LocationDTO loc : personDTO.getAres()){
+//            Location lo = new Location();
+//            lo.setId(loc.getId());
+//            lo.setAddress(loc.getAddress());
+//            lo.setCity(loc.getCity());
+//            lo.setCountry(loc.getCountry());
+//            lo.setPhoneIndicator(loc.getPhoneIndicator());
+//            lo.setPostalCode(loc.getPostcode());
+//            lo.setGeographicalArea(loc.getGeographicalArea());
+//            lo.setStatuts(loc.getStatuts());
+//            lo.setUser_id(pers);
+//            adress.add(lo);
+//        }
+//        pers.setAdres(adress);
 
         return personrepo.save(pers);
     }
