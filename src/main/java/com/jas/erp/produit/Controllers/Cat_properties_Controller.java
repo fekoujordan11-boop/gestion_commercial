@@ -13,7 +13,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("prop")
+@RequestMapping("/kyria")
 @AllArgsConstructor
 
 
@@ -21,13 +21,13 @@ public class Cat_properties_Controller {
     private final Cat_properties_Service cat_properties_service;
     private final CatPropertieRepo catPropertieRepo;
 
-    @PostMapping("create")
+    @PostMapping("/prop/create")
     public ResponseEntity<Cat_properties> createPro(@RequestBody CatPropertiesDTO catPropertiesDTO){
         return new ResponseEntity<>(cat_properties_service.createProp(catPropertiesDTO), HttpStatus.CREATED);
     }
 
 
-    @GetMapping(value = "/{cid}/properties")
+    @GetMapping(value = "/prop/{cid}/properties")
     public ResponseEntity<List<CatPropertiesDTO>> getPropertyMap(@PathVariable("cid") String cid) {
         return new ResponseEntity<>(cat_properties_service.findAllPropertiesByCatId(cid), HttpStatus.OK);
     }

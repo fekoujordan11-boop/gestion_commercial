@@ -13,14 +13,14 @@ import java.util.List;
 import java.util.Optional;
 
 @RestController
-@RequestMapping("/category")
+@RequestMapping("/kyria")
 @AllArgsConstructor
 public class CategorieController {
     private final CategorieService categorieService;
 
     private final CategoriesRepo categorieRepo;
 
-    @PostMapping("/create")
+    @PostMapping("/cat/create")
     public ResponseEntity<Category> createCat(@RequestBody CategorieDTO categorieDTO){
         return new ResponseEntity<>(categorieService.createCat(categorieDTO), HttpStatus.CREATED);
     }
@@ -30,17 +30,17 @@ public class CategorieController {
         return categorieService.getCat(id);
     }
 
-    @GetMapping("/all")
+    @GetMapping("/cat/all")
     public List<Category> getCat(){
         return categorieService.AllCat();
     }
 
-    @PutMapping("/update")
+    @PutMapping("/cat/update")
     public ResponseEntity<Category> updateCat(@RequestBody CategorieDTO categorieDTO){
         return new ResponseEntity<>(categorieService.Update(categorieDTO), HttpStatus.CREATED);
     }
 
-    @DeleteMapping("/del/{id}")
+    @DeleteMapping("/cat/del/{id}")
     public void delete(@PathVariable Long cat_id){
         categorieService.delete(cat_id);
     }
