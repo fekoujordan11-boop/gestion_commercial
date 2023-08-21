@@ -10,22 +10,22 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("/cust")
+@RequestMapping("/kyria")
 @AllArgsConstructor
 public class CustomerController {
 
     private  final CustomerService customerService;
     private final MoralPersonService moralPersonService;
 
-    @DeleteMapping("{id}")
+    @DeleteMapping("customer/{id}")
     public void delete(@PathVariable long id){customerService.delete(id);}
 
-    @PostMapping("/create")
+    @PostMapping("customer/create")
     public ResponseEntity<Customer> create(@RequestBody CustomerDTO customerDTO){
         return new ResponseEntity<>(customerService.create(customerDTO),HttpStatus.CREATED);
     }
 
-    @PutMapping("/update")
+    @PutMapping("customer/update")
     public ResponseEntity<Customer> update(@RequestBody CustomerDTO customerDTO){
         return new ResponseEntity<>(customerService.update(customerDTO), HttpStatus.CREATED);
     }

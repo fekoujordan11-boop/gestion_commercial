@@ -15,7 +15,7 @@ import java.util.List;
 
 
 @RestController
-@RequestMapping("/delivery")
+@RequestMapping("/kyria")
 public class LivraisonController {
     private final LivraisonService livraisonService;
 
@@ -23,24 +23,24 @@ public class LivraisonController {
         this.livraisonService = livraisonService;
     }
 
-    @GetMapping
+    @GetMapping("delivery/list")
     public List<Livraison> findAll(){return livraisonService.findAll();}
 
-    @DeleteMapping("/list/{id}")
+    @DeleteMapping("delivery/list/{id}")
     public void delete(@PathVariable int id){
         livraisonService.delete(id);}
 
-    @PostMapping("/create")
+    @PostMapping("delivery/create")
     public ResponseEntity<Livraison> create(@RequestBody LivraisonDTO livraisonDTO){
         return  new ResponseEntity<>(livraisonService.create(livraisonDTO), HttpStatus.CREATED);
     }
 
-    @PutMapping(("/update"))
+    @PutMapping(("delivery/update"))
     public ResponseEntity<Livraison> update(@RequestBody LivraisonDTO livraisonDTO){
         return  new ResponseEntity<>(livraisonService.update(livraisonDTO), HttpStatus.CREATED);
     }
 
-    @GetMapping("/print/{id}")
+    @GetMapping("delivery/print/{id}")
     public String printPdf(HttpServletResponse response,@PathVariable int id) throws IOException {
         response.setContentType("application/pdf");
         return livraisonService.printPdf(response,id);

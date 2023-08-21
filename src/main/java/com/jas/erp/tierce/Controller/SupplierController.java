@@ -9,18 +9,18 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("/supplier")
+@RequestMapping("/kyria")
 @AllArgsConstructor
 public class SupplierController {
 
     private final SupplierService supplierService;
 
-    @PostMapping("/create")
+    @PostMapping("supplier/create")
     public ResponseEntity<Supplier> create(@RequestBody SupplierDTO supplierDTO){
         return new ResponseEntity<>(supplierService.create(supplierDTO), HttpStatus.CREATED);
     }
 
-    @PutMapping("/update")
+    @PutMapping("supplier/update")
     public ResponseEntity<Supplier> update(@RequestBody SupplierDTO supplierDTO){
         return new ResponseEntity<>(supplierService.update(supplierDTO), HttpStatus.CREATED);
     }

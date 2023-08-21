@@ -15,7 +15,7 @@ import java.io.IOException;
 import java.util.List;
 
 @RestController
-@RequestMapping("/store/level")
+@RequestMapping("/kyria")
 public class StoreLevelController {
     private final StoreLevelRepository storeLevelRepository;
     private final StoreLevelService storeLevelService;
@@ -25,28 +25,28 @@ public class StoreLevelController {
         this.storeLevelService = storeLevelService;
     }
 
-    @GetMapping
+    @GetMapping("level/list")
     public List<StoreLevel> getAllLevel(){return storeLevelRepository.findAll();}
 
-    @GetMapping("{id}")
+    @GetMapping("level/{id}")
     public ResponseEntity<StoreLevel> getLevelById(@PathVariable int id){
         StoreLevel level = storeLevelRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("la magasin n'existe pas pour l'id:" +id));
         return ResponseEntity.ok(level);
     }
 
-    @PostMapping("/create/col/{id}")
+    @PostMapping("level/create/col/{id}")
     public ResponseEntity<StoreLevel> createStoreLvl(@RequestBody StoreLevelDTO storeLevelDTO, @PathVariable int id){
         return new ResponseEntity<>(storeLevelService.createStoreLvl(storeLevelDTO,id), HttpStatus.CREATED);
     }
 
-    @PutMapping("/update/level/{levId}/col/{colId}")
+    @PutMapping("level/update/level/{levId}/col/{colId}")
     public ResponseEntity<StoreLevel> updateStoreLvl(@RequestBody StoreLevelDTO storeLevelDTO, @PathVariable int levId, @PathVariable int colId){
         return new ResponseEntity<>(storeLevelService.updateStoreLvl(storeLevelDTO,levId,colId), HttpStatus.CREATED);
     }
 
-    @DeleteMapping("{id}")
+    @DeleteMapping("level/{id}")
     public void deleteStoreLvl(@PathVariable("id") int id){storeLevelService.deleteStoreLvl(id);}
 
-    @GetMapping("/print")
+    @GetMapping("level/print")
     public String printPdf(HttpServletResponse response) throws IOException {response.setContentType("application/pdf");return storeLevelService.printPdf(response);}
 }

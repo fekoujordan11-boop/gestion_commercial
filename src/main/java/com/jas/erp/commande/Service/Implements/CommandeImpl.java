@@ -33,8 +33,6 @@ import com.jas.erp.tierce.model.Location;
 import com.jas.erp.tierce.model.RolePerson;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-
-
 import javax.persistence.EntityNotFoundException;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;

@@ -12,19 +12,19 @@ import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.util.Date;
 
-@RequestMapping("/inventory")
+@RequestMapping("/kyria")
 @RestController
 @AllArgsConstructor
 public class StockInventoryControllers {
 
     private final StockInventoryService stiService;
 
-    @PostMapping("/add/{prodId}")
+    @PostMapping("inventory/add/{prodId}")
     public ResponseEntity<StockInventory> addInventory(StockInventoryDTO stockInventoryDTO, @PathVariable  long prodId){
         return new ResponseEntity<>(stiService.addInventory(stockInventoryDTO,prodId), HttpStatus.CREATED);
     }
 
-    @GetMapping("/print/{prodId}")
+    @GetMapping("inventory/print/{prodId}")
     public String printPdf(HttpServletResponse response, @PathVariable long prodId, @RequestParam("startDate") @DateTimeFormat(pattern="yyyy-MM-dd") Date startDate, @RequestParam("endDate") @DateTimeFormat(pattern="yyyy-MM-dd") Date endDate) throws IOException {
         response.setContentType("application/pdf");
         return stiService.printPdf(response, prodId,startDate,endDate);

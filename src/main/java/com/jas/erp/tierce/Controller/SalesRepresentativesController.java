@@ -11,22 +11,22 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/sales")
+@RequestMapping("/kyria")
 @AllArgsConstructor
 public class SalesRepresentativesController {
     private  final SalesRepresentativesService salesservice;
 
-    @DeleteMapping("{id}")
+    @DeleteMapping("sales/{id}")
     public void delete(long id) {salesservice.delete(id);}
     @GetMapping
     public List<SalesRepresentatives> liste() {return salesservice.liste();}
 
-    @PostMapping("/create")
+    @PostMapping("sales/create")
     public ResponseEntity<SalesRepresentatives> create(@RequestBody SalesRepresentativesDTO salesRepresentativesDTO){
         return new ResponseEntity<>(salesservice.create(salesRepresentativesDTO), HttpStatus.CREATED);
     }
 
-    @PutMapping("/update")
+    @PutMapping("sales/update")
      public ResponseEntity<SalesRepresentatives> update(@RequestBody SalesRepresentativesDTO salesRepresentativesDTO){
         return new ResponseEntity<>(salesservice.update(salesRepresentativesDTO), HttpStatus.CREATED);
     }

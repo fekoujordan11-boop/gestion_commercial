@@ -10,17 +10,17 @@ import org.springframework.web.bind.annotation.*;
 
 @AllArgsConstructor
 @RestController
-@RequestMapping("/loca")
+@RequestMapping("/kyria")
 public class LocationController {
 
     private final LocationService locService;
 
-    @PostMapping("/add/{piers_id}")
+    @PostMapping("location/add/{piers_id}")
     public ResponseEntity<Location> add(@RequestBody LocationDTO locationDTO, @PathVariable long piers_id){
         return new ResponseEntity<>(locService.create(locationDTO,piers_id), HttpStatus.CREATED);
     }
 
-     @PutMapping("/up/{id}/{piers_id}")
+     @PutMapping("location/up/{id}/{piers_id}")
     public ResponseEntity<Location> update(@RequestBody LocationDTO locationDTO, @PathVariable long id, @PathVariable long piers_id){
         return new ResponseEntity<>(locService.update(locationDTO, id,piers_id), HttpStatus.CREATED);
     }

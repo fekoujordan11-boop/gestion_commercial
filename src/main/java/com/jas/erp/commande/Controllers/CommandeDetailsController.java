@@ -19,20 +19,20 @@ import java.util.List;
 
 @AllArgsConstructor
 @RestController
-@RequestMapping("/Odetails")
+@RequestMapping("/kyria")
 public class CommandeDetailsController {
 
     private final CommandeDetailsService commandeDetailsService;
     private final CommandeDetailsRepository commandeDetailsRepository;
 
-    @GetMapping
+    @GetMapping("ODetails/list")
     public List<CommandeDetails> findAll(){return commandeDetailsService.findAll();}
 
-    @DeleteMapping("/delete/{id}")
+    @DeleteMapping("ODetails/delete/{id}")
     public void delete(@PathVariable int id){
         commandeDetailsService.delete(id);}
 
-    @GetMapping("/search")
+    @GetMapping("ODetails/search")
     public List<CommandeDetails> search(
             @RequestParam(value = "reference", required = false) String reference,
             @RequestParam(value = "productName", required = false) String productDesignation) {
@@ -42,12 +42,12 @@ public class CommandeDetailsController {
         return commandeDetailsRepository.findAll(specification);
     }
 
-    @PostMapping("create/{id}")
+    @PostMapping("ODetails/create/{id}")
     ResponseEntity<CommandeDetails> create(@RequestBody CommandeDetailDTO commandeDetailDTO,@PathVariable int id){
         return new ResponseEntity<>(commandeDetailsService.create(commandeDetailDTO,id), HttpStatus.CREATED);
     }
 
-    @PutMapping("update/{id}/{ide}")
+    @PutMapping("ODetails/update/{id}/{ide}")
     ResponseEntity<CommandeDetails> update(@RequestBody CommandeDetailDTO commandeDetailDTO,@PathVariable int id ,@PathVariable  int ide){
         return new ResponseEntity<>(commandeDetailsService.update(commandeDetailDTO,id,ide), HttpStatus.CREATED);
     }

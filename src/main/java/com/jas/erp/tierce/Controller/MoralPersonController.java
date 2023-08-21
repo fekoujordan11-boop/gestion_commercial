@@ -10,23 +10,23 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/moper")
+@RequestMapping("/kyria")
 @AllArgsConstructor
 public class MoralPersonController {
 
     private final MoralPersonService moralPersonService;
 
-    @DeleteMapping("{id}")
+    @DeleteMapping("moral/{id}")
     public void delete(@PathVariable long id){moralPersonService.delete(id);}
-    @GetMapping
+    @GetMapping("moral/list")
     public List<MoralPerson> liste(){return moralPersonService.liste();}
 
-    @PostMapping("/create")
+    @PostMapping("moral/create")
     public ResponseEntity<MoralPerson> create(@RequestBody MoralPersonDTO moralPersonDTO){
         return new ResponseEntity<>(moralPersonService.create(moralPersonDTO), HttpStatus.CREATED);
     }
 
-    @PutMapping("/update")
+    @PutMapping("moral/update")
      public ResponseEntity<MoralPerson> update(@RequestBody MoralPersonDTO moralPersonDTO){
         return new ResponseEntity<>(moralPersonService.update(moralPersonDTO), HttpStatus.CREATED);
     }

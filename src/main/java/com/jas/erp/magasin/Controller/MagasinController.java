@@ -16,7 +16,7 @@ import java.io.IOException;
 import java.util.List;
 
 @RestController
-@RequestMapping("/store/magasin")
+@RequestMapping("/kyria")
 public class MagasinController {
 
     private final MagasinRepository magasinRepository;
@@ -27,36 +27,36 @@ public class MagasinController {
         this.magasinService = magasinService;
     }
 
-    @GetMapping
+    @GetMapping("magasin/list")
     public List<Magasin> getAllMagasin(){return magasinRepository.findAll();}
 
-    @GetMapping("{id}")
+    @GetMapping("magasin/{id}")
     public ResponseEntity<Magasin> getMagasinById(@PathVariable int id){
         Magasin mag = magasinRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("la magasin n'existe pas pour l'id:" +id));
     return ResponseEntity.ok(mag);
     }
 
-    @PostMapping("/create/person/{id}")
+    @PostMapping("magasin/create/person/{id}")
     public ResponseEntity<Magasin> createMagasin(@RequestBody MagasinDTO magasinDTO, @PathVariable long id){
         return new ResponseEntity<>(magasinService.createMagasin(magasinDTO,id), HttpStatus.CREATED);
     }
 
-    @PutMapping("/update/mag/{id}/person/{perId}")
+    @PutMapping("magasin/update/mag/{id}/person/{perId}")
     public ResponseEntity<Magasin> updateMagasin(@RequestBody MagasinDTO magasinDTO, @PathVariable int id, @PathVariable long perId){
         return new ResponseEntity<>(magasinService.updateMagasin(magasinDTO,id,perId), HttpStatus.CREATED);
     }
 
-    @DeleteMapping("{id}")
+    @DeleteMapping("magasin/{id}")
     public void deleteMagasin(@PathVariable("id") int id){magasinService.deleteMagasin(id);}
 
-    @GetMapping("/search")
+    @GetMapping("magasin/search")
     public List<Magasin> searchMagasin(@RequestParam(value = "location", required = false) String location,
                                        @RequestParam(value = "manager", required = false) String manager) {
         Specification<Magasin> specification = Specification.where(MagasinSpec.hasLocation(location).or(MagasinSpec.hasManager(manager)));
         return magasinRepository.findAll(specification);
     }
 
-    @GetMapping("/print")
+    @GetMapping("magasin/print")
     public String printPdf(HttpServletResponse response) throws IOException {
         response.setContentType("application/pdf");
         return magasinService.printPdf(response,magasinRepository.findAll());

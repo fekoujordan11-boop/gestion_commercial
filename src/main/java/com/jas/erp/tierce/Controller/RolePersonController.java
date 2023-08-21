@@ -20,34 +20,34 @@ import java.io.IOException;
 import java.util.List;
 
 @RestController
-@RequestMapping("/role")
+@RequestMapping("/kyria")
 @AllArgsConstructor
 public class RolePersonController {
 
     private final RoleService roleService;
 
-    @GetMapping("/person/{roles}")
+    @GetMapping("role/person/{roles}")
     public List<Object> listePerson(@PathVariable Roles roles){return roleService.listePerson(roles);}
 
-    @GetMapping("/person")
+    @GetMapping("role/person")
     public List<RolePerson> listeAllByPerson(){return roleService.listeAllByPerson();}
 
-    @PostMapping("/create")
+    @PostMapping("role/create")
     public ResponseEntity<RolePerson> create(@RequestBody RoleDTO roleDTO){
         return new ResponseEntity<>(roleService.create(roleDTO), HttpStatus.CREATED);
     }
 
-    @GetMapping("/print/{role}")
+    @GetMapping("role/print/{role}")
     public void printPdf(HttpServletResponse response,@PathVariable Roles role) throws IOException {
         roleService.printPdf(response,role);
     }
 
- @GetMapping("/print/{defaultPerson}/{role}")
+ @GetMapping("role/print/{defaultPerson}/{role}")
     public void printCostSupp(HttpServletResponse response, @PathVariable Roles role, @PathVariable DefaultPerson defaultPerson) throws IOException {
          roleService.printCostSupp(response,role,defaultPerson);
     }
 
-    @GetMapping("/prints/{id}")
+    @GetMapping("role/prints/{id}")
     public void printTiers(HttpServletResponse response,@PathVariable long id) throws IOException {
         roleService.printTiers(response,id);
     }

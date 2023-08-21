@@ -16,35 +16,35 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/store/stcol")
+@RequestMapping("/kyria")
 @AllArgsConstructor
 public class StoreColumnController {
     private final StoreColumnRepository storeColumnRepository;
     private final StoreColumnService storeColumnService;
 
-    @GetMapping
+    @GetMapping("stCol/list")
     public List<StoreColumn> getAllStoreCol(){return storeColumnRepository.findAll();}
 
-    @GetMapping("{id}")
+    @GetMapping("stCol/{id}")
     public ResponseEntity<StoreColumn> getStoreColById(@PathVariable int id){
         StoreColumn stcol = storeColumnRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("la section n'existe pas pour l'id:" +id));
         return ResponseEntity.ok(stcol);
     }
 
-    @PostMapping("/create/sec/{id}")
+    @PostMapping("stCol/create/sec/{id}")
     public ResponseEntity<StoreColumn> createsCol(@RequestBody StoreColumnDTO storeColumnDTO, @PathVariable int id){
         return new ResponseEntity<>(storeColumnService.createsCol(storeColumnDTO,id), HttpStatus.CREATED);
     }
 
-    @PutMapping("/update/col/{colId}/sec/{secId}")
+    @PutMapping("stCol/update/col/{colId}/sec/{secId}")
     public ResponseEntity<StoreColumn> updatesCol(@RequestBody StoreColumnDTO storeColumnDTO, @PathVariable int colId, @PathVariable int secId){
         return new ResponseEntity<>(storeColumnService.updatesCol(storeColumnDTO,colId,secId), HttpStatus.CREATED);
     }
 
-    @DeleteMapping("{id}")
+    @DeleteMapping("stCol/{id}")
     public void deletesCol(@PathVariable("id") int id){storeColumnService.deletesCol(id);}
 
-    @GetMapping("/search")
+    @GetMapping("stCol/search")
     public List<StoreColumn> searchSection(@RequestParam(value = "description", required = false) String col_description) {
         Specification<StoreColumn> specification = Specification.where(StoreColumnSpec.hasDescription(col_description));
         return storeColumnRepository.findAll(specification);
