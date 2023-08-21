@@ -6,7 +6,7 @@ import lombok.Data;
 public class StoreColumnDTO {
 
     private int id;
-    private int code;
+    private String code;
     private String description;
 
     private int section;

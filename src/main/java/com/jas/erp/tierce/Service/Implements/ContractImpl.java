@@ -20,27 +20,26 @@ public class ContractImpl implements Contractservice {
     private final EmployeeRepo employeeRepo;
 
     @Override
-    public Contract create(ContractDTO contractDTO) {
+    public Contract create(ContractDTO contractDTO, long emId) {
         Contract con = new Contract();
         con.setAmount(contractDTO.getAmount());
         con.setStartDate(contractDTO.getStartDate());
         con.setEndDate(contractDTO.getEndDate());
         con.setReference(generateContractRef());
         con.setContractType(contractDTO.getContractType());
-        Employee employee = employeeRepo.findById(contractDTO.getEmp_id()).orElseThrow(EntityNotFoundException::new);
+        Employee employee = employeeRepo.findById(emId).orElseThrow(EntityNotFoundException::new);
         con.setEmployee_id(employee);
         return contractRepo.save(con);
     }
 
     @Override
-    public Contract update(ContractDTO contractDTO) {
-        Contract con = new Contract();
-        con.setId(contractDTO.getId());
+    public Contract update(ContractDTO contractDTO, long id,long emId) {
+        Contract con = contractRepo.findById(id).orElseThrow(EntityNotFoundException::new);
         con.setAmount(contractDTO.getAmount());
         con.setStartDate(contractDTO.getStartDate());
         con.setEndDate(contractDTO.getEndDate());
         con.setReference(generateContractRef());
-        Employee employee = employeeRepo.findById(contractDTO.getEmp_id()).orElseThrow(EntityNotFoundException::new);
+        Employee employee = employeeRepo.findById(emId).orElseThrow(EntityNotFoundException::new);
         con.setEmployee_id(employee);
         return contractRepo.save(con);
     }

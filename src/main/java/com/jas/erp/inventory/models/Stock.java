@@ -20,8 +20,8 @@ public class Stock {
     private Long STK_id;
 //    @Enumerated(value = EnumType.STRING)
 //    private StockType type;
-    @OneToOne(mappedBy = "stock")
-    private Magasin magasin;
+//    @OneToOne(mappedBy = "stock")
+//    private Magasin magasin;
 //    private int alert;
 //    private double maximumThreshold;
 //    private double minimumThreshold;

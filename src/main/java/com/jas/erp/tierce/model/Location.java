@@ -30,5 +30,5 @@ public class Location {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "person_id",referencedColumnName = "id")
     @JsonBackReference
-    private Person user_id;
+    private Person userId;
 }

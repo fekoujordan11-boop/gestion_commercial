@@ -16,8 +16,8 @@ public class StockEntryControllers {
 
     private final StocksEntryService steService;
 
-    @PostMapping("/add/{prodId}/{stkId}")
-    public ResponseEntity<StocksEntry> addStock(@RequestBody StocksEntryDTO stocksEntryDTO,@PathVariable long prodId,@PathVariable long stkId){
-        return new ResponseEntity<>(steService.addStock(stocksEntryDTO,prodId,stkId), HttpStatus.CREATED);
+    @PostMapping("/add/mag/{magId}/prod/{prodId}")
+    public ResponseEntity<StocksEntry> addStock(@RequestBody StocksEntryDTO stocksEntryDTO,@PathVariable int magId,@PathVariable long prodId){
+        return new ResponseEntity<>(steService.addStock(stocksEntryDTO,magId,prodId), HttpStatus.CREATED);
     }
 }

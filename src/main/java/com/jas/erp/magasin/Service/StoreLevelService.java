@@ -10,8 +10,8 @@ import java.io.IOException;
 
 public interface StoreLevelService {
 
-    StoreLevel createStoreLvl(StoreLevelDTO storeLevelDTO);
-    StoreLevel updateStoreLvl(StoreLevelDTO storeLevelDTO);
+    StoreLevel createStoreLvl(StoreLevelDTO storeLevelDTO, int id);
+    StoreLevel updateStoreLvl(StoreLevelDTO storeLevelDTO, int levId, int colId);
     void deleteStoreLvl(int id);
     String printPdf(HttpServletResponse response)throws IOException;
 }

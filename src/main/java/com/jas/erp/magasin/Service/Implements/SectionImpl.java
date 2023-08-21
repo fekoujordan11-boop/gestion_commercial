@@ -18,6 +18,9 @@ import com.itextpdf.layout.element.Paragraph;
 import com.itextpdf.layout.element.Table;
 import com.itextpdf.layout.property.TextAlignment;
 import com.itextpdf.layout.property.VerticalAlignment;
+import com.jas.erp.tierce.Repository.RoleRepo;
+import com.jas.erp.tierce.model.RolePerson;
+import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import javax.persistence.EntityNotFoundException;
@@ -28,43 +31,37 @@ import java.util.Date;
 import java.util.List;
 
 @Service
+@AllArgsConstructor
 public class SectionImpl implements SectionService {
 
     private final SectionRepository sectionRepository;
     private final MagasinRepository magasinRepository;
+    private final RoleRepo roleRepo;
 
-    public SectionImpl(SectionRepository sectionRepository, MagasinRepository magasinRepository) {
-        this.sectionRepository = sectionRepository;
-        this.magasinRepository = magasinRepository;
-    }
 
     @Override
-    public Section createSection(SectionDTO sectionDTO) {
+    public Section createSection(SectionDTO sectionDTO, int magId ,long id) {
         Section sec = new Section();
-
-        sec.setCodec(generateId(sectionDTO.getDescription()));
-        sec.setManager(sectionDTO.getManager());
-        sec.setDescription(sectionDTO.getDescription());
-
-        Magasin mag = magasinRepository.findById(sectionDTO.getMagasin()).orElseThrow(EntityNotFoundException::new);
+        Magasin mag = magasinRepository.findById(magId).orElseThrow(EntityNotFoundException::new);
         sec.setMagasin(mag);
-
+        RolePerson rp = roleRepo.findById(id).orElseThrow(EntityNotFoundException::new);
+        sec.setRolePerson(rp);
+        sec.setCodec(generateId());
+        sec.setManager(rp.getPerson().getName());
+        sec.setDescription(sectionDTO.getDescription());
         sectionRepository.save(sec);
         return sec;
     }
 
     @Override
-    public Section updateSection(SectionDTO sectionDTO) {
-        Section sec = new Section();
-
-        sec.setId(sectionDTO.getId());
-        sec.setCodec(generateId(sectionDTO.getDescription()));
-        sec.setManager(sectionDTO.getManager());
-        sec.setDescription(sectionDTO.getDescription());
-
-        Magasin mag = magasinRepository.findById(sectionDTO.getMagasin()).orElseThrow(EntityNotFoundException::new);
+    public Section updateSection(SectionDTO sectionDTO, int id, int magId, long perId) {
+        Section sec = sectionRepository.findById(id).orElseThrow(EntityNotFoundException::new);
+        Magasin mag = magasinRepository.findById(magId).orElseThrow(EntityNotFoundException::new);
         sec.setMagasin(mag);
-
+        RolePerson rp = roleRepo.findById(perId).orElseThrow(EntityNotFoundException::new);
+        sec.setRolePerson(rp);
+        sec.setManager(rp.getPerson().getName());
+        sec.setDescription(sectionDTO.getDescription());
         sectionRepository.save(sec);
         return sec;
     }
@@ -126,7 +123,7 @@ public class SectionImpl implements SectionService {
         return "edition faite avec succes";
     }
 
-    public String generateId(String nom){
+    public String generateId(){
         int lastID;
         if (sectionRepository.lastId() == null){
             lastID = 1;
@@ -134,6 +131,6 @@ public class SectionImpl implements SectionService {
             lastID = sectionRepository.lastId() + 1;
         }
         String reference = String.format("%05d", lastID);
-        return nom+"-"+reference;
+        return "SEC-"+reference;
     }
 }

@@ -22,75 +22,28 @@ public class PersonImpl implements PersonService {
 
     @Override
     public Person create(PersonDTO personDTO) {
-        Person pers = new Person();
-        pers.setBankAccountNumber(personDTO.getBankAccountNumber());
-        pers.setBankName(personDTO.getBankName());
-        pers.setCon_email(personDTO.getCon_email());
-        pers.setCon_fixedPhoneNumber(personDTO.getCon_fixedPhoneNumber());
-        pers.setCon_mobilePhoneNumber(personDTO.getCon_mobilePhoneNumber());
-        pers.setCon_mobilePhoneNumber2(personDTO.getCon_mobilePhoneNumber2());
-        pers.setProfessionnalEmail(personDTO.getProfessionalEmail());
-        pers.setDescription(personDTO.getDescription());
-        pers.setGender(personDTO.getGender());
-        pers.setId_CardDelivranceDate(personDTO.getId_cardDeliveranceDate());
-        pers.setIdCardDumber(personDTO.getIdCardDumber());
-        pers.setName(personDTO.getName());
-        pers.setPrenoms(personDTO.getPrenoms());
-        pers.setStatuts(personDTO.getStatuts());
-
-//        List<Location> adress = new ArrayList<>();
-//        for (LocationDTO loc : personDTO.getAres()){
-//            Location lo = new Location();
-//            lo.setAddress(loc.getAddress());
-//            lo.setCity(loc.getCity());
-//            lo.setCountry(loc.getCountry());
-//            lo.setPhoneIndicator(loc.getPhoneIndicator());
-//            lo.setPostalCode(loc.getPostcode());
-//            lo.setGeographicalArea(loc.getGeographicalArea());
-//            lo.setStatuts(loc.getStatuts());
-//            lo.setUser_id(pers);
-//            adress.add(lo);
-//        }
-//        pers.setAdres(adress);
-        return personrepo.save(pers);
+        Person piers = new Person();
+        return getPerson(personDTO, piers);
     }
 
     @Override
     public Person update(PersonDTO personDTO) {
-        Person pers = new Person();
-        pers.setId(personDTO.getId());
-        pers.setBankAccountNumber(personDTO.getBankAccountNumber());
-        pers.setBankName(personDTO.getBankName());
-        pers.setCon_email(personDTO.getCon_email());
-        pers.setCon_fixedPhoneNumber(personDTO.getCon_fixedPhoneNumber());
-        pers.setCon_mobilePhoneNumber(personDTO.getCon_mobilePhoneNumber());
-        pers.setCon_mobilePhoneNumber2(personDTO.getCon_mobilePhoneNumber2());
-        pers.setProfessionnalEmail(personDTO.getProfessionalEmail());
-        pers.setDescription(personDTO.getDescription());
-        pers.setGender(personDTO.getGender());
-        pers.setId_CardDelivranceDate(personDTO.getId_cardDeliveranceDate());
-        pers.setIdCardDumber(personDTO.getIdCardDumber());
-        pers.setName(personDTO.getName());
-        pers.setPrenoms(personDTO.getPrenoms());
-        pers.setStatuts(personDTO.getStatuts());
+        Person piers = new Person();
+        piers.setId(personDTO.getId());
+        return getPerson(personDTO, piers);
+    }
 
-//        List<Location> adress = new ArrayList<>();
-//        for (LocationDTO loc : personDTO.getAres()){
-//            Location lo = new Location();
-//            lo.setId(loc.getId());
-//            lo.setAddress(loc.getAddress());
-//            lo.setCity(loc.getCity());
-//            lo.setCountry(loc.getCountry());
-//            lo.setPhoneIndicator(loc.getPhoneIndicator());
-//            lo.setPostalCode(loc.getPostcode());
-//            lo.setGeographicalArea(loc.getGeographicalArea());
-//            lo.setStatuts(loc.getStatuts());
-//            lo.setUser_id(pers);
-//            adress.add(lo);
-//        }
-//        pers.setAdres(adress);
-
-        return personrepo.save(pers);
+    private Person getPerson(PersonDTO personDTO, Person piers) {
+        piers.setBankAccountNumber(personDTO.getBankAccountNumber());
+        piers.setBankName(personDTO.getBankName());
+        piers.setDescription(personDTO.getDescription());
+        piers.setGender(personDTO.getGender());
+        piers.setId_CardDelivranceDate(personDTO.getId_cardDeliveranceDate());
+        piers.setIdCardDumber(personDTO.getIdCardDumber());
+        piers.setName(personDTO.getName());
+        piers.setPrenoms(personDTO.getPrenoms());
+        piers.setStatuts(personDTO.getStatuts());
+        return personrepo.save(piers);
     }
 
     @Override

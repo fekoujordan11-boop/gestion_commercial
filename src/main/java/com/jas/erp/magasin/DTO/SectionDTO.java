@@ -11,4 +11,5 @@ public class SectionDTO {
     private String description;
 
     private int magasin;
+
 }

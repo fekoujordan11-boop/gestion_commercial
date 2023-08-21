@@ -13,10 +13,10 @@ import java.util.Date;
 @ToString
 public class ResultPrintLev {
 
-    private int code;
+    private String code;
     private Date dateCreation;
     private String description;
     private Date lastUpdate;
     private int number;
-    private int codes;
+    private String codes;
 }

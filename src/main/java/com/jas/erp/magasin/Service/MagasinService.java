@@ -10,8 +10,8 @@ import java.util.List;
 
 public interface MagasinService {
 
-    Magasin createMagasin(MagasinDTO magasinDTO);
-    Magasin updateMagasin(MagasinDTO magasinDTO);
+    Magasin createMagasin(MagasinDTO magasinDTO, long id);
+    Magasin updateMagasin(MagasinDTO magasinDTO,int id,long perId);
     void deleteMagasin(int id);
     String printPdf(HttpServletResponse response, List<Magasin> magasin)throws IOException;
 

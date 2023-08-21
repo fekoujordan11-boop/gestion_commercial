@@ -20,7 +20,7 @@ public class StoreLevel {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
     @Column(updatable = false)
-    private int codeL;
+    private String codeL;
     private int number;
     @Column(length = 1000)
     private String description;

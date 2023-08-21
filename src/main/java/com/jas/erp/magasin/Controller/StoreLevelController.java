@@ -34,11 +34,15 @@ public class StoreLevelController {
         return ResponseEntity.ok(level);
     }
 
-    @PostMapping("/create")
-    public ResponseEntity<StoreLevel> createStoreLvl(@RequestBody StoreLevelDTO storeLevelDTO){return new ResponseEntity<>(storeLevelService.createStoreLvl(storeLevelDTO), HttpStatus.CREATED);}
+    @PostMapping("/create/col/{id}")
+    public ResponseEntity<StoreLevel> createStoreLvl(@RequestBody StoreLevelDTO storeLevelDTO, @PathVariable int id){
+        return new ResponseEntity<>(storeLevelService.createStoreLvl(storeLevelDTO,id), HttpStatus.CREATED);
+    }
 
-    @PutMapping("/update")
-    public ResponseEntity<StoreLevel> updateStoreLvl(@RequestBody StoreLevelDTO storeLevelDTO){return new ResponseEntity<>(storeLevelService.updateStoreLvl(storeLevelDTO), HttpStatus.CREATED);}
+    @PutMapping("/update/level/{levId}/col/{colId}")
+    public ResponseEntity<StoreLevel> updateStoreLvl(@RequestBody StoreLevelDTO storeLevelDTO, @PathVariable int levId, @PathVariable int colId){
+        return new ResponseEntity<>(storeLevelService.updateStoreLvl(storeLevelDTO,levId,colId), HttpStatus.CREATED);
+    }
 
     @DeleteMapping("{id}")
     public void deleteStoreLvl(@PathVariable("id") int id){storeLevelService.deleteStoreLvl(id);}
