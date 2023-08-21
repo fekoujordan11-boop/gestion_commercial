@@ -40,27 +40,23 @@ public class StoreLevelImpl implements StoreLevelService {
 
 
     @Override
-    public StoreLevel createStoreLvl(StoreLevelDTO storeLevelDTO) {
+    public StoreLevel createStoreLvl(StoreLevelDTO storeLevelDTO, int id) {
         StoreLevel level = new StoreLevel();
-
+        StoreColumn col = storeColumnRepository.findById(id).orElseThrow(EntityNotFoundException::new);
+        level.setStoreColumn(col);
         level.setCodeL(generateId());
         level.setNumber(storeLevelDTO.getNumber());
         level.setDescription(storeLevelDTO.getDescription());
-        StoreColumn col = storeColumnRepository.findById(storeLevelDTO.getStoreColumn()).orElseThrow(EntityNotFoundException::new);
-        level.setStoreColumn(col);
         return storeLevelRepository.save(level);
     }
 
     @Override
-    public StoreLevel updateStoreLvl(StoreLevelDTO storeLevelDTO) {
-        StoreLevel level = new StoreLevel();
-
-        level.setId(storeLevelDTO.getId());
-        level.setCodeL(generateId());
+    public StoreLevel updateStoreLvl(StoreLevelDTO storeLevelDTO, int levId, int colId) {
+        StoreLevel level = storeLevelRepository.findById(levId).orElseThrow(EntityNotFoundException::new);
+        StoreColumn col = storeColumnRepository.findById(colId).orElseThrow(EntityNotFoundException::new);
+        level.setStoreColumn(col);
         level.setNumber(storeLevelDTO.getNumber());
         level.setDescription(storeLevelDTO.getDescription());
-        StoreColumn col = storeColumnRepository.findById(storeLevelDTO.getStoreColumn()).orElseThrow(EntityNotFoundException::new);
-        level.setStoreColumn(col);
         return storeLevelRepository.save(level);
     }
 
@@ -119,7 +115,7 @@ public class StoreLevelImpl implements StoreLevelService {
         return "edition faite avec succes";
     }
 
-    public int generateId(){
+    public String generateId(){
         int lastID;
         if (storeLevelRepository.lastId() == null){
             lastID = 1;
@@ -127,7 +123,7 @@ public class StoreLevelImpl implements StoreLevelService {
             lastID = storeLevelRepository.lastId() + 1;
             }
     String reference = String.format("%05d", lastID);
-        return Integer.parseInt(reference);
+        return "Lev-"+reference;
     }
 
 }

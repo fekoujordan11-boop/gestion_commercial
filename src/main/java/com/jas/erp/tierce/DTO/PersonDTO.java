@@ -13,11 +13,6 @@ public class PersonDTO {
     private long id;
     private String  bankAccountNumber;
     private String bankName ;
-    private String con_email;
-    private Double con_fixedPhoneNumber;
-    private Double con_mobilePhoneNumber;
-    private Double con_mobilePhoneNumber2;
-    private String professionalEmail;
     private String description;
     private String gender;
     private Date id_cardDeliveranceDate;
@@ -26,7 +21,6 @@ public class PersonDTO {
     private Date last_update;
     private String name;
     private String prenoms;
-    private List<LocationDTO> ares = new ArrayList<>();
     private Statuts statuts;
 
 }

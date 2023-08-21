@@ -7,5 +7,5 @@ import lombok.Getter;
 @Getter
 public enum StockMovementType {
 
-    NORMAL_ENTRY,TRANSFER_DEPOT,EXIT_CONSUMPTION,NORMAL_OUTPUT
+    TRANSFER_DEPOT,EXIT_CONSUMPTION,NORMAL_OUTPUT
 }

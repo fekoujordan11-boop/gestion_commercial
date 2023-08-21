@@ -15,8 +15,13 @@ public class StockRemovalControllers {
 
     private final StockRemovalService strService;
 
-    @PostMapping("/add/{steId}/{prodId}")
-    public ResponseEntity<StockRemoval> addSort(@RequestBody StockRemovalDTO stockRemovalDTO, @PathVariable long steId, @PathVariable long prodId){
-        return new ResponseEntity<>(strService.addSort(stockRemovalDTO,steId,prodId), HttpStatus.CREATED);
+    @PostMapping("/add/mag/{magId}/prod/{prodId}")
+    public ResponseEntity<StockRemoval> addSort(@RequestBody StockRemovalDTO stockRemovalDTO, @PathVariable int magId, @PathVariable long prodId){
+        return new ResponseEntity<>(strService.addSort(stockRemovalDTO,magId,prodId), HttpStatus.CREATED);
+    }
+
+    @PostMapping("transfer/{magOut}/{magIn}/{prodId}")
+    public void transfer(@RequestBody StockRemovalDTO stockRemovalDTO, @PathVariable int magOut, @PathVariable int magIn, @PathVariable long prodId){
+        strService.transfer(stockRemovalDTO,magOut,magIn,prodId);
     }
 }

@@ -23,7 +23,7 @@ public class StockServiceImpl implements StockService {
     public Stock addStock(int mag_id) {
         Magasin magasin = magasinRepository.findById(mag_id).orElseThrow(()-> new ApiRequestException("ce magasin n'existe pas"));
         Stock stock= new Stock();
-        stock.setMagasin(magasin);
+//        stock.setMagasin(magasin);
 //        stock.setMaximumThreshold(stockDTO.getMaximumThreshold());
 //        stock.setMinimumThreshold(stockDTO.getMinimumThreshold());
 //        stock.setPerishable(false);

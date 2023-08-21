@@ -7,6 +7,7 @@ import com.jas.erp.magasin.Entity.StoreColumn;
 import com.jas.erp.magasin.Repository.StoreColumnRepository;
 import com.jas.erp.magasin.Service.StoreColumnService;
 import com.jas.erp.magasin.Specification.StoreColumnSpec;
+import lombok.AllArgsConstructor;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -16,14 +17,10 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/store/stcol")
+@AllArgsConstructor
 public class StoreColumnController {
     private final StoreColumnRepository storeColumnRepository;
     private final StoreColumnService storeColumnService;
-
-    public StoreColumnController(StoreColumnRepository storeColumnRepository, StoreColumnService storeColumnService) {
-        this.storeColumnRepository = storeColumnRepository;
-        this.storeColumnService = storeColumnService;
-    }
 
     @GetMapping
     public List<StoreColumn> getAllStoreCol(){return storeColumnRepository.findAll();}
@@ -34,14 +31,14 @@ public class StoreColumnController {
         return ResponseEntity.ok(stcol);
     }
 
-    @PostMapping("/create")
-    public ResponseEntity<StoreColumn> createsCol(@RequestBody StoreColumnDTO storeColumnDTO){
-        return new ResponseEntity<>(storeColumnService.createsCol(storeColumnDTO), HttpStatus.CREATED);
+    @PostMapping("/create/sec/{id}")
+    public ResponseEntity<StoreColumn> createsCol(@RequestBody StoreColumnDTO storeColumnDTO, @PathVariable int id){
+        return new ResponseEntity<>(storeColumnService.createsCol(storeColumnDTO,id), HttpStatus.CREATED);
     }
 
-    @PutMapping("/update")
-    public ResponseEntity<StoreColumn> updatesCol(@RequestBody StoreColumnDTO storeColumnDTO){
-        return new ResponseEntity<>(storeColumnService.updatesCol(storeColumnDTO), HttpStatus.CREATED);
+    @PutMapping("/update/col/{colId}/sec/{secId}")
+    public ResponseEntity<StoreColumn> updatesCol(@RequestBody StoreColumnDTO storeColumnDTO, @PathVariable int colId, @PathVariable int secId){
+        return new ResponseEntity<>(storeColumnService.updatesCol(storeColumnDTO,colId,secId), HttpStatus.CREATED);
     }
 
     @DeleteMapping("{id}")

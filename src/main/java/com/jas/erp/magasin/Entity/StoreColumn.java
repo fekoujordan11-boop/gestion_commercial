@@ -24,7 +24,7 @@ public class StoreColumn {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
     @Column(updatable = false)
-    private int codeS;
+    private String codeS;
     @Column(length = 1000)
     private String description;
     @Temporal(TemporalType.DATE)

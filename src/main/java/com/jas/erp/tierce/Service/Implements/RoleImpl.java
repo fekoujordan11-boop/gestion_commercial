@@ -16,7 +16,6 @@ import com.itextpdf.layout.element.Paragraph;
 import com.itextpdf.layout.element.Table;
 import com.itextpdf.layout.property.TextAlignment;
 import com.itextpdf.layout.property.VerticalAlignment;
-import com.jas.erp.PersonnalAccount.Model.PersonalAccount;
 import com.jas.erp.PersonnalAccount.Service.PersonalAccountService;
 import com.jas.erp.exceptions.ApiRequestException;
 import com.jas.erp.tierce.Enums.DefaultPerson;
@@ -51,7 +50,6 @@ public class RoleImpl implements RoleService {
     private final SalesRepresentativesService spService;
     private final SupplierService supService;
     private final CustomerService cusService;
-    private final PersonalAccountService personalService;
 
     @Override
     public RolePerson create(RoleDTO roleDTO) {
@@ -107,7 +105,8 @@ public class RoleImpl implements RoleService {
                 List<ListeSupplier> supplierList = findAllBySupplier();
                 resultList.addAll(supplierList);
             }
-            default -> {// Gérer le cas par défaut ou les autres rôles
+            default -> {
+                // Gérer le cas par défaut ou les autres rôles
                 throw new ApiRequestException("Role non Specifié");
             }
         }
@@ -329,7 +328,7 @@ public class RoleImpl implements RoleService {
                     mergedCell.add(nameAndSurname);
                     threeCols.addCell(new Cell().add(mergedCell).setTextAlignment(TextAlignment.CENTER));
                     threeCols.addCell(new Cell().add(rolePerson.getPerson().getGender()).setTextAlignment(TextAlignment.CENTER));
-                    for (Location loc : rolePerson.getPerson().getAdres()) {
+                    for (Location loc : rolePerson.getPerson().getAddress()) {
                         threeCols.addCell(new Cell().add(loc.getAddress()).setTextAlignment(TextAlignment.CENTER));
                         threeCols.addCell(new Cell().add(loc.getCity()).setTextAlignment(TextAlignment.CENTER));
                         threeCols.addCell(new Cell().add(loc.getCountry()).setTextAlignment(TextAlignment.CENTER));
@@ -413,12 +412,18 @@ public class RoleImpl implements RoleService {
         threeCol.addCell(new Cell().add(rolePerson.getPerson().getBankName()).setTextAlignment(TextAlignment.CENTER).setBorder(Border.NO_BORDER));
         threeCol.addCell(new Cell().add("Genre").setBold().setTextAlignment(TextAlignment.LEFT).setBorder(Border.NO_BORDER));
         threeCol.addCell(new Cell().add(rolePerson.getPerson().getGender()).setTextAlignment(TextAlignment.CENTER).setBorder(Border.NO_BORDER));
-        threeCol.addCell(new Cell().add("Contatct").setBold().setTextAlignment(TextAlignment.LEFT).setBorder(Border.NO_BORDER));
-        threeCol.addCell(new Cell().add(String.valueOf(rolePerson.getPerson().getCon_mobilePhoneNumber())).setTextAlignment(TextAlignment.CENTER).setBorder(Border.NO_BORDER));
+        threeCol.addCell(new Cell().add("Contact").setBold().setTextAlignment(TextAlignment.LEFT).setBorder(Border.NO_BORDER));
+        for (Contact con : rolePerson.getPerson().getContacts()){
+            threeCol.addCell(new Cell().add(con.getConMobilePhoneNumber()).setTextAlignment(TextAlignment.CENTER).setBorder(Border.NO_BORDER));
+        }
         threeCol.addCell(new Cell().add("Contatct Fixe").setBold().setTextAlignment(TextAlignment.LEFT).setBorder(Border.NO_BORDER));
-        threeCol.addCell(new Cell().add(String.valueOf(rolePerson.getPerson().getCon_fixedPhoneNumber())).setTextAlignment(TextAlignment.CENTER).setBorder(Border.NO_BORDER));
+        for (Contact con : rolePerson.getPerson().getContacts()){
+            threeCol.addCell(new Cell().add(con.getConFixedPhoneNumber()).setTextAlignment(TextAlignment.CENTER).setBorder(Border.NO_BORDER));
+        }
         threeCol.addCell(new Cell().add("Adresse mail").setBold().setTextAlignment(TextAlignment.LEFT).setBorder(Border.NO_BORDER));
-        threeCol.addCell(new Cell().add(rolePerson.getPerson().getProfessionnalEmail()).setTextAlignment(TextAlignment.CENTER).setBorder(Border.NO_BORDER));
+        for (Contact con : rolePerson.getPerson().getContacts()){
+            threeCol.addCell(new Cell().add(con.getProfessionalEmail()).setTextAlignment(TextAlignment.CENTER).setBorder(Border.NO_BORDER));
+        }
         if (rolePerson.getRole() == EMPLOYEE){
             threeCol.addCell(new Cell().add("Fonction").setBold().setTextAlignment(TextAlignment.LEFT).setBorder(Border.NO_BORDER));
             threeCol.addCell(new Cell().add(rolePerson.getJob().getFunction()).setTextAlignment(TextAlignment.CENTER).setBorder(Border.NO_BORDER));

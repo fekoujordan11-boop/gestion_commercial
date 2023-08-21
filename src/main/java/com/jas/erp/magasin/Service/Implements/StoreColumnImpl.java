@@ -25,32 +25,28 @@ public class StoreColumnImpl implements StoreColumnService {
 
 
     @Override
-    public StoreColumn createsCol(StoreColumnDTO storeColumnDTO) {
+    public StoreColumn createsCol(StoreColumnDTO storeColumnDTO, int id) {
         StoreColumn stcol = new StoreColumn();
-
+        Section sec = sectionRepository.findById(id).orElseThrow(EntityNotFoundException::new);
+        stcol.setSection(sec);
         stcol.setCodeS(generateId());
         stcol.setDescription(storeColumnDTO.getDescription());
-        Section sec = sectionRepository.findById(storeColumnDTO.getSection()).orElseThrow(EntityNotFoundException::new);
-        stcol.setSection(sec);
         return storeColumnRepository.save(stcol);
     }
 
     @Override
-    public StoreColumn updatesCol(StoreColumnDTO storeColumnDTO) {
-        StoreColumn stool = new StoreColumn();
-
-        stool.setId(storeColumnDTO.getId());
-        stool.setCodeS(generateId());
-        stool.setDescription(storeColumnDTO.getDescription());
-        Section sec = sectionRepository.findById(storeColumnDTO.getSection()).orElseThrow(EntityNotFoundException::new);
+    public StoreColumn updatesCol(StoreColumnDTO storeColumnDTO, int colId, int secId) {
+        StoreColumn stool = storeColumnRepository.findById(colId).orElseThrow(EntityNotFoundException::new);
+        Section sec = sectionRepository.findById(secId).orElseThrow(EntityNotFoundException::new);
         stool.setSection(sec);
+        stool.setDescription(storeColumnDTO.getDescription());
         return storeColumnRepository.save(stool);
     }
 
     @Override
     public void deletesCol(int id) {storeColumnRepository.deleteById(id);}
 
-    public int generateId(){
+    public String generateId(){
         int lastID;
         if (storeColumnRepository.lastId() == null){
             lastID = 1;
@@ -58,7 +54,7 @@ public class StoreColumnImpl implements StoreColumnService {
             lastID = storeColumnRepository.lastId() + 1;
         }
         String reference = String.format("%05d", lastID);
-        return Integer.parseInt(reference);
+        return "COL-"+reference;
     }
 
 

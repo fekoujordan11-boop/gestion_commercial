@@ -2,8 +2,6 @@ package com.jas.erp.commande.Service.Implements;
 
 import com.itextpdf.io.image.ImageData;
 import com.itextpdf.io.image.ImageDataFactory;
-import com.itextpdf.kernel.pdf.PdfOutputStream;
-import com.itextpdf.kernel.pdf.PdfStream;
 import com.itextpdf.layout.element.Image;
 import com.itextpdf.layout.property.HorizontalAlignment;
 import com.itextpdf.layout.property.VerticalAlignment;
@@ -29,24 +27,17 @@ import com.itextpdf.layout.element.Table;
 import com.itextpdf.layout.property.TextAlignment;
 import com.jas.erp.produit.Models.Product;
 import com.jas.erp.produit.Repositories.ProductRepo;
-import com.jas.erp.tierce.Repository.CustomerRepo;
-import com.jas.erp.tierce.Repository.PersonRepo;
 import com.jas.erp.tierce.Repository.RoleRepo;
-import com.jas.erp.tierce.Repository.SupplierRepo;
-import com.jas.erp.tierce.model.Customer;
+import com.jas.erp.tierce.model.Contact;
 import com.jas.erp.tierce.model.Location;
 import com.jas.erp.tierce.model.RolePerson;
-import com.jas.erp.tierce.model.Supplier;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 
 import javax.persistence.EntityNotFoundException;
 import javax.servlet.http.HttpServletResponse;
-import java.io.File;
-import java.io.FileOutputStream;
 import java.io.IOException;
-import java.io.OutputStream;
 import java.text.NumberFormat;
 import java.text.SimpleDateFormat;
 import java.util.*;
@@ -62,8 +53,6 @@ public class CommandeImpl implements CommandeService {
 
     private final CommandeRepository commandeRepository;
     private  final CommandeDetailsRepository commandeDetailsRepository;
-//    private final SupplierRepo supplierRepo;
-//    private final CustomerRepo customerRepo;
     private  final ProductRepo productRepo;
     private final RoleRepo roleRepo;
 
@@ -71,12 +60,9 @@ public class CommandeImpl implements CommandeService {
     @Override
     public Commande create(CommandeDTO commandeDTO, long id) {
         Commande com = new Commande();
-//        Customer customer = customerRepo.findById(commandeDTO.getCustomer()).orElseThrow(EntityNotFoundException::new);
-//        com.setCustomer(customer);
-//        Supplier supplier = supplierRepo.findById(id).orElseThrow(EntityNotFoundException::new);
-//        com.setSupplier(supplier);
         RolePerson rp = roleRepo.findById(id).orElseThrow(EntityNotFoundException::new);
         com.setRolePerson(rp);
+        com.setTypeOrder(commandeDTO.getTypeOrder());
         List<CommandeDetails> orderDetails = new ArrayList<>();
         for (CommandeDetailDTO commandeDetailDTO : commandeDTO.getCommandeDetails()){
             CommandeDetails cmd = new CommandeDetails();
@@ -85,7 +71,6 @@ public class CommandeImpl implements CommandeService {
         getCommande(com, orderDetails);
         com.setReference(generateCommandeNumber());
         com.setObject(commandeDTO.getObject());
-        com.setTypeOrder(commandeDTO.getTypeOrder());
         com.setDeliveryDateDesired(commandeDTO.getDeliveryDateDesired());
         com.setOrderCategory(commandeDTO.getOrderedCategory());
 
@@ -141,12 +126,9 @@ public class CommandeImpl implements CommandeService {
     public Commande update(CommandeDTO commandeDTO, long id) {
         Commande com = new Commande();
         com.setId(commandeDTO.getId());
-//        Customer customer = customerRepo.findById(commandeDTO.getCustomer()).orElseThrow(EntityNotFoundException::new);
-//        com.setCustomer(customer);
-//        Supplier supplier = supplierRepo.findById(id).orElseThrow(EntityNotFoundException::new);
-//        com.setSupplier(supplier);
         RolePerson rp = roleRepo.findById(id).orElseThrow(EntityNotFoundException::new);
         com.setRolePerson(rp);
+        com.setTypeOrder(commandeDTO.getTypeOrder());
         List<CommandeDetails> orderDetails = new ArrayList<>();
         for (CommandeDetailDTO commandeDetailDTO : commandeDTO.getCommandeDetails()){
             CommandeDetails cmd = new CommandeDetails();
@@ -155,7 +137,6 @@ public class CommandeImpl implements CommandeService {
         }
         getCommande(com, orderDetails);
         com.setObject(commandeDTO.getObject());
-        com.setTypeOrder(commandeDTO.getTypeOrder());
         com.setDeliveryDateDesired(commandeDTO.getDeliveryDateDesired());
         com.setOrderCategory(commandeDTO.getOrderedCategory());
 
@@ -182,8 +163,7 @@ public class CommandeImpl implements CommandeService {
     }
 
     @Override
-    public void delete(int id) {
-        commandeRepository.deleteById(id);}
+    public void delete(int id) {commandeRepository.deleteById(id);}
 
     @Override
     public List<Commande> findAll() {return commandeRepository.findAll();}
@@ -249,7 +229,7 @@ public class CommandeImpl implements CommandeService {
         bilshi.addCell(new Cell().add("Name supplier:").setBorder(Border.NO_BORDER).setBold().setBold());
         bilshi.addCell(new Cell().add(commande.getRolePerson().getSupplier().getMoral_person().getRaisonSocial()).setBorder(Border.NO_BORDER).setTextAlignment(TextAlignment.LEFT));
         bilshi.addCell(new Cell().add("localisation:").setBorder(Border.NO_BORDER).setBold().setTextAlignment(TextAlignment.RIGHT));
-        for (Location loc : commande.getRolePerson().getSupplier().getRolePerson().getPerson().getAdres()){
+        for (Location loc : commande.getRolePerson().getSupplier().getRolePerson().getPerson().getAddress()){
             bilshi.addCell(new Cell().add(loc.getAddress()).setBorder(Border.NO_BORDER));
         }
         bilshi.addCell(new Cell().add("RCCM:").setBorder(Border.NO_BORDER).setBold().setBold());
@@ -257,8 +237,10 @@ public class CommandeImpl implements CommandeService {
         bilshi.addCell(new Cell().add("N°Contribuable:").setBorder(Border.NO_BORDER).setBold().setBold().setTextAlignment(TextAlignment.RIGHT));
         bilshi.addCell(new Cell().add(commande.getRolePerson().getSupplier().getMoral_person().getNUI()).setBorder(Border.NO_BORDER));
 
-         bilshi.addCell(new Cell().add("Tel:").setBorder(Border.NO_BORDER).setBold().setBold());
-        bilshi.addCell(new Cell().add(String.valueOf(commande.getRolePerson().getSupplier().getRolePerson().getPerson().getCon_mobilePhoneNumber())).setBorder(Border.NO_BORDER).setTextAlignment(TextAlignment.LEFT));
+        bilshi.addCell(new Cell().add("Tel:").setBorder(Border.NO_BORDER).setBold().setBold());
+        for (Contact con : commande.getRolePerson().getSupplier().getRolePerson().getPerson().getContacts()){
+            bilshi.addCell(new Cell().add(con.getConMobilePhoneNumber()).setBorder(Border.NO_BORDER).setTextAlignment(TextAlignment.LEFT));
+        }
         bilshi.addCell(new Cell().add("Date livraison:").setBorder(Border.NO_BORDER).setBold().setBold().setTextAlignment(TextAlignment.RIGHT));
         bilshi.addCell(new Cell().add(dateFormat.format(commande.getDeliveryDateDesired())).setBorder(Border.NO_BORDER));
 

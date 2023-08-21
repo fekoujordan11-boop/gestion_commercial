@@ -6,7 +6,7 @@ import lombok.Data;
 public class StoreLevelDTO {
 
     private int id;
-    private int codeL;
+    private String codeL;
     private int number;
     private String description;
 

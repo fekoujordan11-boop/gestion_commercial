@@ -5,5 +5,5 @@ import com.jas.erp.inventory.models.StocksEntry;
 
 public interface StocksEntryService {
 
-    StocksEntry addStock(StocksEntryDTO stocksEntryDTO, long prodId,long stkId);
+    StocksEntry addStock(StocksEntryDTO stocksEntryDTO, int magId,long prodId);
 }

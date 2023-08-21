@@ -25,7 +25,7 @@ public class LocationImpl implements LocationService {
 
     private Location getLocation(LocationDTO locationDTO, long piers_id, Location lo) {
         Person per = personrepo.findById(piers_id).orElseThrow(EntityNotFoundException::new);
-        lo.setUser_id(per);
+        lo.setUserId(per);
         lo.setAddress(locationDTO.getAddress());
         lo.setCity(locationDTO.getCity());
         lo.setCountry(locationDTO.getCountry());

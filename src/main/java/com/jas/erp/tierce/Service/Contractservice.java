@@ -6,8 +6,8 @@ import com.jas.erp.tierce.model.Contract;
 
 public interface Contractservice {
 
-    Contract create(ContractDTO contractDTO);
-    Contract update(ContractDTO contractDTO);
+    Contract create(ContractDTO contractDTO,long emId);
+    Contract update(ContractDTO contractDTO, long id,long emId);
     void delete(long id);
 
 }

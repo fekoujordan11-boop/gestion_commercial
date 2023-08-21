@@ -1,17 +1,15 @@
 package com.jas.erp.magasin.Entity;
 
 import com.fasterxml.jackson.annotation.JsonBackReference;
-import com.jas.erp.inventory.models.Stock;
+import com.jas.erp.tierce.model.RolePerson;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
-
 import javax.persistence.*;
 import java.util.Date;
 import java.util.List;
-
 
 @AllArgsConstructor
 @NoArgsConstructor
@@ -40,7 +38,10 @@ public class Magasin {
     @JsonBackReference
     private List<Section> section;
 
+//    @OneToOne
+//    @JsonBackReference
+//    private Stock stock;
+
     @OneToOne
-    @JsonBackReference
-    private Stock stock;
+    private RolePerson rolePerson;
 }

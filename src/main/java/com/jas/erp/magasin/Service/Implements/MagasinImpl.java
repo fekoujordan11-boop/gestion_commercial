@@ -17,8 +17,12 @@ import com.itextpdf.layout.element.Table;
 import com.itextpdf.layout.property.TextAlignment;
 import com.itextpdf.layout.property.VerticalAlignment;
 
+import com.jas.erp.tierce.Repository.RoleRepo;
+import com.jas.erp.tierce.model.RolePerson;
+import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import javax.persistence.EntityNotFoundException;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.text.SimpleDateFormat;
@@ -27,23 +31,22 @@ import java.util.List;
 import java.util.Random;
 
 @Service
+@AllArgsConstructor
 public class MagasinImpl implements MagasinService {
 
     private final MagasinRepository magasinRepository;
-
-    public MagasinImpl(MagasinRepository magasinRepository) {
-        this.magasinRepository = magasinRepository;
-    }
+    private final RoleRepo roleRepo;
 
 
     @Override
-    public Magasin createMagasin(MagasinDTO magasinDTO) {
+    public Magasin createMagasin(MagasinDTO magasinDTO,long id) {
 
         Magasin mag = new Magasin();
-
+        RolePerson rp = roleRepo.findById(id).orElseThrow(EntityNotFoundException::new);
+        mag.setRolePerson(rp);
         mag.setCode(generateId(magasinDTO.getNom()));
         mag.setNom(magasinDTO.getNom());
-        mag.setManager(magasinDTO.getManager());
+        mag.setManager(rp.getPerson().getName());
         mag.setLocation(magasinDTO.getLocation());
         magasinRepository.save(mag);
 
@@ -51,16 +54,14 @@ public class MagasinImpl implements MagasinService {
     }
 
     @Override
-    public Magasin updateMagasin(MagasinDTO magasinDTO) {
-        Magasin mag = new Magasin();
-
-        mag.setId(magasinDTO.getId());
-        mag.setCode(generateId(magasinDTO.getNom()));
+    public Magasin updateMagasin(MagasinDTO magasinDTO, int id, long perId) {
+        Magasin mag = magasinRepository.findById(id).orElseThrow(EntityNotFoundException::new);
+        RolePerson rp = roleRepo.findById(perId).orElseThrow(EntityNotFoundException::new);
+        mag.setRolePerson(rp);
         mag.setNom(magasinDTO.getNom());
-        mag.setManager(magasinDTO.getManager());
+        mag.setManager(rp.getPerson().getName());
         mag.setLocation(magasinDTO.getLocation());
         magasinRepository.save(mag);
-
         return mag;
     }
 

@@ -9,6 +9,8 @@ import com.jas.erp.tierce.Service.MoralPersonService;
 import com.jas.erp.tierce.model.MoralPerson;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
+
+import javax.persistence.EntityNotFoundException;
 import java.util.List;
 
 import static com.jas.erp.tierce.Enums.Regime.*;
@@ -52,8 +54,7 @@ MoralPersonImpl implements MoralPersonService {
     @Override
     public MoralPerson update(MoralPersonDTO moralPersonDTO) {
 
-        MoralPerson mp = new MoralPerson();
-        mp.setId(moralPersonDTO.getId());
+        MoralPerson mp = moralPersonRepo.findById(moralPersonDTO.getId()).orElseThrow(EntityNotFoundException::new);
         return getMoralPerson(moralPersonDTO, mp);
     }
 

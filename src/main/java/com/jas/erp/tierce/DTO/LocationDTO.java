@@ -13,7 +13,7 @@ public class LocationDTO {
     private String country;
     private int phoneIndicator;
     private String postcode;
-    private long user_id;
+    private long userId;
     private GeographicalArea geographicalArea;
     private Statuts statuts;
 

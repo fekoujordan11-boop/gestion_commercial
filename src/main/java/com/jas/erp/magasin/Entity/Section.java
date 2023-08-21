@@ -2,6 +2,7 @@ package com.jas.erp.magasin.Entity;
 
 import com.fasterxml.jackson.annotation.JsonBackReference;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
+import com.jas.erp.tierce.model.RolePerson;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -44,5 +45,8 @@ public class Section {
     @OneToMany(mappedBy = "section")
     @JsonBackReference
     private List<StoreColumn> storeColumn;
+
+    @OneToOne
+    private RolePerson rolePerson;
 
 }

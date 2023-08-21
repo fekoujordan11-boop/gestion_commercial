@@ -2,6 +2,7 @@ package com.jas.erp.inventory.models;
 
 import com.fasterxml.jackson.annotation.JsonBackReference;
 import com.jas.erp.inventory.Enums.StockMovementType;
+import com.jas.erp.magasin.Entity.Magasin;
 import com.jas.erp.produit.Models.Product;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -25,10 +26,15 @@ public class StockRemoval {
     private double BS_ask_quantity;
     private double BS_unit_outPut;
     private StockMovementType movementType;
+//    @ManyToOne(fetch=FetchType.LAZY)
+//    @JoinColumn(name = "stock", referencedColumnName = "STK_id")
+//    @JsonBackReference
+//    private Stock stock;
+
     @ManyToOne(fetch=FetchType.LAZY)
-    @JoinColumn(name = "stock", referencedColumnName = "STK_id")
+    @JoinColumn(name = "wareHouse", referencedColumnName = "id")
     @JsonBackReference
-    private Stock stock;
+    private Magasin magasin;
 
     @ManyToOne(fetch=FetchType.LAZY)
     @JoinColumn(name = "produits", referencedColumnName = "pro_id")

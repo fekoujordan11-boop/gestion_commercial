@@ -19,14 +19,14 @@ public class ContractController {
     @DeleteMapping("{id}")
     public void delete(@PathVariable long id){contractservice.delete(id);}
 
-    @PostMapping("/create")
-    public ResponseEntity<Contract> create(@RequestBody ContractDTO contractDTO){
-        return new ResponseEntity<>(contractservice.create(contractDTO), HttpStatus.CREATED);
+    @PostMapping("/create/employee/{emId}")
+    public ResponseEntity<Contract> create(@RequestBody ContractDTO contractDTO, @PathVariable long emId){
+        return new ResponseEntity<>(contractservice.create(contractDTO,emId), HttpStatus.CREATED);
     }
 
-    @PutMapping("/update")
-    public ResponseEntity<Contract> update(@RequestBody ContractDTO contractDTO){
-        return new ResponseEntity<>(contractservice.update(contractDTO), HttpStatus.CREATED);
+    @PutMapping("/update/contract/{id}/employee/{emId}")
+    public ResponseEntity<Contract> update(@RequestBody ContractDTO contractDTO, @PathVariable long id, @PathVariable long emId){
+        return new ResponseEntity<>(contractservice.update(contractDTO,id,emId), HttpStatus.CREATED);
     }
 
 

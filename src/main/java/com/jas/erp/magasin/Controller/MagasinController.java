@@ -17,8 +17,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/store/magasin")
-public class
-MagasinController {
+public class MagasinController {
 
     private final MagasinRepository magasinRepository;
     private final MagasinService magasinService;
@@ -37,14 +36,14 @@ MagasinController {
     return ResponseEntity.ok(mag);
     }
 
-    @PostMapping(value = {"/create"})
-    public ResponseEntity<Magasin> createMagasin(@RequestBody MagasinDTO magasinDTO){
-        return new ResponseEntity<>(magasinService.createMagasin(magasinDTO), HttpStatus.CREATED);
+    @PostMapping("/create/person/{id}")
+    public ResponseEntity<Magasin> createMagasin(@RequestBody MagasinDTO magasinDTO, @PathVariable long id){
+        return new ResponseEntity<>(magasinService.createMagasin(magasinDTO,id), HttpStatus.CREATED);
     }
 
-    @PutMapping("/update")
-    public ResponseEntity<Magasin> updateMagasin(@RequestBody MagasinDTO magasinDTO){
-        return new ResponseEntity<>(magasinService.updateMagasin(magasinDTO), HttpStatus.CREATED);
+    @PutMapping("/update/mag/{id}/person/{perId}")
+    public ResponseEntity<Magasin> updateMagasin(@RequestBody MagasinDTO magasinDTO, @PathVariable int id, @PathVariable long perId){
+        return new ResponseEntity<>(magasinService.updateMagasin(magasinDTO,id,perId), HttpStatus.CREATED);
     }
 
     @DeleteMapping("{id}")
