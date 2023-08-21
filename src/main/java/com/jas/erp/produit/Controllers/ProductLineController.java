@@ -12,7 +12,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 import java.util.Optional;
 
-@RequestMapping("/prodline")
+@RequestMapping("/kyria")
 @RestController
 @AllArgsConstructor
 public class ProductLineController {
@@ -20,28 +20,28 @@ public class ProductLineController {
     private final ProductUnitService productUnitService;
 
 
-    @PostMapping("/create")
+    @PostMapping("/prodLine/create")
         public ResponseEntity<Productline> create(@RequestBody ProductLineDTO productLineDTO){
         return new ResponseEntity<>(productUnitService.addLine(productLineDTO), HttpStatus.OK);
     }
 
-    @PutMapping("/update")
+    @PutMapping("/prodLine/update")
     public ResponseEntity<Productline> Update(@RequestBody ProductLineDTO productLineDTO){
         return new ResponseEntity<>(productUnitService.Update(productLineDTO), HttpStatus.OK);
     }
 
-    @GetMapping("/prodline/{id}")
+    @GetMapping("/prodLine/{line_id}")
     public Optional<Productline> getLine(@PathVariable Long line_id){
         return productUnitService.getLine(line_id);
     }
 
-    @GetMapping("/All")
+    @GetMapping("/prodLine/All")
     public List<Productline> AllLine(){
         return productUnitService.AllLine();
     }
 
-    @DeleteMapping("/del/{id}")
-    public void delete(@PathVariable Long Line_id){
-        productUnitService.delete(Line_id);
+    @DeleteMapping("/prodLine/del/{line_id}")
+    public void delete(@PathVariable Long line_id){
+        productUnitService.delete(line_id);
     }
 }

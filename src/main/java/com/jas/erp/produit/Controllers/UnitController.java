@@ -11,15 +11,15 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-@RequestMapping("/unit")
+@RequestMapping("/kyria")
 @RestController
 @AllArgsConstructor
 public class UnitController {
 
     private final UnitService unitService;
 
-    @PostMapping("/create")
-    public ResponseEntity<Unit> createunit(@RequestBody UnitDTO unitDTO){
+    @PostMapping("/unit/create")
+    public ResponseEntity<Unit> createUnit(@RequestBody UnitDTO unitDTO){
         return new ResponseEntity<>(unitService.createunit(unitDTO), HttpStatus.OK);
     }
 }
