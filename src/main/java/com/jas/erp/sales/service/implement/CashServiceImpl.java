@@ -22,6 +22,10 @@ public class CashServiceImpl implements CashService {
 
     private final CashRepository cashRepository;
     private final PaymentRepository paymentRepository;
+    private Date startDate; // Date de début de la caisse (dans l'année en cours)
+    private Date endDate;   // Date de fin de la caisse (dans l'année en cours)
+
+
 
 
     public CashServiceImpl(CashRepository cashRepository, CommandeRepository commandRepository, CommandeDetailsRepository commandeDetailsRepository, PaymentRepository paymentRepository) {
@@ -42,20 +46,14 @@ public class CashServiceImpl implements CashService {
         cash.setStatus(CashStatus.OPEN);
         cash.setOpenCash(new Date());
 
-        // Calcul de la date de fermeture en ajoutant 8 heures à la date de création
-        Calendar calendar = Calendar.getInstance();
-        calendar.setTime(cash.getOpenCash());
-        calendar.add(Calendar.HOUR_OF_DAY, 8);
-        cash.setCloseCash(calendar.getTime());
+//        Calendar calendar = Calendar.getInstance();
+//        calendar.setTime(cash.getOpenCash());
+//        calendar.add(Calendar.YEAR, 1);
+//        cash.setCloseCash(calendar.getTime());
 
-
-//        if (cash.isCashOpen()) {
-//            throw new Exception("La caisse est déjà ouverte.");
+//        if (cash.isTempsCashSpend()) {
+//            throw new Exception("Le temps de vie de la caisse est écoulé.");
 //        }
-
-        if (cash.isTempsCashSpend()) {
-            throw new Exception("Le temps de vie de la caisse est écoulé.");
-        }
 
         // Si la caisse n'est pas ouverte et le temps de vie n'est pas écoulé, on procède à la création/ouverture de la caisse.
         if (cash.getOpenCash() == null) {
@@ -73,10 +71,24 @@ public class CashServiceImpl implements CashService {
     }
 
     @Override
-    public List<Payment> getCashPayment(Long cash_id) {
+    public List<Payment> getCashPayment(Long cash_id,Date startDate, Date endDate) {
         Cash cash = cashRepository.findById(cash_id).orElseThrow();
+
+        // Vérifier si la caisse est valide pour l'année en cours
+        Date currentDate = new Date();
+        if (currentDate.before(this.startDate) || currentDate.after(this.endDate)) {
+            throw new ApiRequestException("La caisse n'est pas accessible pour l'année en cours.");
+        }
+        // Filtrer les transactions pour la période donnée
+        List<Payment> payments = new ArrayList<>();
+        for (Payment payment : payments) {
+            Date timestamp = payment.getTimestamp();
+            if (!timestamp.before(startDate) && !timestamp.after(endDate)) {
+                payments.add(payment);
+            }
+        }
         cash.getPaymentList();
-        return paymentRepository.findAll();
+        return payments;
     }
 
     @Override
