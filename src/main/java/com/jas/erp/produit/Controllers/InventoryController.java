@@ -14,19 +14,18 @@ import java.util.List;
 import java.util.Optional;
 
 @RestController
-@RequestMapping("/inventory")
+@RequestMapping("/kyria")
 @AllArgsConstructor
 public class InventoryController {
 
-    private final InventoryRepository inventoryRepository;
     private final InventoryService inventoryService;
 
-    @PostMapping("/create")
+    @PostMapping("/inv/create")
     public ResponseEntity<Iventory> createinv(@RequestBody InventoryDTO inventoryDTO){
         return new ResponseEntity<>(inventoryService.create(inventoryDTO), HttpStatus.OK);
     }
 
-    @PutMapping ("/create")
+    @PutMapping ("/inv/create")
     public ResponseEntity<Iventory> updateinv(@RequestBody InventoryDTO inventoryDTO){
         return new ResponseEntity<>(inventoryService.update(inventoryDTO), HttpStatus.OK);
     }
@@ -36,12 +35,12 @@ public class InventoryController {
         return inventoryService.getinv(id);
     }
 
-    @GetMapping("/All")
+    @GetMapping("/inv/All")
     public List<Iventory> Allinv(){
         return inventoryService.Allinv();
     }
 
-    @DeleteMapping("/{id}")
+    @DeleteMapping("/inv/{id}")
     public void deleteinv(@PathVariable Long  id){
         inventoryService.deleteinv(id);
     }
