@@ -20,19 +20,19 @@ import java.util.Optional;
 
 @AllArgsConstructor
 @RestController
-@RequestMapping("/invoice")
+@RequestMapping("/kyria")
 public class FactureController {
 
     private final FactureService factureService;
     private final FactureRepository factureRepository;
 
-    @GetMapping
+    @GetMapping("invoice/list")
     public List<Facture> findAll(){return factureService.findAll();}
 
-    @GetMapping("/list/{id}")
+    @GetMapping("invoice/list/{id}")
     public Optional<Facture> getInvoice(@PathVariable int id){return factureService.getInvoice(id);}
 
-    @GetMapping("/search")
+    @GetMapping("invoice/search")
     public List<Facture> search(@RequestParam(value = "typeInvoice", required = false) String typeInvoice,
                                 @RequestParam(value = "reference", required = false) String reference,
                                 @RequestParam(value = "supplierRef", required = false) String supplierRef,
@@ -46,12 +46,12 @@ public class FactureController {
         return factureRepository.findAll(specification);
     }
 
-    @PostMapping("create")//{custId}/{supId}
+    @PostMapping("invoice/create")//{custId}/{supId}
     ResponseEntity<Facture> create(@RequestBody FactureDTO factureDTO/*,@PathVariable long custId,@PathVariable long supId*/){
         return new ResponseEntity<>(factureService.create(factureDTO/*,custId,supId*/), HttpStatus.CREATED);
     }
 
-    @GetMapping("/print/{id}")
+    @GetMapping("invoice/print/{id}")
     public void printPdf(HttpServletResponse response, @PathVariable int id) throws IOException {
         factureService.printPdf(response, id);
     }

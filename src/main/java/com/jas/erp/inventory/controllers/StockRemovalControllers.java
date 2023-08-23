@@ -8,19 +8,19 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-@RequestMapping("/remove")
+@RequestMapping("/kyria")
 @RestController
 @AllArgsConstructor
 public class StockRemovalControllers {
 
     private final StockRemovalService strService;
 
-    @PostMapping("/add/mag/{magId}/prod/{prodId}")
+    @PostMapping("remove/add/mag/{magId}/prod/{prodId}")
     public ResponseEntity<StockRemoval> addSort(@RequestBody StockRemovalDTO stockRemovalDTO, @PathVariable int magId, @PathVariable long prodId){
         return new ResponseEntity<>(strService.addSort(stockRemovalDTO,magId,prodId), HttpStatus.CREATED);
     }
 
-    @PostMapping("transfer/{magOut}/{magIn}/{prodId}")
+    @PostMapping("remove/transfer/{magOut}/{magIn}/{prodId}")
     public void transfer(@RequestBody StockRemovalDTO stockRemovalDTO, @PathVariable int magOut, @PathVariable int magIn, @PathVariable long prodId){
         strService.transfer(stockRemovalDTO,magOut,magIn,prodId);
     }

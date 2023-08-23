@@ -9,14 +9,14 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-@RequestMapping("/entry")
+@RequestMapping("/kyria")
 @AllArgsConstructor
 @RestController
 public class StockEntryControllers {
 
     private final StocksEntryService steService;
 
-    @PostMapping("/add/mag/{magId}/prod/{prodId}")
+    @PostMapping("entry/add/mag/{magId}/prod/{prodId}")
     public ResponseEntity<StocksEntry> addStock(@RequestBody StocksEntryDTO stocksEntryDTO,@PathVariable int magId,@PathVariable long prodId){
         return new ResponseEntity<>(steService.addStock(stocksEntryDTO,magId,prodId), HttpStatus.CREATED);
     }

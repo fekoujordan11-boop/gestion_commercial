@@ -19,30 +19,30 @@ import java.util.List;
 
 @AllArgsConstructor
 @RestController
-@RequestMapping("/Ddetails")
+@RequestMapping("/kyria")
 public class LivraisonDetailsController {
 
     private final LivraisonDetailsService livraisonDetailsService;
     private final LivraisonDetailsRepository livraisonDetailsRepository;
 
-    @GetMapping
+    @GetMapping("DDetails/list")
     public List<LivraisonDetails> findAll(){ return livraisonDetailsService.findAll();}
 
-    @DeleteMapping("/delete/{id}")
+    @DeleteMapping("DDetails/delete/{id}")
     public void delete(@PathVariable int id){
         livraisonDetailsService.delete(id);}
 
-    @PostMapping("/create")
+    @PostMapping("DDetails/create")
     public ResponseEntity<LivraisonDetails> create(@RequestBody LivraisonDetailsDTO livraisonDetailsDTO){
         return new ResponseEntity<>(livraisonDetailsService.create(livraisonDetailsDTO), HttpStatus.CREATED);
     }
 
-    @PutMapping("/update/{id}/liv/{ide}")
+    @PutMapping("DDetails/update/{id}/liv/{ide}")
     public ResponseEntity<LivraisonDetails> update(@RequestBody LivraisonDetailsDTO livraisonDetailsDTO,@PathVariable int id ,@PathVariable  int ide){
         return new ResponseEntity<>(livraisonDetailsService.update(livraisonDetailsDTO,id,ide), HttpStatus.CREATED);
     }
 
-    @GetMapping("/search")
+    @GetMapping("DDetails/search")
     public List<LivraisonDetails> search(
             @RequestParam(value = "productDesignation", required = false) String productDesignation,
             @RequestParam(value = "unitOrder", required = false) String unitOrder,
@@ -54,7 +54,7 @@ public class LivraisonDetailsController {
         return livraisonDetailsRepository.findAll(specification);
     }
 
-    @GetMapping("/print")
+    @GetMapping("DDetails/print")
     public String printPdf(HttpServletResponse response) throws IOException {
         response.setContentType("application/pdf");
         return livraisonDetailsService.printPdf(response,livraisonDetailsRepository.findAll());

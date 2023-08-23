@@ -17,41 +17,41 @@ import java.util.Optional;
 
 @AllArgsConstructor
 @RestController
-@RequestMapping("/payment")
+@RequestMapping("/kyria")
 public class ReglementController {
 
     private final ReglementService reglementService;
     private final ReglementRepository reglementRepository;
 
-    @GetMapping
+    @GetMapping("payment/list")
     public List<Reglement> findAll(){return reglementService.findAll();}
 
-    @GetMapping("/list/{id}")
+    @GetMapping("payment/list/{id}")
     public Optional<Reglement> getPayment(@PathVariable int id){return reglementService.getPayment(id);}
 
 
-    @PostMapping("/create/{custId}/{supId}")
+    @PostMapping("payment/create/{custId}/{supId}")
     public ResponseEntity<Reglement> create(@RequestBody ReglementDTO reglementDTO,@PathVariable long custId,@PathVariable long supId) throws Exception {
         return  new ResponseEntity<>(reglementService.create(reglementDTO,custId,supId), HttpStatus.CREATED);
     }
 
-    @PutMapping("/update")
+    @PutMapping("payment/update")
     public ResponseEntity<Reglement> update(@RequestBody ReglementDTO reglementDTO){
         return  new ResponseEntity<>(reglementService.update(reglementDTO), HttpStatus.CREATED);
     }
 
-    @GetMapping("/print")
+    @GetMapping("payment/print")
     public String printPdf(HttpServletResponse response) throws IOException {
         response.setContentType("application/pdf");
         return reglementService.printPdf(response,reglementRepository.findAll());
     }
 
-    @PostMapping("/confirm/{id}")
+    @PostMapping("payment/confirm/{id}")
     public Optional<Reglement> confirm(@PathVariable int id){
         return reglementService.confirmPayment(id);
     }
 
-    @DeleteMapping("{invId}/{payId}")
+    @DeleteMapping("payment/{invId}/{payId}")
     public void delete(@PathVariable int invId,@PathVariable int payId){reglementService.delete(invId,payId);}
 
 }

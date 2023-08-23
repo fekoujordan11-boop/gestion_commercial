@@ -11,17 +11,17 @@ import org.springframework.web.bind.annotation.*;
 
 @RestController
 @AllArgsConstructor
-@RequestMapping("contact")
+@RequestMapping("/kyria")
 public class ContactController {
 
     private final ContactService contactService;
 
-    @PostMapping("/add/{persId}")
+    @PostMapping("contact/add/{persId}")
     public ResponseEntity<Contact> add(@RequestBody ContactDTO contactDTO, @PathVariable long persId){
         return new ResponseEntity<>(contactService.add(contactDTO,persId), HttpStatus.CREATED);
     }
 
-    @PutMapping("/up/{id}/{persId}")
+    @PutMapping("contact/up/{id}/{persId}")
     public ResponseEntity<Contact> update(@RequestBody ContactDTO contactDTO, @PathVariable long id, @PathVariable long persId){
         return new ResponseEntity<>(contactService.update(contactDTO,id,persId), HttpStatus.CREATED);
     }

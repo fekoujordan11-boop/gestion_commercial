@@ -17,26 +17,26 @@ import java.util.List;
 import static com.itextpdf.kernel.pdf.PdfName.Sort;
 
 @RestController
-@RequestMapping("/person")
+@RequestMapping("/")
 @AllArgsConstructor
 public class PersonController {
     private final PersonService personService;
     private final PersonRepo personRepo;
 
-    @DeleteMapping("{id}")
+    @DeleteMapping("person/{id}")
     public void delete(@PathVariable  long id) {personService.delete(id);}
 
-    @PostMapping("/create")
+    @PostMapping("person/create")
     public ResponseEntity<Person> create(@RequestBody PersonDTO personDTO){
         return new ResponseEntity<>(personService.create(personDTO), HttpStatus.CREATED);
     }
 
-    @PutMapping("/update")
+    @PutMapping("person/update")
     public ResponseEntity<Person> update(@RequestBody PersonDTO personDTO){
         return new ResponseEntity<>(personService.update(personDTO), HttpStatus.CREATED);
     }
 
-    @GetMapping("/filter")
+    @GetMapping("person/filter")
     public List<Person> Filter(@RequestParam(value = "name",required = false) String name,
                                @RequestParam(value = "pseudo",required = false) String pseudo,
                                @RequestParam(value = "description",required = false) String description){
@@ -44,7 +44,7 @@ public class PersonController {
         return personRepo.findAll(specification);
     }
 
-    @GetMapping("/search")
+    @GetMapping("person/search")
     public List<Person> search(@RequestParam(value = "name", required = false) String name,
                                  @RequestParam(value = "pseudo", required = false) String pseudo) {
         Specification<Person> specification = Specification.where(PersonSpec.hasName(name).or(PersonSpec.hasPseudo(pseudo)));

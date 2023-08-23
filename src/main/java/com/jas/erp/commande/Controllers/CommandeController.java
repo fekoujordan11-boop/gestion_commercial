@@ -21,22 +21,22 @@ import java.util.Optional;
 
 @AllArgsConstructor
 @RestController
-@RequestMapping("/order")
+@RequestMapping("/kyria")
 public class CommandeController {
 
     private final CommandeService commandeService;
     private final CommandeRepository commandeRepository;
 
-    @DeleteMapping("{id}")
+    @DeleteMapping("order/{id}")
     public void delete(@PathVariable int id){commandeService.delete(id);}
 
-    @GetMapping
+    @GetMapping("order/list")
     public List<Commande> findAll(){return commandeService.findAll();}
 
-    @GetMapping("/list/{id}")
+    @GetMapping("order/list/{id}")
     public Optional<Commande> getOrder(@PathVariable  int id){return commandeService.getOrder(id);}
 
-    @GetMapping("/search")
+    @GetMapping("order/search")
     public List<Commande> search(@RequestParam(value = "object", required = false) String object,
                                  @RequestParam(value = "reference", required = false) String reference,
                                  @RequestParam(value = "TypeOrder", required = false) String typeOrder,
@@ -48,19 +48,19 @@ public class CommandeController {
         return commandeRepository.findAll(specification);
     }
 
-    @GetMapping("/print/{id}")
+    @GetMapping("order/print/{id}")
     public void printPdf(HttpServletResponse response, @PathVariable int id) throws IOException {
 //        response.setContentType("application/pdf");
          commandeService.printPdf(response, id);
     }
 
 
-    @PostMapping("create/{id}")
+    @PostMapping("order/create/{id}")
     ResponseEntity<Commande> create(@RequestBody CommandeDTO commandeDTO, @PathVariable long id){
         return new ResponseEntity<>(commandeService.create(commandeDTO,id), HttpStatus.CREATED);
     }
 
-    @PutMapping("update/{id}")
+    @PutMapping("order/update/{id}")
     ResponseEntity<Commande> update(@RequestBody CommandeDTO commandeDTO, @PathVariable long id){
         return new ResponseEntity<>(commandeService.update(commandeDTO,id), HttpStatus.CREATED);
     }

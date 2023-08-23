@@ -9,22 +9,22 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 
-@RequestMapping("/cont")
+@RequestMapping("/kyria")
 @RestController
 @AllArgsConstructor
 public class ContractController {
 
     private final Contractservice contractservice;
 
-    @DeleteMapping("{id}")
+    @DeleteMapping("contract/{id}")
     public void delete(@PathVariable long id){contractservice.delete(id);}
 
-    @PostMapping("/create/employee/{emId}")
+    @PostMapping("contract/create/employee/{emId}")
     public ResponseEntity<Contract> create(@RequestBody ContractDTO contractDTO, @PathVariable long emId){
         return new ResponseEntity<>(contractservice.create(contractDTO,emId), HttpStatus.CREATED);
     }
 
-    @PutMapping("/update/contract/{id}/employee/{emId}")
+    @PutMapping("contract/update/contract/{id}/employee/{emId}")
     public ResponseEntity<Contract> update(@RequestBody ContractDTO contractDTO, @PathVariable long id, @PathVariable long emId){
         return new ResponseEntity<>(contractservice.update(contractDTO,id,emId), HttpStatus.CREATED);
     }

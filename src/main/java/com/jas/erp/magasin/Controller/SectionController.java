@@ -17,7 +17,7 @@ import java.io.IOException;
 import java.util.List;
 
 @RestController
-@RequestMapping("/store/section")
+@RequestMapping("/kyria")
 public class SectionController {
 
     private final SectionRepository sectionRepository;
@@ -28,29 +28,29 @@ public class SectionController {
         this.sectionService = sectionService;
     }
 
-    @GetMapping
+    @GetMapping("section/list")
     public List<Section> getAllSection(){return sectionRepository.findAll();}
 
-    @GetMapping("{id}")
+    @GetMapping("section/{id}")
     public ResponseEntity<Section> getSectionById(@PathVariable int id){
         Section sec = sectionRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("la section n'existe pas pour l'id:" +id));
         return ResponseEntity.ok(sec);
     }
 
-    @PostMapping("/create/mag/{magId}/person/{perId}")
+    @PostMapping("section/create/mag/{magId}/person/{perId}")
     public ResponseEntity<Section> createSection(@RequestBody SectionDTO sectionDTO, @PathVariable int magId, @PathVariable long perId){
         return new ResponseEntity<>(sectionService.createSection(sectionDTO,magId,perId), HttpStatus.CREATED);
     }
 
-    @PutMapping("/update/sec/{id}/mag/{magId}/person/{perId}")
+    @PutMapping("section/update/sec/{id}/mag/{magId}/person/{perId}")
     public ResponseEntity<Section> updateSection(@RequestBody SectionDTO sectionDTO, @PathVariable int id, @PathVariable int magId, @PathVariable long perId){
         return new ResponseEntity<>(sectionService.updateSection(sectionDTO,id,magId,perId), HttpStatus.CREATED);
     }
 
-    @DeleteMapping("{id}")
+    @DeleteMapping("section/{id}")
     public void deleteSection(@PathVariable("id") int id){sectionService.deleteSection(id);}
 
-    @GetMapping("/search")
+    @GetMapping("section/search")
     public List<Section> searchSection(@RequestParam(value = "description", required = false) String sec_description,
                                        @RequestParam(value = "manager", required = false) String sec_manager) {
         Specification<Section> specification = Specification.where(SectionSpec.hasDescription(sec_description).or(SectionSpec.hasManager(sec_manager)));
@@ -58,7 +58,7 @@ public class SectionController {
     }
 
 
-    @GetMapping("/print")
+    @GetMapping("section/print")
     public String printPdf(HttpServletResponse response) throws IOException {
         response.setContentType("application/pdf");
         return sectionService.printPdf(response);
