@@ -17,7 +17,7 @@ import java.util.List;
 import static com.itextpdf.kernel.pdf.PdfName.Sort;
 
 @RestController
-@RequestMapping("/")
+@RequestMapping("/kyria")
 @AllArgsConstructor
 public class PersonController {
     private final PersonService personService;
