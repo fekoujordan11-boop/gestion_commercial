@@ -9,6 +9,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Optional;
 
 @RestController
 @RequestMapping("/kyria")
@@ -17,10 +18,14 @@ public class EmployeeController {
 
     private final EmployeeService employeeService;
 
+    @GetMapping("employe/{id}")
+    public Optional<Employee> employeById(long id) {return employeeService.employeById(id);}
+
     @DeleteMapping("employe/{id}")
     public void delete(@PathVariable long id){employeeService.delete(id);}
+
     @GetMapping("employe/list")
-    public List<Employee> liste(){return employeeService.Allemploye();}
+    public List<Employee> liste(){return employeeService.AllEmploye();}
 
     @PostMapping("employe/create")
     public ResponseEntity<Employee> create(@RequestBody EmployeeDTO employeeDTO){

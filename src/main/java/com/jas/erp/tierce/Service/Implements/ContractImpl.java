@@ -12,6 +12,8 @@ import org.springframework.stereotype.Service;
 import javax.persistence.EntityNotFoundException;
 import java.text.SimpleDateFormat;
 import java.util.Date;
+import java.util.List;
+import java.util.Optional;
 
 @Service
 @AllArgsConstructor
@@ -46,6 +48,12 @@ public class ContractImpl implements Contractservice {
 
     @Override
     public void delete(long id) {contractRepo.deleteById(id);}
+
+    @Override
+    public Optional<Contract> contractById(long id) {return contractRepo.findById(id);}
+
+    @Override
+    public List<Contract> listConctract() {return contractRepo.findAll();}
 
     private String generateContractRef() {
         long lastId;

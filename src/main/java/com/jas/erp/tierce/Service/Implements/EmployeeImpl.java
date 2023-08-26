@@ -8,6 +8,7 @@ import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 @AllArgsConstructor
@@ -48,7 +49,10 @@ public class EmployeeImpl implements EmployeeService {
     }
 
     @Override
-    public List<Employee> Allemploye() {return employeeRepo.findAll();}
+    public Optional<Employee> employeById(long id) {return employeeRepo.findById(id);}
+
+    @Override
+    public List<Employee> AllEmploye() {return employeeRepo.findAll();}
 
     @Override
     public void delete(long id) {employeeRepo.deleteById(id);}

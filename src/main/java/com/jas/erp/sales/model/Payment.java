@@ -52,4 +52,11 @@ public class Payment {
                 ", payment_state='" + payment_state + '\'' +
                 '}';
     }
+
+
+    public Date getTimestamp() {
+        Date currentDate = new Date();
+        currentDate.getTime();
+        return currentDate;
+    }
 }

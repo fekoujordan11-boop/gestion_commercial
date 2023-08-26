@@ -12,6 +12,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 @Service
 @AllArgsConstructor
@@ -48,5 +49,11 @@ public class PersonImpl implements PersonService {
 
     @Override
     public void delete(long id) {personrepo.deleteById(id);}
+
+    @Override
+    public Optional<Person> personById(long id) {return personrepo.findById(id);}
+
+    @Override
+    public List<Person> listPerson() {return personrepo.findAll();}
 
 }

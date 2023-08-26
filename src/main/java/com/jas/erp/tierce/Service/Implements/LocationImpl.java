@@ -10,6 +10,8 @@ import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import javax.persistence.EntityNotFoundException;
+import java.util.List;
+import java.util.Optional;
 
 @Service
 @AllArgsConstructor
@@ -41,4 +43,13 @@ public class LocationImpl implements LocationService {
         Location lo = locationRepo.findById(id).orElseThrow(EntityNotFoundException::new);
         return getLocation(locationDTO, piers_id, lo);
     }
+
+    @Override
+    public void delete(long id) {locationRepo.deleteById(id);}
+
+    @Override
+    public Optional<Location> locationById(long id) {return locationRepo.findById(id);}
+
+    @Override
+    public List<Location> list() {return locationRepo.findAll();}
 }
