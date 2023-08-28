@@ -33,5 +33,5 @@ eureka:
 
 springdoc:
   swagger-ui:
-    path: /swagger-ui-patient.html
+    path: /swagger-ui-commecial.html
     supported-submit-methods: method
