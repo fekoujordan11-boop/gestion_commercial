@@ -72,7 +72,7 @@ public class CashServiceImpl implements CashService {
 
     @Override
     public List<Payment> getCashPayment(Long cash_id,Date startDate, Date endDate) {
-        Cash cash = cashRepository.findById(cash_id).orElseThrow();
+        Cash cash = cashRepository.findById(cash_id).orElseThrow(()-> new ApiRequestException("cash don't exist"));
 
         // Vérifier si la caisse est valide pour l'année en cours
         Date currentDate = new Date();
