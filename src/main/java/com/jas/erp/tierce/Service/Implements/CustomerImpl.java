@@ -9,7 +9,6 @@ import com.jas.erp.tierce.model.MoralPerson;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
-import static com.jas.erp.tierce.Enums.DefaultPerson.MORALE;
 import static com.jas.erp.tierce.Enums.DefaultPerson.PHYSIQUE;
 
 @Service
@@ -24,7 +23,7 @@ public class CustomerImpl implements CustomerService {
 
         Customer cus = new Customer();
         cus.setIsDefault(customerDTO.getIsDefault());
-        cus.setStatuts(customerDTO.getStatuts());
+        cus.setStatus(customerDTO.getStatus());
         if (customerDTO.getIsDefault() == PHYSIQUE) {
             MoralPerson mp = mpService.create(customerDTO.getMoral_person());
             cus.setMoral_person(mp);
@@ -37,7 +36,7 @@ public class CustomerImpl implements CustomerService {
         Customer cus = new Customer();
         cus.setId(customerDTO.getId());
         cus.setIsDefault(customerDTO.getIsDefault());
-        cus.setStatuts(customerDTO.getStatuts());
+        cus.setStatus(customerDTO.getStatus());
         MoralPerson mp = mpService.update(customerDTO.getMoral_person());
         cus.setMoral_person(mp);
         return customerRepo.save(cus);
