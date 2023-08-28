@@ -37,12 +37,12 @@ public class SectionController {
         return ResponseEntity.ok(sec);
     }
 
-    @PostMapping("section/create/mag/{magId}/person/{perId}")
+    @PostMapping("section/create/magasin/{magId}/person/{perId}")
     public ResponseEntity<Section> createSection(@RequestBody SectionDTO sectionDTO, @PathVariable int magId, @PathVariable long perId){
         return new ResponseEntity<>(sectionService.createSection(sectionDTO,magId,perId), HttpStatus.CREATED);
     }
 
-    @PutMapping("section/update/sec/{id}/mag/{magId}/person/{perId}")
+    @PutMapping("section/update/sec/{id}/magasin/{magId}/person/{perId}")
     public ResponseEntity<Section> updateSection(@RequestBody SectionDTO sectionDTO, @PathVariable int id, @PathVariable int magId, @PathVariable long perId){
         return new ResponseEntity<>(sectionService.updateSection(sectionDTO,id,magId,perId), HttpStatus.CREATED);
     }

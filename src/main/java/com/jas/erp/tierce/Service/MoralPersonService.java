@@ -11,4 +11,5 @@ public interface MoralPersonService {
     MoralPerson update(MoralPersonDTO moralPersonDTO);
     void delete(long id);
     List<MoralPerson> liste();
+    MoralPerson updateStatus(MoralPersonDTO moralPersonDTO, long id);
 }

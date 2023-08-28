@@ -13,4 +13,5 @@ public interface CustomerService {
     void delete(long id);
     Optional<Customer> customerById(long id);
     List<Customer> listCustomer();
+    Customer updateStatus(CustomerDTO customerDTO, long id);
 }

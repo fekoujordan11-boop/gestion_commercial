@@ -14,4 +14,5 @@ public interface SupplierService {
     void delete(long id);
     List<Supplier> list();
     Optional<Supplier> supplierById(long id);
+    Supplier updateStatus(SupplierDTO supplierDTO, long id);
 }

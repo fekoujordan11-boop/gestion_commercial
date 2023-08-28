@@ -14,4 +14,5 @@ public interface EmployeeService {
     Optional<Employee> employeById(long id);
     List<Employee> AllEmploye();
     void delete(long id);
+    Employee updateStatus(EmployeeDTO employeeDTO, long id);
 }

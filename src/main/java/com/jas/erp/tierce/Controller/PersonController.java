@@ -43,6 +43,11 @@ public class PersonController {
         return new ResponseEntity<>(personService.update(personDTO), HttpStatus.CREATED);
     }
 
+    @PatchMapping("person/updateStatus/perId/{id}")
+    public ResponseEntity<Person> updateStatus(@RequestBody PersonDTO personDTO, @PathVariable long id){
+        return new ResponseEntity<>(personService.updateStatus(personDTO,id),HttpStatus.OK);
+    }
+
     @GetMapping("person/filter")
     public List<Person> Filter(@RequestParam(value = "name",required = false) String name,
                                @RequestParam(value = "pseudo",required = false) String pseudo,

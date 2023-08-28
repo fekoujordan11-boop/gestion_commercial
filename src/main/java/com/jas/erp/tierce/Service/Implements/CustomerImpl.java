@@ -9,11 +9,12 @@ import com.jas.erp.tierce.model.MoralPerson;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import javax.persistence.EntityNotFoundException;
 import java.util.List;
 import java.util.Optional;
 
 import static com.jas.erp.tierce.Enums.DefaultPerson.MORALE;
-import static com.jas.erp.tierce.Enums.DefaultPerson.PHYSIQUE;
+import static com.jas.erp.tierce.Enums.Statuts.DISABLED;
 
 @Service
 @AllArgsConstructor
@@ -27,8 +28,8 @@ public class CustomerImpl implements CustomerService {
 
         Customer cus = new Customer();
         cus.setIsDefault(customerDTO.getIsDefault());
-        cus.setStatuts(customerDTO.getStatuts());
-        if (customerDTO.getIsDefault() == PHYSIQUE) {
+        cus.setStatuts(DISABLED);
+        if (customerDTO.getIsDefault() == MORALE) {
             MoralPerson mp = mpService.create(customerDTO.getMoral_person());
             cus.setMoral_person(mp);
         }
@@ -40,7 +41,7 @@ public class CustomerImpl implements CustomerService {
         Customer cus = new Customer();
         cus.setId(customerDTO.getId());
         cus.setIsDefault(customerDTO.getIsDefault());
-        cus.setStatuts(customerDTO.getStatuts());
+        cus.setStatuts(DISABLED);
         if (customerDTO.getIsDefault() == MORALE) {
             MoralPerson mp = mpService.update(customerDTO.getMoral_person());
             cus.setMoral_person(mp);
@@ -56,4 +57,11 @@ public class CustomerImpl implements CustomerService {
 
     @Override
     public List<Customer> listCustomer() {return customerRepo.findAll();}
+
+    @Override
+    public Customer updateStatus(CustomerDTO customerDTO, long id) {
+        Customer cost = customerRepo.findById(id).orElseThrow(EntityNotFoundException::new);
+        cost.setStatuts(customerDTO.getStatuts());
+        return customerRepo.save(cost);
+    }
 }

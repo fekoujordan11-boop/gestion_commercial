@@ -8,6 +8,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import javax.ws.rs.Path;
 import java.util.List;
 import java.util.Optional;
 
@@ -35,6 +36,11 @@ public class EmployeeController {
     @PutMapping("employe/update")
     public ResponseEntity<Employee> update(@RequestBody EmployeeDTO employeeDTO){
         return  new ResponseEntity<>(employeeService.update(employeeDTO), HttpStatus.CREATED);
+    }
+
+    @PatchMapping("employe/updateStatus/emId/{id}")
+    public ResponseEntity<Employee> updateStatus(@RequestBody EmployeeDTO employeeDTO, @PathVariable long id){
+        return new ResponseEntity<>(employeeService.updateStatus(employeeDTO,id),HttpStatus.OK);
     }
 
 }

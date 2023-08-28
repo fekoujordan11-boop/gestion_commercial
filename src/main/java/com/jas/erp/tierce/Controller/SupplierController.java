@@ -37,7 +37,10 @@ public class SupplierController {
         return new ResponseEntity<>(supplierService.update(supplierDTO), HttpStatus.CREATED);
     }
 
-
+    @PatchMapping("supplier/updateStatus/supId/{id}")
+    public ResponseEntity<Supplier> updateStatus(@RequestBody SupplierDTO supplierDTO, @PathVariable long id){
+        return new ResponseEntity<>(supplierService.updateStatus(supplierDTO,id),HttpStatus.OK);
+    }
 
 
 

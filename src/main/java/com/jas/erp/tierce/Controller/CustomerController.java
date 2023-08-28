@@ -39,4 +39,9 @@ public class CustomerController {
         return new ResponseEntity<>(customerService.update(customerDTO), HttpStatus.CREATED);
     }
 
+    @PatchMapping("customer/updateStatus/cusId/{id}")
+    public ResponseEntity<Customer> updateStatus(@RequestBody CustomerDTO customerDTO, @PathVariable long id){
+        return new ResponseEntity<>(customerService.updateStatus(customerDTO,id),HttpStatus.OK);
+    }
+
 }

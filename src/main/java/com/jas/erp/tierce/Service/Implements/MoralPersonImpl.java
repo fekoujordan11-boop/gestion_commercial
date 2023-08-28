@@ -2,7 +2,6 @@ package com.jas.erp.tierce.Service.Implements;
 
 import com.jas.erp.tierce.DTO.MoralPersonDTO;
 import com.jas.erp.tierce.Enums.Devise;
-import com.jas.erp.tierce.Enums.Regime;
 import com.jas.erp.tierce.Repository.MoralPersonRepo;
 
 import com.jas.erp.tierce.Service.MoralPersonService;
@@ -14,6 +13,7 @@ import javax.persistence.EntityNotFoundException;
 import java.util.List;
 
 import static com.jas.erp.tierce.Enums.Regime.*;
+import static com.jas.erp.tierce.Enums.Statuts.DISABLED;
 
 @Service
 @AllArgsConstructor
@@ -27,6 +27,7 @@ MoralPersonImpl implements MoralPersonService {
     public MoralPerson create(MoralPersonDTO moralPersonDTO) {
 
         MoralPerson mp = new MoralPerson();
+        mp.setStatuts(DISABLED);
         return getMoralPerson(moralPersonDTO, mp);
     }
 
@@ -41,7 +42,6 @@ MoralPersonImpl implements MoralPersonService {
         mp.setDevise(Devise.FCFA);
         mp.setCompanyType(moralPersonDTO.getCompanyType());
         mp.setCompanyCategory(moralPersonDTO.getCompanyCategory());
-        mp.setStatuts(moralPersonDTO.getStatuts());
         mp.setRegime(moralPersonDTO.getRegime());
         if (moralPersonDTO.getRegime() == SIMPLIFIE || moralPersonDTO.getRegime() == IMPOT_LIBERATOIRE){
             mp.setTva(0);
@@ -63,4 +63,11 @@ MoralPersonImpl implements MoralPersonService {
 
     @Override
     public List<MoralPerson> liste() {return moralPersonRepo.findAll();}
+
+    @Override
+    public MoralPerson updateStatus(MoralPersonDTO moralPersonDTO, long id) {
+        MoralPerson mp = moralPersonRepo.findById(id).orElseThrow(EntityNotFoundException::new);
+        mp.setStatuts(moralPersonDTO.getStatuts());
+        return moralPersonRepo.save(mp);
+    }
 }

@@ -3,6 +3,7 @@ package com.jas.erp.tierce.Service.Implements;
 
 import com.jas.erp.tierce.DTO.LocationDTO;
 import com.jas.erp.tierce.DTO.PersonDTO;
+import com.jas.erp.tierce.Enums.Statuts;
 import com.jas.erp.tierce.Repository.PersonRepo;
 import com.jas.erp.tierce.Service.*;
 import com.jas.erp.tierce.model.*;
@@ -10,9 +11,12 @@ import lombok.AllArgsConstructor;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
+import javax.persistence.EntityNotFoundException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+
+import static com.jas.erp.tierce.Enums.Statuts.DISABLED;
 
 @Service
 @AllArgsConstructor
@@ -24,6 +28,7 @@ public class PersonImpl implements PersonService {
     @Override
     public Person create(PersonDTO personDTO) {
         Person piers = new Person();
+        piers.setStatuts(DISABLED);
         return getPerson(personDTO, piers);
     }
 
@@ -43,7 +48,6 @@ public class PersonImpl implements PersonService {
         piers.setIdCardDumber(personDTO.getIdCardDumber());
         piers.setName(personDTO.getName());
         piers.setPrenoms(personDTO.getPrenoms());
-        piers.setStatuts(personDTO.getStatuts());
         return personrepo.save(piers);
     }
 
@@ -55,5 +59,12 @@ public class PersonImpl implements PersonService {
 
     @Override
     public List<Person> listPerson() {return personrepo.findAll();}
+
+    @Override
+    public Person updateStatus(PersonDTO personDTO, long id) {
+        Person person = personrepo.findById(id).orElseThrow(EntityNotFoundException::new);
+        person.setStatuts(personDTO.getStatuts());
+        return personrepo.save(person);
+    }
 
 }

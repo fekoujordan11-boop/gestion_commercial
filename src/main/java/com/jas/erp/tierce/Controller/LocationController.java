@@ -37,6 +37,11 @@ public class LocationController {
         return new ResponseEntity<>(locService.update(locationDTO, id,piers_id), HttpStatus.CREATED);
     }
 
+    @PatchMapping("location/updateStatus/locId/{id}")
+    public ResponseEntity<Location> updateStatus(@RequestBody LocationDTO locationDTO, @PathVariable long id){
+       return new ResponseEntity<>(locService.updateStatus(locationDTO,id),HttpStatus.OK);
+    }
+
 
 
 

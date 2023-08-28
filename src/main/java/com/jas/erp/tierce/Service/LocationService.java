@@ -13,5 +13,6 @@ public interface LocationService {
     void delete(long id);
     Optional<Location> locationById(long id);
     List<Location> list();
+    Location updateStatus(LocationDTO locationDTO, long id);
 
 }

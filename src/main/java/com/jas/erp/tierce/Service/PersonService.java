@@ -13,4 +13,5 @@ public interface PersonService {
     void delete(long id);
     Optional<Person> personById(long id);
     List<Person> listPerson();
+    Person updateStatus(PersonDTO personDTO, long id);
 }
