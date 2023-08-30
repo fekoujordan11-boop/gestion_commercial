@@ -13,6 +13,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
+import java.util.Optional;
 
 import static com.itextpdf.kernel.pdf.PdfName.Sort;
 
@@ -22,6 +23,12 @@ import static com.itextpdf.kernel.pdf.PdfName.Sort;
 public class PersonController {
     private final PersonService personService;
     private final PersonRepo personRepo;
+
+    @GetMapping("person/{id}")
+    public Optional<Person> personById(@PathVariable long id){return personService.personById(id);}
+
+     @GetMapping("person/list")
+    public List<Person> listPerson(){return personService.listPerson();}
 
     @DeleteMapping("person/{id}")
     public void delete(@PathVariable  long id) {personService.delete(id);}
@@ -34,6 +41,11 @@ public class PersonController {
     @PutMapping("person/update")
     public ResponseEntity<Person> update(@RequestBody PersonDTO personDTO){
         return new ResponseEntity<>(personService.update(personDTO), HttpStatus.CREATED);
+    }
+
+    @PatchMapping("person/updateStatus/perId/{id}")
+    public ResponseEntity<Person> updateStatus(@RequestBody PersonDTO personDTO, @PathVariable long id){
+        return new ResponseEntity<>(personService.updateStatus(personDTO,id),HttpStatus.OK);
     }
 
     @GetMapping("person/filter")

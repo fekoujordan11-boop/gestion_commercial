@@ -9,6 +9,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.ResourceBundle;
 
 @RestController
 @RequestMapping("/kyria")
@@ -17,8 +18,9 @@ public class SalesRepresentativesController {
     private  final SalesRepresentativesService salesservice;
 
     @DeleteMapping("sales/{id}")
-    public void delete(long id) {salesservice.delete(id);}
-    @GetMapping
+    public void delete(@PathVariable long id) {salesservice.delete(id);}
+
+    @GetMapping("sales/list")
     public List<SalesRepresentatives> liste() {return salesservice.liste();}
 
     @PostMapping("sales/create")
@@ -29,6 +31,11 @@ public class SalesRepresentativesController {
     @PutMapping("sales/update")
      public ResponseEntity<SalesRepresentatives> update(@RequestBody SalesRepresentativesDTO salesRepresentativesDTO){
         return new ResponseEntity<>(salesservice.update(salesRepresentativesDTO), HttpStatus.CREATED);
+    }
+
+    @PatchMapping("sales/updateStatus/saleId/{id}")
+    public ResponseEntity<SalesRepresentatives> updateStatus(@RequestBody SalesRepresentativesDTO salesRepresentativesDTO, @PathVariable long id){
+        return new ResponseEntity<>(salesservice.updateStatus(salesRepresentativesDTO,id),HttpStatus.OK);
     }
 
 

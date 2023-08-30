@@ -31,5 +31,10 @@ public class MoralPersonController {
         return new ResponseEntity<>(moralPersonService.update(moralPersonDTO), HttpStatus.CREATED);
     }
 
+    @PatchMapping("moral/updateStatus/moralId/{id}")
+    public ResponseEntity<MoralPerson> updateStatus(@RequestBody MoralPersonDTO moralPersonDTO, @PathVariable long id){
+        return new ResponseEntity<>(moralPersonService.updateStatus(moralPersonDTO,id),HttpStatus.OK);
+    }
+
 
 }

@@ -9,12 +9,24 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+import java.util.Optional;
+
 @RestController
 @AllArgsConstructor
 @RequestMapping("/kyria")
 public class ContactController {
 
     private final ContactService contactService;
+
+    @DeleteMapping("contact/del/{id}")
+    public void deleteContact(@PathVariable long id) {contactService.delete(id);}
+
+    @GetMapping("contact/{id}")
+    public Optional<Contact> contactById(@PathVariable long id) {return contactService.contactById(id);}
+
+    @GetMapping("contact/list")
+    public List<Contact> listContact() {return contactService.listContact();}
 
     @PostMapping("contact/add/{persId}")
     public ResponseEntity<Contact> add(@RequestBody ContactDTO contactDTO, @PathVariable long persId){

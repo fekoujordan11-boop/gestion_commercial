@@ -53,7 +53,7 @@ public class Payment {
                 '}';
     }
 
-// getTime method
+
     public Date getTimestamp() {
         Date currentDate = new Date();
         currentDate.getTime();

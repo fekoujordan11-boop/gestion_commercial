@@ -12,7 +12,6 @@ public interface SalesRepresentativesService {
     SalesRepresentatives update(SalesRepresentativesDTO salesRepresentativesDTO);
     void delete(long id);
     List<SalesRepresentatives> liste();
-
-
+    SalesRepresentatives updateStatus(SalesRepresentativesDTO salesRepresentativesDTO, long id);
 
 }

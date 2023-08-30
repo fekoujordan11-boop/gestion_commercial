@@ -1,5 +1,6 @@
 package com.jas.erp.tierce.DTO;
 
+import com.jas.erp.tierce.Enums.Statuts;
 import lombok.Data;
 
 import java.util.Date;
@@ -15,4 +16,5 @@ public class EmployeeDTO {
     private String qualite;
     private String service;
     private String socialNumber;
+    private Statuts statuts;
 }

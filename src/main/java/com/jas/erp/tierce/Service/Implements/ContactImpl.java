@@ -11,6 +11,8 @@ import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import javax.persistence.EntityNotFoundException;
+import java.util.List;
+import java.util.Optional;
 
 @Service
 @AllArgsConstructor
@@ -44,4 +46,13 @@ public class ContactImpl implements ContactService {
         Contact con = contactRepo.findById(id).orElseThrow(EntityNotFoundException::new);
         return getContact(contactDTO, piersId, con);
     }
+
+    @Override
+    public void delete(long id) {contactRepo.deleteById(id);}
+
+    @Override
+    public Optional<Contact> contactById(long id) {return contactRepo.findById(id);}
+
+    @Override
+    public List<Contact> listContact() {return contactRepo.findAll();}
 }

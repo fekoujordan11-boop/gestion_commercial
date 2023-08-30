@@ -20,7 +20,7 @@ public class StockRemovalControllers {
         return new ResponseEntity<>(strService.addSort(stockRemovalDTO,magId,prodId), HttpStatus.CREATED);
     }
 
-    @PostMapping("remove/transfer/{magOut}/{magIn}/{prodId}")
+    @PostMapping("remove/transfer/magOut/{magOut}/magin/{magIn}/prod/{prodId}")
     public void transfer(@RequestBody StockRemovalDTO stockRemovalDTO, @PathVariable int magOut, @PathVariable int magIn, @PathVariable long prodId){
         strService.transfer(stockRemovalDTO,magOut,magIn,prodId);
     }
