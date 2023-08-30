@@ -76,6 +76,10 @@ public class PaymentServiceImpl implements PaymentService {
             totalPaymentsAmount += p.getPay_amount();
         }
 
+        if(invoice.getRemaining_amount() == 0.0){
+            payment.setStatus(Status.CONFIRMED);
+        }
+
         // Calculer le remaining_amount en soustrayant le montant total des paiements du discount_amount
         double remainingAmount = invoice.getDiscount_amount() - totalPaymentsAmount;
 
@@ -108,13 +112,6 @@ public class PaymentServiceImpl implements PaymentService {
         invoiceRepository.save(invoice);
     }
 
-
-
-    @Override
-    public Payment createPayment(PaymentDTO paymentDTO) {
-        Payment payment = new Payment();
-        return CenterPayment(paymentDTO, payment);
-    }
 
     @Override
     public Payment UpdatePayment(PaymentDTO paymentDTO) {
