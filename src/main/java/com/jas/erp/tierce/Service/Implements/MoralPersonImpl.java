@@ -13,7 +13,8 @@ import javax.persistence.EntityNotFoundException;
 import java.util.List;
 
 import static com.jas.erp.tierce.Enums.Regime.*;
-import static com.jas.erp.tierce.Enums.Statuts.DISABLED;
+import static com.jas.erp.tierce.Enums.Status.DISABLED;
+
 
 @Service
 @AllArgsConstructor
@@ -27,7 +28,7 @@ MoralPersonImpl implements MoralPersonService {
     public MoralPerson create(MoralPersonDTO moralPersonDTO) {
 
         MoralPerson mp = new MoralPerson();
-        mp.setStatuts(DISABLED);
+        mp.setStatus(DISABLED);
         return getMoralPerson(moralPersonDTO, mp);
     }
 
@@ -67,7 +68,7 @@ MoralPersonImpl implements MoralPersonService {
     @Override
     public MoralPerson updateStatus(MoralPersonDTO moralPersonDTO, long id) {
         MoralPerson mp = moralPersonRepo.findById(id).orElseThrow(EntityNotFoundException::new);
-        mp.setStatuts(moralPersonDTO.getStatuts());
+        mp.setStatus(moralPersonDTO.getStatus());
         return moralPersonRepo.save(mp);
     }
 }
