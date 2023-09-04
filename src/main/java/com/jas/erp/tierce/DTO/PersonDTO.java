@@ -1,10 +1,15 @@
 package com.jas.erp.tierce.DTO;
 
-import com.jas.erp.tierce.Enums.Status;
+
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
+import com.jas.erp.tierce.Enums.DefaultPerson;
+import com.jas.erp.tierce.Enums.Statuts;
 import lombok.Data;
 
+import javax.persistence.Column;
+import javax.validation.constraints.NotEmpty;
+import javax.validation.constraints.NotNull;
 import java.util.Date;
 
 @Data
@@ -30,6 +35,10 @@ public class PersonDTO {
     @ApiModelProperty(required = true)
     private String prenoms;
     @ApiModelProperty(required = true)
-    private Status status;
+    private Statuts status;
+    private Boolean isSupplier;
+    private Boolean isCustomer;
+    private DefaultPerson defaultPerson;
+    private MoralPersonDTO moralPerson;
 
 }
