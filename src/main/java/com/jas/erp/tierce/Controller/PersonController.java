@@ -2,6 +2,7 @@ package com.jas.erp.tierce.Controller;
 
 import com.jas.erp.tierce.DTO.PersonDTO;
 import com.jas.erp.tierce.Repository.PersonRepo;
+import com.jas.erp.tierce.Service.Implements.PersonImpl;
 import com.jas.erp.tierce.Service.PersonService;
 import com.jas.erp.tierce.Specification.PersonSpec;
 import com.jas.erp.tierce.model.Person;
@@ -12,6 +13,10 @@ import org.springframework.data.jpa.domain.Specification;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
+import javax.annotation.PostConstruct;
+import javax.validation.Valid;
+import java.text.ParseException;
 import java.util.List;
 import java.util.Optional;
 
@@ -23,9 +28,14 @@ import static com.itextpdf.kernel.pdf.PdfName.Sort;
 public class PersonController {
     private final PersonService personService;
     private final PersonRepo personRepo;
+    private final PersonImpl personImpl;
 
-    @GetMapping("person/{id}")
-    public Optional<Person> personById(@PathVariable long id){return personService.personById(id);}
+
+//    @GetMapping("person/{id}")
+//    public Optional<Person> personById(@PathVariable long id){return personService.personById(id);}
+
+    @PostConstruct
+    public void initCompany() throws ParseException {personImpl.intiCompany();}
 
      @GetMapping("person/list")
     public List<Person> listPerson(){return personService.listPerson();}
@@ -34,17 +44,17 @@ public class PersonController {
     public void delete(@PathVariable  long id) {personService.delete(id);}
 
     @PostMapping("person/create")
-    public ResponseEntity<Person> create(@RequestBody PersonDTO personDTO){
+    public ResponseEntity<Person> create(@RequestBody @Valid PersonDTO personDTO){
         return new ResponseEntity<>(personService.create(personDTO), HttpStatus.CREATED);
     }
 
     @PutMapping("person/update")
-    public ResponseEntity<Person> update(@RequestBody PersonDTO personDTO){
+    public ResponseEntity<Person> update(@RequestBody @Valid PersonDTO personDTO){
         return new ResponseEntity<>(personService.update(personDTO), HttpStatus.CREATED);
     }
 
     @PatchMapping("person/updateStatus/perId/{id}")
-    public ResponseEntity<Person> updateStatus(@RequestBody PersonDTO personDTO, @PathVariable long id){
+    public ResponseEntity<Person> updateStatus(@RequestBody @Valid PersonDTO personDTO, @PathVariable long id){
         return new ResponseEntity<>(personService.updateStatus(personDTO,id),HttpStatus.OK);
     }
 

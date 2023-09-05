@@ -2,6 +2,7 @@ package com.jas.erp.tierce.model;
 
 import com.fasterxml.jackson.annotation.JsonBackReference;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
+import com.jas.erp.tierce.Enums.DefaultPerson;
 import com.jas.erp.tierce.Enums.Statuts;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -23,21 +24,35 @@ public class Person {
     @Column(nullable = false)
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long id;
+    @Column(nullable = false)
     private String  bankAccountNumber;
+    @Column(nullable = false)
     private String bankName ;
     private String description;
+    @Column(nullable = false)
     private String gender;
+    @Column(nullable = false)
     private Date id_CardDelivranceDate;
+    @Column(nullable = false)
     private String idCardDumber;
     @CreationTimestamp
     @Column(updatable = false)
     private Date creation_date;
     @UpdateTimestamp
     private Date last_update;
+    @Column(nullable = false)
     private String name;
+    @Column(nullable = false)
     private String prenoms;
     @Enumerated(EnumType.STRING)
-    private Statuts statuts;
+    @Column(nullable = false)
+    private Statuts status;
+    @OneToOne
+    private MoralPerson moralPerson;
+    private Boolean isSupplier;
+    private Boolean isCustomer;
+    @Enumerated(EnumType.STRING)
+    private DefaultPerson defaultPerson;
     @OneToMany(mappedBy = "userId", cascade = CascadeType.ALL)
     @JsonManagedReference
     private List<Location> address = new ArrayList<>();

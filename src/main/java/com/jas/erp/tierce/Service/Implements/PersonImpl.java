@@ -4,6 +4,8 @@ package com.jas.erp.tierce.Service.Implements;
 import com.jas.erp.tierce.DTO.LocationDTO;
 import com.jas.erp.tierce.DTO.PersonDTO;
 
+import com.jas.erp.tierce.Enums.*;
+import com.jas.erp.tierce.Repository.MoralPersonRepo;
 import com.jas.erp.tierce.Repository.PersonRepo;
 import com.jas.erp.tierce.Service.*;
 import com.jas.erp.tierce.model.*;
@@ -12,11 +14,15 @@ import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 import javax.persistence.EntityNotFoundException;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
+import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 import java.util.Optional;
 
-import static com.jas.erp.tierce.Enums.Status.DISABLED;
+import static com.jas.erp.tierce.Enums.Regime.*;
 
 
 @Service
@@ -24,12 +30,52 @@ import static com.jas.erp.tierce.Enums.Status.DISABLED;
 public class PersonImpl implements PersonService {
 
     private final PersonRepo personrepo;
+    private final MoralPersonService mpService;
+    private final MoralPersonRepo moralPersonRepo;
 
+    public void intiCompany() throws ParseException {
+
+        MoralPerson mp = new MoralPerson();
+        mp.setId(1L);
+        mp.setRaisonSocial("JAS sarl");
+        mp.setLogo("jas");
+        mp.setNUI("qsqzaefze656qz6e85d");
+        mp.setTaxPayerNumber("sq4d6s4d");
+        mp.setTradeRegister("6qs69s7d");
+        mp.setWebsite("wwww.jassarl.com");
+        mp.setDescription("company");
+        mp.setDevise(Devise.FCFA);
+        mp.setCompanyType(CompanyType.PRIVE);
+        mp.setCompanyCategory(CompanyCategory.SARL);
+        mp.setRegime(SIMPLIFIE);
+        mp.setTva(19.25);
+        moralPersonRepo.save(mp);
+
+        Person piers = new Person();
+        piers.setId(1L);
+        piers.setBankAccountNumber("1111144789");
+        piers.setBankName("CCA");
+        piers.setDescription("personal user");
+        piers.setGender("MALE");
+        SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy");
+        Date date = sdf.parse("12/10/2023");
+        piers.setId_CardDelivranceDate(date);
+        piers.setIdCardDumber("154byfg");
+        piers.setName("daneil");
+        piers.setPrenoms("dani");
+        piers.setIsCustomer(true);
+        piers.setIsSupplier(true);
+        piers.setDefaultPerson(DefaultPerson.MORALE);
+        piers.setMoralPerson(mp);
+        piers.setStatus(Statuts.DISABLED);
+        personrepo.save(piers);
+
+    }
 
     @Override
     public Person create(PersonDTO personDTO) {
         Person piers = new Person();
-        piers.setStatus(DISABLED);
+        piers.setStatus(Statuts.DISABLED);
         return getPerson(personDTO, piers);
     }
 
@@ -49,6 +95,13 @@ public class PersonImpl implements PersonService {
         piers.setIdCardDumber(personDTO.getIdCardDumber());
         piers.setName(personDTO.getName());
         piers.setPrenoms(personDTO.getPrenoms());
+        piers.setIsCustomer(personDTO.getIsCustomer());
+        piers.setIsSupplier(personDTO.getIsSupplier());
+        piers.setDefaultPerson(personDTO.getDefaultPerson());
+        if (personDTO.getDefaultPerson() == DefaultPerson.MORALE){
+            MoralPerson mp = mpService.create(personDTO.getMoralPerson());
+            piers.setMoralPerson(mp);
+        }
         return personrepo.save(piers);
     }
 
