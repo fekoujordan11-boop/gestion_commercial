@@ -30,16 +30,18 @@ import java.util.Set;
 @Service
 @AllArgsConstructor
 public class ProductServiceImpl implements ProductService {
+
     private final ProductRepo productRepo;
     private final CategoriesRepo categoryRepo;
     private final UnitRepo unitRepo;
+    private final StorageService storageService;
     private final LevelRepo levelRepo;
     private final ProductLineRepo productLineRepo;
     private final InventoryRepository inventoryRepository;
     private final QrService qrService;
 
     @Override
-    public Product createProd(ProductDTO productDTO, MultipartFile[] file, int width, int height) {
+    public Product createProd(ProductDTO productDTO, MultipartFile file, int width, int height) throws IOException {
         Product product = new Product();
         product.setDescription(productDTO.getDescription());
         product.setDesignation(productDTO.getDesignation());
@@ -63,15 +65,18 @@ public class ProductServiceImpl implements ProductService {
         byte[] qrcode = qrService.generateQR(productDTO,width,height);
         product.setQrCode(qrcode);
         qrService.saveQrcode(productDTO,width,height);
-        try{
-            Set<Media> img= uploadimg(file);
-            product.setMedia(img);
-           return productRepo.save(product);
-        }catch (Exception e){
-            System.out.println(e.getMessage());
-            return null;
-        }
+        product.setMedia(storageService.uploadImage(file));
+//        try{
+//            Set<Media> img= uploadimg(file);
+//            product.setMedia(img);
+//           return productRepo.save(product);
+//        }catch (Exception e){
+//            System.out.println(e.getMessage());
+//            return null;
+//        }
+        return product;
     }
+
 
     public Set<Media> uploadimg(MultipartFile[] multipartFiles) throws IOException {
         Set<Media> img = new HashSet<>();

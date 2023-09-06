@@ -44,10 +44,15 @@ public class Product {
     @ManyToOne
     private Iventory iventory;
 
-    @ManyToMany(fetch = FetchType.EAGER, cascade = CascadeType.ALL)
+//    @ManyToMany(fetch = FetchType.EAGER, cascade = CascadeType.ALL)
+//    @JoinTable(name = "prod_media", joinColumns = {@JoinColumn(name = "prod_id")},
+//            inverseJoinColumns = {@JoinColumn(name = "media_id")})
+//    private Set<Media>  media;
+
+    @OneToOne(fetch = FetchType.EAGER, cascade = CascadeType.ALL)
     @JoinTable(name = "prod_media", joinColumns = {@JoinColumn(name = "prod_id")},
-            inverseJoinColumns = {@JoinColumn(name = "media_id")})
-    private Set<Media>  media;
+            inverseJoinColumns = {@JoinColumn(name = "file_id")})
+    private FileData  media;
 
     @OneToMany(mappedBy = "products",cascade = CascadeType.ALL)
     @JsonManagedReference
