@@ -4,7 +4,6 @@ import com.jas.erp.produit.DTOS.ProductDTO;
 import com.jas.erp.produit.Models.Category;
 import com.jas.erp.produit.Models.Iventory;
 import com.jas.erp.produit.Models.Level;
-import com.jas.erp.produit.Models.Media;
 import com.jas.erp.produit.Models.Product;
 import com.jas.erp.produit.Models.Productline;
 import com.jas.erp.produit.Models.Unit;
@@ -65,31 +64,12 @@ public class ProductServiceImpl implements ProductService {
         byte[] qrcode = qrService.generateQR(productDTO,width,height);
         product.setQrCode(qrcode);
         qrService.saveQrcode(productDTO,width,height);
-        product.setMedia(storageService.uploadImage(file));
-//        try{
-//            Set<Media> img= uploadimg(file);
-//            product.setMedia(img);
-//           return productRepo.save(product);
-//        }catch (Exception e){
-//            System.out.println(e.getMessage());
-//            return null;
-//        }
-        return product;
+        product.setMedia(storageService.uploadImageToFileSystem(file));
+        return productRepo.save(product);
     }
 
 
-    public Set<Media> uploadimg(MultipartFile[] multipartFiles) throws IOException {
-        Set<Media> img = new HashSet<>();
-        for(MultipartFile file: multipartFiles){
-            Media imga = new Media(
-                    file.getOriginalFilename(),
-                    file.getContentType(),
-                    file.getBytes()
-            );
-            img.add(imga);
-        }
-        return img;
-    }
+
     @Override
     public Product Update(ProductDTO productDTO) {
         Product product=new Product();

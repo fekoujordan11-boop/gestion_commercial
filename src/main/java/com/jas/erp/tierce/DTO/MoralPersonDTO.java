@@ -29,5 +29,5 @@ public class MoralPersonDTO {
     private CompanyCategory companyCategory;
     private CompanyType companyType;
     private Regime regime;
-    private Statuts statuts;
+    private Statuts status;
 }

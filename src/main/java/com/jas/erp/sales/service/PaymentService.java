@@ -6,7 +6,7 @@ import java.util.List;
 
 public interface PaymentService {
 
-   Payment createPayment(PaymentDTO paymentDTO);
+//   Payment createPayment(PaymentDTO paymentDTO);
    Payment UpdatePayment(PaymentDTO paymentDTO);
    Payment createPaymentAndAssignToCash(PaymentDTO paymentDTO, Long cashId,Long inv_id) throws Exception;
    List<Payment> getAllPayment();

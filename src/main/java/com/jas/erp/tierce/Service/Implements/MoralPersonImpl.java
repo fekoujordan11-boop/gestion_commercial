@@ -2,6 +2,7 @@ package com.jas.erp.tierce.Service.Implements;
 
 import com.jas.erp.tierce.DTO.MoralPersonDTO;
 import com.jas.erp.tierce.Enums.Devise;
+import com.jas.erp.tierce.Enums.Statuts;
 import com.jas.erp.tierce.Repository.MoralPersonRepo;
 
 import com.jas.erp.tierce.Service.MoralPersonService;
@@ -13,7 +14,7 @@ import javax.persistence.EntityNotFoundException;
 import java.util.List;
 
 import static com.jas.erp.tierce.Enums.Regime.*;
-import static com.jas.erp.tierce.Enums.Status.DISABLED;
+
 
 
 @Service
@@ -28,7 +29,7 @@ MoralPersonImpl implements MoralPersonService {
     public MoralPerson create(MoralPersonDTO moralPersonDTO) {
 
         MoralPerson mp = new MoralPerson();
-        mp.setStatus(DISABLED);
+        mp.setStatus(Statuts.DISABLED);
         return getMoralPerson(moralPersonDTO, mp);
     }
 

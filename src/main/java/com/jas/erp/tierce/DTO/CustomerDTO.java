@@ -8,6 +8,6 @@ import lombok.Data;
 public class CustomerDTO {
     private long id ;
     private DefaultPerson isDefault;
-    private Statuts statuts;
+    private Statuts status;
     private MoralPersonDTO moral_person;
 }

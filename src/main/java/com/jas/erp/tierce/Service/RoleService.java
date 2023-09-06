@@ -19,6 +19,6 @@ public interface RoleService {
     void printPdf(HttpServletResponse response, Roles roles)throws IOException;
     void printCostSupp(HttpServletResponse response, Roles roles, DefaultPerson defaultPerson)throws IOException;
     void printTiers(HttpServletResponse response, long id)throws IOException;
-    List<Object> listePerson(Roles roles);
+//    List<Object> listePerson(Roles roles);
     List<RolePerson> listeAllByPerson();
 }

@@ -15,6 +15,6 @@ public class LocationDTO {
     private String postcode;
     private long userId;
     private GeographicalArea geographicalArea;
-    private Statuts statuts;
+    private Statuts status;
 
 }

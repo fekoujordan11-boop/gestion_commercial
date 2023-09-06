@@ -57,7 +57,7 @@ public class LivraisonImpl implements LivraisonService {
         del.setCommande(ord);
         del.setOrders(String.valueOf(ord.getTypeOrder()));
         del.setReference(generateDeliveryNumber());
-        del.setSupplier(del.getCommande().getRolePerson().getSupplier().getMoral_person().getRaisonSocial());
+        del.setSupplier(del.getCommande().getPerson().getMoralPerson().getRaisonSocial());
         del.setDeliveryDate(livraisonDTO.getDelivery());
 
             List<LivraisonDetails> livraisonDetails = new ArrayList<>();
@@ -89,7 +89,7 @@ public class LivraisonImpl implements LivraisonService {
         del.setCommande(ord);
         del.setOrders(String.valueOf(ord.getTypeOrder()));
         del.setReference(generateDeliveryNumber());
-        del.setSupplier(del.getCommande().getRolePerson().getSupplier().getMoral_person().getRaisonSocial());
+        del.setSupplier(del.getCommande().getPerson().getMoralPerson().getRaisonSocial());
         del.setDeliveryDate(livraisonDTO.getDelivery());
 
         List<LivraisonDetails> livraisonDetails = new ArrayList<>();

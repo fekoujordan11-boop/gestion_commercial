@@ -35,7 +35,7 @@ public class PersonController {
 //    public Optional<Person> personById(@PathVariable long id){return personService.personById(id);}
 
     @PostConstruct
-    public void initCompany() throws ParseException {personImpl.intiCompany();}
+    public void initCompany() throws ParseException {personImpl.initPerson();}
 
      @GetMapping("person/list")
     public List<Person> listPerson(){return personService.listPerson();}

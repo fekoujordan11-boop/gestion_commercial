@@ -21,7 +21,7 @@ public class Supplier {
     @Enumerated(EnumType.STRING)
     private DefaultPerson isDefault;
     @Enumerated(EnumType.STRING)
-    private Statuts statuts;
+    private Statuts status;
     @OneToOne(cascade = CascadeType.ALL)
     @JoinColumn( name="moralperson_id" )
     private MoralPerson moral_person;

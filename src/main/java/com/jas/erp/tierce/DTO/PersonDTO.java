@@ -7,9 +7,6 @@ import com.jas.erp.tierce.Enums.DefaultPerson;
 import com.jas.erp.tierce.Enums.Statuts;
 import lombok.Data;
 
-import javax.persistence.Column;
-import javax.validation.constraints.NotEmpty;
-import javax.validation.constraints.NotNull;
 import java.util.Date;
 
 @Data

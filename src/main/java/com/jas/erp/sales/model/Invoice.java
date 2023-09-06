@@ -3,7 +3,7 @@ package com.jas.erp.sales.model;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 import com.jas.erp.commande.Models.Commande;
 import com.jas.erp.sales.Enums.TypeOrder;
-import jdk.jfr.Percentage;
+
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;

@@ -49,10 +49,10 @@ public class Product {
 //            inverseJoinColumns = {@JoinColumn(name = "media_id")})
 //    private Set<Media>  media;
 
-    @OneToOne(fetch = FetchType.EAGER, cascade = CascadeType.ALL)
-    @JoinTable(name = "prod_media", joinColumns = {@JoinColumn(name = "prod_id")},
-            inverseJoinColumns = {@JoinColumn(name = "file_id")})
-    private FileData  media;
+//    @OneToOne(fetch = FetchType.EAGER, cascade = CascadeType.ALL)
+//    @JoinTable(name = "prod_media", joinColumns = {@JoinColumn(name = "prod_id")},
+//            inverseJoinColumns = {@JoinColumn(name = "file_id")})
+    private String  media;
 
     @OneToMany(mappedBy = "products",cascade = CascadeType.ALL)
     @JsonManagedReference

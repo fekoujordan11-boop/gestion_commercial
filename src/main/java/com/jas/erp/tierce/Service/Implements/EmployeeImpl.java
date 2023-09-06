@@ -2,6 +2,7 @@ package com.jas.erp.tierce.Service.Implements;
 
 import com.jas.erp.tierce.DTO.EmployeeDTO;
 
+import com.jas.erp.tierce.Enums.Statuts;
 import com.jas.erp.tierce.Repository.EmployeeRepo;
 import com.jas.erp.tierce.Service.EmployeeService;
 import com.jas.erp.tierce.model.Employee;
@@ -12,7 +13,7 @@ import javax.persistence.EntityNotFoundException;
 import java.util.List;
 import java.util.Optional;
 
-import static com.jas.erp.tierce.Enums.Status.DISABLED;
+
 
 
 @Service
@@ -32,7 +33,7 @@ public class EmployeeImpl implements EmployeeService {
         em.setQualité(employeeDTO.getQualite());
         em.setService(employeeDTO.getService());
         em.setSocialNumber(employeeDTO.getSocialNumber());
-        em.setStatus(DISABLED);
+        em.setStatus(Statuts.DISABLED);
         return employeeRepo.save(em);
     }
 
@@ -65,7 +66,7 @@ public class EmployeeImpl implements EmployeeService {
     @Override
     public Employee updateStatus(EmployeeDTO employeeDTO, long id) {
         Employee em = employeeRepo.findById(id).orElseThrow(EntityNotFoundException::new);
-        em.setStatus(employeeDTO.getStatuts());
+        em.setStatus(employeeDTO.getStatus());
         return employeeRepo.save(em);
     }
 }

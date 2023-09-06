@@ -11,5 +11,5 @@ public class SalesRepresentativesDTO {
     private String description;
     private String sdcard_file;
     private String reference;
-    private Statuts statuts;
+    private Statuts status;
 }

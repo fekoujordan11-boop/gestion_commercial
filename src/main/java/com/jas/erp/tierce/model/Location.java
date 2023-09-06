@@ -26,7 +26,7 @@ public class Location {
     @Enumerated(EnumType.STRING)
     private GeographicalArea geographicalArea;
     @Enumerated(EnumType.STRING)
-    private Statuts statuts;
+    private Statuts status;
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "person_id",referencedColumnName = "id")
     @JsonBackReference

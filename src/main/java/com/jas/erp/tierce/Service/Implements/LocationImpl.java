@@ -1,6 +1,7 @@
 package com.jas.erp.tierce.Service.Implements;
 
 import com.jas.erp.tierce.DTO.LocationDTO;
+import com.jas.erp.tierce.Enums.Statuts;
 import com.jas.erp.tierce.Repository.LocationRepo;
 import com.jas.erp.tierce.Repository.PersonRepo;
 import com.jas.erp.tierce.Service.LocationService;
@@ -13,7 +14,7 @@ import javax.persistence.EntityNotFoundException;
 import java.util.List;
 import java.util.Optional;
 
-import static com.jas.erp.tierce.Enums.Status.DISABLED;
+
 
 
 @Service
@@ -25,7 +26,7 @@ public class LocationImpl implements LocationService {
     @Override
     public Location create(LocationDTO locationDTO, long piers_id) {
         Location lo = new Location();
-        lo.setStatus(DISABLED);
+        lo.setStatus(Statuts.DISABLED);
         return getLocation(locationDTO, piers_id, lo);
     }
 

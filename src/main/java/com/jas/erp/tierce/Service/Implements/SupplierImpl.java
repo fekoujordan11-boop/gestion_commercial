@@ -2,6 +2,7 @@ package com.jas.erp.tierce.Service.Implements;
 
 import com.jas.erp.tierce.DTO.SupplierDTO;
 
+import com.jas.erp.tierce.Enums.Statuts;
 import com.jas.erp.tierce.Repository.SupplierRepo;
 import com.jas.erp.tierce.Service.MoralPersonService;
 import com.jas.erp.tierce.Service.SupplierService;
@@ -16,7 +17,6 @@ import java.util.Optional;
 
 import static com.jas.erp.tierce.Enums.DefaultPerson.MORALE;
 
-import static com.jas.erp.tierce.Enums.Status.DISABLED;
 
 
 @Service
@@ -31,7 +31,7 @@ public class SupplierImpl implements SupplierService {
 
         Supplier sp = new Supplier();
         sp.setIsDefault(supplierDTO.getIsDefault());
-        sp.setStatus(DISABLED);
+        sp.setStatus(Statuts.DISABLED);
         if (supplierDTO.getIsDefault() == MORALE) {
             MoralPerson mp = mpService.create(supplierDTO.getMoral_person());
             sp.setMoral_person(mp);
