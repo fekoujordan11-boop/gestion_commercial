@@ -1,6 +1,7 @@
 package com.jas.erp.tierce.Service.Implements;
 
 import com.jas.erp.tierce.DTO.SalesRepresentativesDTO;
+import com.jas.erp.tierce.Enums.Statuts;
 import com.jas.erp.tierce.Repository.SalesreprentativesRepo;
 import com.jas.erp.tierce.Service.SalesRepresentativesService;
 import com.jas.erp.tierce.model.SalesRepresentatives;
@@ -10,7 +11,7 @@ import org.springframework.stereotype.Service;
 import javax.persistence.EntityNotFoundException;
 import java.util.List;
 
-import static com.jas.erp.tierce.Enums.Status.DISABLED;
+
 
 
 @Service
@@ -26,7 +27,7 @@ public class SalesRepresentativesImpl implements SalesRepresentativesService {
         sp.setDescription(salesRepresentativesDTO.getDescription());
         sp.setIdCard_file(salesRepresentativesDTO.getSdcard_file());
         sp.setReference(generateRef());
-        sp.setStatus(DISABLED);
+        sp.setStatus(Statuts.DISABLED);
         return salesreprentativesRepo.save(sp);
     }
 

@@ -44,5 +44,5 @@ public class MoralPerson {
     @Enumerated(EnumType.STRING)
     private Regime regime;
     @Enumerated(EnumType.STRING)
-    private Statuts statuts;
+    private Statuts status;
 }

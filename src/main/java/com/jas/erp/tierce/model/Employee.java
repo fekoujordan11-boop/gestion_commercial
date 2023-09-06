@@ -26,7 +26,7 @@ public class Employee {
     private String service;
     private String socialNumber;
     @Enumerated(EnumType.STRING)
-    private Statuts statuts;
+    private Statuts status;
     @OneToOne(mappedBy = "person")
     @JsonBackReference
     private RolePerson rolePerson;

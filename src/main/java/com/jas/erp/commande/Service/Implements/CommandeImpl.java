@@ -27,9 +27,11 @@ import com.itextpdf.layout.element.Table;
 import com.itextpdf.layout.property.TextAlignment;
 import com.jas.erp.produit.Models.Product;
 import com.jas.erp.produit.Repositories.ProductRepo;
+import com.jas.erp.tierce.Repository.PersonRepo;
 import com.jas.erp.tierce.Repository.RoleRepo;
 import com.jas.erp.tierce.model.Contact;
 import com.jas.erp.tierce.model.Location;
+import com.jas.erp.tierce.model.Person;
 import com.jas.erp.tierce.model.RolePerson;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -52,14 +54,15 @@ public class CommandeImpl implements CommandeService {
     private final CommandeRepository commandeRepository;
     private  final CommandeDetailsRepository commandeDetailsRepository;
     private  final ProductRepo productRepo;
-    private final RoleRepo roleRepo;
+    private final PersonRepo personRepo;
 
 
     @Override
     public Commande create(CommandeDTO commandeDTO, long id) {
         Commande com = new Commande();
-        RolePerson rp = roleRepo.findById(id).orElseThrow(EntityNotFoundException::new);
-        com.setRolePerson(rp);
+
+        Person rp = personRepo.findById(id).orElseThrow(EntityNotFoundException::new);
+        com.setPerson(rp);
         com.setTypeOrder(commandeDTO.getTypeOrder());
         List<CommandeDetails> orderDetails = new ArrayList<>();
         for (CommandeDetailDTO commandeDetailDTO : commandeDTO.getCommandeDetails()){
@@ -75,7 +78,7 @@ public class CommandeImpl implements CommandeService {
         return commandeRepository.save(com);
     }
 
-    private void getCommandes(CommandeDTO commandeDTO, Commande com, RolePerson rp, List<CommandeDetails> orderDetails, CommandeDetailDTO commandeDetailDTO, CommandeDetails cmd) {
+    private void getCommandes(CommandeDTO commandeDTO, Commande com, Person rp, List<CommandeDetails> orderDetails, CommandeDetailDTO commandeDetailDTO, CommandeDetails cmd) {
         Product product = productRepo.findById(commandeDetailDTO.getProduct()).orElseThrow(EntityNotFoundException::new);
         cmd.setProductDesignation(product.getDesignation());
         cmd.setProductReference(product.getReference());
@@ -84,27 +87,63 @@ public class CommandeImpl implements CommandeService {
         cmd.setQuantity(commandeDetailDTO.getQuantity());
         double pht = cmd.getQuantity() * cmd.getUnitPrice();
         double dr = 0;
+        double ttc1 = 0;
+        double ttc = 0;
         if (commandeDTO.getTypeOrder() == SALES){
             cmd.setDiscountRates(commandeDetailDTO.getDiscountRates());
             if (cmd.getDiscountRates() != 0){
                 dr = pht * (cmd.getDiscountRates()/100);
                 cmd.setPretaxTotal(pht - dr);
+                sales(commandeDetailDTO,com,cmd);
             }else{
                 cmd.setPretaxTotal(pht);
+                sales(commandeDetailDTO,com,cmd);
             }
         }else if (commandeDTO.getTypeOrder() == PURCHASE){
-            cmd.setPretaxTotal(pht);
+//            Person rps = personRepo.findById(1L).orElseThrow(EntityNotFoundException::new);
+//            com.setPerson(rp);
+//            cmd.setPretaxTotal(pht);
+//            if (rps.getMoralPerson().getRegime() == SIMPLIFIE){
+//                cmd.setIncomeTAxe(commandeDetailDTO.getIncommodeTAAxe());
+//                cmd.setIncomeAmount(cmd.getPretaxTotal() * (cmd.getIncomeTAxe()/100));
+//                ttc = pht +  cmd.getIncomeAmount();
+//                cmd.setTotalPrice(ttc);
+//            }else
+//            if (rps.getMoralPerson().getRegime() == REEL){
+//                cmd.setValueAddTAxe(rp.getMoralPerson().getTva());
+//                cmd.setIncomeTAxe(commandeDetailDTO.getIncommodeTAAxe());
+//                cmd.setIncomeAmount(cmd.getPretaxTotal() * (cmd.getIncomeTAxe()/100));
+//                ttc1 = cmd.getPretaxTotal() * (cmd.getValueAddTAxe()/100);
+//                ttc = pht + ttc1 + cmd.getIncomeAmount();
+//                cmd.setAmountAddTAxe(ttc1);
+//                cmd.setTotalPrice(ttc);
+//            }else
+//            if (rps.getMoralPerson().getRegime() == IMPOT_LIBERATOIRE){}
+                cmd.setTotalPrice(cmd.getPretaxTotal());
+
         }
+
+        cmd.setProduct(product);
+        cmd.setCommande(com);
+        orderDetails.add(cmd);
+    }
+
+
+    public void sales(CommandeDetailDTO commandeDetailDTO,Commande com,CommandeDetails cmd){
+
+        Person rp = personRepo.findById(1L).orElseThrow(EntityNotFoundException::new);
+        com.setPerson(rp);
+        double pht = cmd.getQuantity() * cmd.getUnitPrice();
         double ttc1 = 0;
         double ttc = 0;
-        if (rp.getSupplier().getMoral_person().getRegime() == SIMPLIFIE){
+        if (rp.getMoralPerson().getRegime() == SIMPLIFIE){
             cmd.setIncomeTAxe(commandeDetailDTO.getIncommodeTAAxe());
             cmd.setIncomeAmount(cmd.getPretaxTotal() * (cmd.getIncomeTAxe()/100));
             ttc = pht +  cmd.getIncomeAmount();
             cmd.setTotalPrice(ttc);
         }else
-        if (rp.getSupplier().getMoral_person().getRegime() == REEL){
-            cmd.setValueAddTAxe(rp.getSupplier().getMoral_person().getTva());
+        if (rp.getMoralPerson().getRegime() == REEL){
+            cmd.setValueAddTAxe(rp.getMoralPerson().getTva());
             cmd.setIncomeTAxe(commandeDetailDTO.getIncommodeTAAxe());
             cmd.setIncomeAmount(cmd.getPretaxTotal() * (cmd.getIncomeTAxe()/100));
             ttc1 = cmd.getPretaxTotal() * (cmd.getValueAddTAxe()/100);
@@ -112,20 +151,17 @@ public class CommandeImpl implements CommandeService {
             cmd.setAmountAddTAxe(ttc1);
             cmd.setTotalPrice(ttc);
         }else
-        if (rp.getSupplier().getMoral_person().getRegime() == IMPOT_LIBERATOIRE){
+        if (rp.getMoralPerson().getRegime() == IMPOT_LIBERATOIRE){
             cmd.setTotalPrice(cmd.getPretaxTotal());
         }
-        cmd.setProduct(product);
-        cmd.setCommande(com);
-        orderDetails.add(cmd);
     }
 
     @Override
     public Commande update(CommandeDTO commandeDTO, long id) {
         Commande com = new Commande();
         com.setId(commandeDTO.getId());
-        RolePerson rp = roleRepo.findById(id).orElseThrow(EntityNotFoundException::new);
-        com.setRolePerson(rp);
+        Person rp = personRepo.findById(id).orElseThrow(EntityNotFoundException::new);
+        com.setPerson(rp);
         com.setTypeOrder(commandeDTO.getTypeOrder());
         List<CommandeDetails> orderDetails = new ArrayList<>();
         for (CommandeDetailDTO commandeDetailDTO : commandeDTO.getCommandeDetails()){
@@ -224,21 +260,21 @@ public class CommandeImpl implements CommandeService {
         bilshi.addCell(new Cell(0,4).add("Shipping/Billing Information").setBold()
                 .setTextAlignment(TextAlignment.CENTER).setBorder(Border.NO_BORDER).setFontSize(12.5f));
 
-        bilshi.addCell(new Cell().add("Name supplier:").setBorder(Border.NO_BORDER).setBold().setBold());
-        bilshi.addCell(new Cell().add(commande.getRolePerson().getSupplier().getMoral_person().getRaisonSocial()).setBorder(Border.NO_BORDER).setTextAlignment(TextAlignment.LEFT));
-        bilshi.addCell(new Cell().add("localisation:").setBorder(Border.NO_BORDER).setBold().setTextAlignment(TextAlignment.RIGHT));
-        for (Location loc : commande.getRolePerson().getSupplier().getRolePerson().getPerson().getAddress()){
-            bilshi.addCell(new Cell().add(loc.getAddress()).setBorder(Border.NO_BORDER));
-        }
-        bilshi.addCell(new Cell().add("RCCM:").setBorder(Border.NO_BORDER).setBold().setBold());
-        bilshi.addCell(new Cell().add(commande.getRolePerson().getSupplier().getMoral_person().getTradeRegister()).setBorder(Border.NO_BORDER).setTextAlignment(TextAlignment.LEFT));
-        bilshi.addCell(new Cell().add("N°Contribuable:").setBorder(Border.NO_BORDER).setBold().setBold().setTextAlignment(TextAlignment.RIGHT));
-        bilshi.addCell(new Cell().add(commande.getRolePerson().getSupplier().getMoral_person().getNUI()).setBorder(Border.NO_BORDER));
-
-        bilshi.addCell(new Cell().add("Tel:").setBorder(Border.NO_BORDER).setBold().setBold());
-        for (Contact con : commande.getRolePerson().getSupplier().getRolePerson().getPerson().getContacts()){
-            bilshi.addCell(new Cell().add(con.getConMobilePhoneNumber()).setBorder(Border.NO_BORDER).setTextAlignment(TextAlignment.LEFT));
-        }
+//        bilshi.addCell(new Cell().add("Name supplier:").setBorder(Border.NO_BORDER).setBold().setBold());
+//        bilshi.addCell(new Cell().add(commande.getRolePerson().getSupplier().getMoral_person().getRaisonSocial()).setBorder(Border.NO_BORDER).setTextAlignment(TextAlignment.LEFT));
+//        bilshi.addCell(new Cell().add("localisation:").setBorder(Border.NO_BORDER).setBold().setTextAlignment(TextAlignment.RIGHT));
+//        for (Location loc : commande.getRolePerson().getSupplier().getRolePerson().getPerson().getAddress()){
+//            bilshi.addCell(new Cell().add(loc.getAddress()).setBorder(Border.NO_BORDER));
+//        }
+//        bilshi.addCell(new Cell().add("RCCM:").setBorder(Border.NO_BORDER).setBold().setBold());
+//        bilshi.addCell(new Cell().add(commande.getRolePerson().getSupplier().getMoral_person().getTradeRegister()).setBorder(Border.NO_BORDER).setTextAlignment(TextAlignment.LEFT));
+//        bilshi.addCell(new Cell().add("N°Contribuable:").setBorder(Border.NO_BORDER).setBold().setBold().setTextAlignment(TextAlignment.RIGHT));
+//        bilshi.addCell(new Cell().add(commande.getRolePerson().getSupplier().getMoral_person().getNUI()).setBorder(Border.NO_BORDER));
+//
+//        bilshi.addCell(new Cell().add("Tel:").setBorder(Border.NO_BORDER).setBold().setBold());
+//        for (Contact con : commande.getRolePerson().getSupplier().getRolePerson().getPerson().getContacts()){
+//            bilshi.addCell(new Cell().add(con.getConMobilePhoneNumber()).setBorder(Border.NO_BORDER).setTextAlignment(TextAlignment.LEFT));
+//        }
         bilshi.addCell(new Cell().add("Date livraison:").setBorder(Border.NO_BORDER).setBold().setBold().setTextAlignment(TextAlignment.RIGHT));
         bilshi.addCell(new Cell().add(dateFormat.format(commande.getDeliveryDateDesired())).setBorder(Border.NO_BORDER));
 

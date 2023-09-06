@@ -66,7 +66,7 @@ public class FactureImpl implements FactureService {
         facture.setCustomerRef(commande.getReference());
         facture.setTypeOrder(String.valueOf(commande.getTypeOrder()));
         facture.setReference(generateInvoiceNumber());
-        facture.setSupplierRef(commande.getRolePerson().getSupplier().getMoral_person().getRaisonSocial());
+        facture.setSupplierRef(commande.getPerson().getMoralPerson().getRaisonSocial());
         facture.setValidationDate(LocalDate.now().plusDays(30));
         facture.setStatut(Statut.ON_HOLD);
         facture.setTotalAmountLetter(commande.getTotalAmountLetter());

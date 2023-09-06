@@ -26,8 +26,8 @@ public class RolePersonController {
 
     private final RoleService roleService;
 
-    @GetMapping("role/person/{roles}")
-    public List<Object> listePerson(@PathVariable Roles roles){return roleService.listePerson(roles);}
+//    @GetMapping("role/person/{roles}")
+//    public List<Object> listePerson(@PathVariable Roles roles){return roleService.listePerson(roles);}
 
     @GetMapping("role/person")
     public List<RolePerson> listeAllByPerson(){return roleService.listeAllByPerson();}

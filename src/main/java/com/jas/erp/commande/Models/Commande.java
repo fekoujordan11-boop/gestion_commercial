@@ -62,9 +62,9 @@ public class Commande {
 //    private Supplier supplier;
 
     @ManyToOne
-    @JoinColumn(name = "role", referencedColumnName = "id")
+    @JoinColumn(name = "person", referencedColumnName = "id")
     @JsonBackReference
-    private RolePerson rolePerson;
+    private Person Person;
 
     @OneToMany(mappedBy = "commande", cascade = CascadeType.ALL,fetch=FetchType.EAGER)
     @JsonManagedReference

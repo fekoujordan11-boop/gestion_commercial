@@ -77,14 +77,14 @@ public class CommandmentsImpl implements CommandeDetailsService {
         }
         double ttc1 = 0;
         double ttc = 0;
-        if (cmd.getCommande().getRolePerson().getSupplier().getMoral_person().getRegime() == SIMPLIFIE){
+        if (cmd.getCommande().getPerson().getMoralPerson().getRegime() == SIMPLIFIE){
             cmd.setIncomeTAxe(commandeDetailDTO.getIncommodeTAAxe());
             cmd.setIncomeAmount(cmd.getPretaxTotal() * (cmd.getIncomeTAxe()/100));
             ttc = pht +  cmd.getIncomeAmount();
             cmd.setTotalPrice(ttc);
         }else
-        if (cmd.getCommande().getRolePerson().getSupplier().getMoral_person().getRegime() == REEL){
-            cmd.setValueAddTAxe(cmd.getCommande().getRolePerson().getSupplier().getMoral_person().getTva());
+        if (cmd.getCommande().getPerson().getMoralPerson().getRegime()  == REEL){
+            cmd.setValueAddTAxe(cmd.getCommande().getPerson().getMoralPerson().getTva());
             cmd.setIncomeTAxe(commandeDetailDTO.getIncommodeTAAxe());
             cmd.setIncomeAmount(cmd.getPretaxTotal() * (cmd.getIncomeTAxe()/100));
             ttc1 = cmd.getPretaxTotal() * (cmd.getValueAddTAxe()/100);
@@ -92,7 +92,7 @@ public class CommandmentsImpl implements CommandeDetailsService {
             cmd.setAmountAddTAxe(ttc1);
             cmd.setTotalPrice(ttc);
         }else
-        if (cmd.getCommande().getRolePerson().getCustomer().getMoral_person().getRegime() == IMPOT_LIBERATOIRE){
+        if (cmd.getCommande().getPerson().getMoralPerson().getRegime()  == IMPOT_LIBERATOIRE){
             cmd.setTotalPrice(cmd.getPretaxTotal());
         }
         commande.getCommandeDetails().add(cmd);

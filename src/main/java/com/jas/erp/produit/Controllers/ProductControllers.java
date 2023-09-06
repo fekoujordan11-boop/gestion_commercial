@@ -14,6 +14,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
+import java.io.IOException;
 import java.util.List;
 import java.util.Optional;
 
@@ -31,7 +32,7 @@ public class ProductControllers {
     }
 
     @PostMapping(value={"/product/create"},consumes = {MediaType.MULTIPART_FORM_DATA_VALUE})
-    public Product createProd(@RequestPart ProductDTO productDTO, @RequestPart MultipartFile[] file, int width, int height) {
+    public Product createProd(@RequestPart ProductDTO productDTO, @RequestPart MultipartFile file, int width, int height) throws IOException {
         log.info("creating product..........");
         return productService.createProd(productDTO,file,width,height);
         }

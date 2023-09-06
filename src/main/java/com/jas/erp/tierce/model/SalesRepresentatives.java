@@ -25,7 +25,7 @@ public class SalesRepresentatives {
     private String idCard_file;
     private String reference;
     @Enumerated(EnumType.STRING)
-    private Statuts statuts;
+    private Statuts status;
     @OneToOne(mappedBy = "person")
     @JsonBackReference
     private RolePerson rolePerson;

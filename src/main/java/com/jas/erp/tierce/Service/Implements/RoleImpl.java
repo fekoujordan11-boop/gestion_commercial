@@ -57,24 +57,44 @@ public class RoleImpl implements RoleService {
         Person per = personSer.create(roleDTO.getPerson());
         rp.setPerson(per);
         rp.setRole(roleDTO.getRole());
+//        switch (roleDTO.getRole()) {
+//            case EMPLOYEE -> {
+//               Employee em = emService.create(roleDTO.getJob());
+//                rp.setJob(em);
+//            }
+//            case SALESREPRESENTATIVE -> {
+//                SalesRepresentatives sp = spService.create(roleDTO.getSales());
+//                rp.setSales(sp);
+//            }
+//             case SUPPLIER -> {
+//                Supplier sup = supService.create(roleDTO.getSupplier());
+//                rp.setSupplier(sup);
+//            }
+//             case CUSTOMER -> {
+//                Customer cus = cusService.create(roleDTO.getCustomer());
+//                rp.setCustomer(cus);
+//            }
+//            default -> throw new IllegalStateException("Unexpected value: " + roleDTO.getRole());
+//        }
         switch (roleDTO.getRole()) {
-            case EMPLOYEE -> {
-               Employee em = emService.create(roleDTO.getJob());
+            case EMPLOYEE:
+                Employee em = emService.create(roleDTO.getJob());
                 rp.setJob(em);
-            }
-            case SALESREPRESENTATIVE -> {
+                break;
+            case SALESREPRESENTATIVE:
                 SalesRepresentatives sp = spService.create(roleDTO.getSales());
                 rp.setSales(sp);
-            }
-             case SUPPLIER -> {
+                break;
+            case SUPPLIER:
                 Supplier sup = supService.create(roleDTO.getSupplier());
                 rp.setSupplier(sup);
-            }
-             case CUSTOMER -> {
+                break;
+            case CUSTOMER:
                 Customer cus = cusService.create(roleDTO.getCustomer());
                 rp.setCustomer(cus);
-            }
-            default -> throw new IllegalStateException("Unexpected value: " + roleDTO.getRole());
+                break;
+            default:
+                throw new IllegalStateException("Unexpected value: " + roleDTO.getRole());
         }
 
         return roleRepo.save(rp);
@@ -85,33 +105,33 @@ public class RoleImpl implements RoleService {
     public List<ListeCustomer> findAllByCustomer(){return roleRepo.findAllByCustomer();}
     public List<ListeEmployee> findAllByEmployee(){return roleRepo.findAllByEmployee();}
 
-    @Override
-    public List<Object> listePerson(Roles roles) {
-        List<Object> resultList = new ArrayList<>();
-        switch (roles) {
-            case EMPLOYEE -> {
-                List<ListeEmployee> employeeList = findAllByEmployee();
-                resultList.addAll(employeeList);
-            }
-            case CUSTOMER -> {
-                List<ListeCustomer> customerList = findAllByCustomer();
-                resultList.addAll(customerList);
-            }
-            case SALESREPRESENTATIVE -> {
-                List<ListeSales> salesList = findAllBySales();
-                resultList.addAll(salesList);
-            }
-            case SUPPLIER -> {
-                List<ListeSupplier> supplierList = findAllBySupplier();
-                resultList.addAll(supplierList);
-            }
-            default -> {
-                // Gérer le cas par défaut ou les autres rôles
-                throw new ApiRequestException("Role non Specifié");
-            }
-        }
-        return resultList;
-    }
+//    @Override
+//    public List<Object> listePerson(Roles roles) {
+//        List<Object> resultList = new ArrayList<>();
+//        switch (roles) {
+//            case EMPLOYEE -> {
+//                List<ListeEmployee> employeeList = findAllByEmployee();
+//                resultList.addAll(employeeList);
+//            }
+//            case CUSTOMER -> {
+//                List<ListeCustomer> customerList = findAllByCustomer();
+//                resultList.addAll(customerList);
+//            }
+//            case SALESREPRESENTATIVE -> {
+//                List<ListeSales> salesList = findAllBySales();
+//                resultList.addAll(salesList);
+//            }
+//            case SUPPLIER -> {
+//                List<ListeSupplier> supplierList = findAllBySupplier();
+//                resultList.addAll(supplierList);
+//            }
+//            default -> {
+//                // Gérer le cas par défaut ou les autres rôles
+//                throw new ApiRequestException("Role non Specifié");
+//            }
+//        }
+//        return resultList;
+//    }
 
     @Override
     public List<RolePerson> listeAllByPerson() {return roleRepo.findAllRole();}
@@ -201,7 +221,7 @@ public class RoleImpl implements RoleService {
                     threeCol.addCell(new Cell().add(rolePerson.getPerson().getGender()).setTextAlignment(TextAlignment.CENTER));
                     threeCol.addCell(new Cell().add(String.valueOf(rolePerson.getSales().getCommissionRate())).setTextAlignment(TextAlignment.CENTER));
                     threeCol.addCell(new Cell().add(rolePerson.getSales().getDescription()).setTextAlignment(TextAlignment.CENTER));
-                    threeCol.addCell(new Cell().add(String.valueOf(rolePerson.getSales().getStatuts())).setTextAlignment(TextAlignment.CENTER));
+                    threeCol.addCell(new Cell().add(String.valueOf(rolePerson.getSales().getStatus())).setTextAlignment(TextAlignment.CENTER));
                     threeCol.addCell(new Cell().add(rolePerson.getSales().getReference()).setTextAlignment(TextAlignment.CENTER));
                 }
             }

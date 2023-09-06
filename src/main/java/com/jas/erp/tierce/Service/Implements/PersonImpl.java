@@ -32,9 +32,8 @@ public class PersonImpl implements PersonService {
     private final PersonRepo personrepo;
     private final MoralPersonService mpService;
     private final MoralPersonRepo moralPersonRepo;
-
-    public void intiCompany() throws ParseException {
-
+    @Override
+    public void initPerson() throws ParseException {
         MoralPerson mp = new MoralPerson();
         mp.setId(1L);
         mp.setRaisonSocial("JAS sarl");

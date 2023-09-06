@@ -1,6 +1,7 @@
 package com.jas.erp.tierce.Service.Implements;
 
 import com.jas.erp.tierce.DTO.CustomerDTO;
+import com.jas.erp.tierce.Enums.Statuts;
 import com.jas.erp.tierce.Repository.CustomerRepo;
 import com.jas.erp.tierce.Service.CustomerService;
 import com.jas.erp.tierce.Service.MoralPersonService;
@@ -14,7 +15,7 @@ import java.util.List;
 import java.util.Optional;
 
 import static com.jas.erp.tierce.Enums.DefaultPerson.MORALE;
-import static com.jas.erp.tierce.Enums.Status.DISABLED;
+
 
 
 @Service
@@ -29,7 +30,7 @@ public class CustomerImpl implements CustomerService {
 
         Customer cus = new Customer();
         cus.setIsDefault(customerDTO.getIsDefault());
-        cus.setStatus(DISABLED);
+        cus.setStatus(Statuts.DISABLED);
         if (customerDTO.getIsDefault() == MORALE) {
             MoralPerson mp = mpService.create(customerDTO.getMoral_person());
             cus.setMoral_person(mp);
@@ -42,7 +43,6 @@ public class CustomerImpl implements CustomerService {
         Customer cus = new Customer();
         cus.setId(customerDTO.getId());
         cus.setIsDefault(customerDTO.getIsDefault());
-        cus.setStatus(DISABLED);
         if (customerDTO.getIsDefault() == MORALE) {
             MoralPerson mp = mpService.update(customerDTO.getMoral_person());
             cus.setMoral_person(mp);
