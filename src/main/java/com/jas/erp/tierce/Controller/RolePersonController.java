@@ -14,6 +14,7 @@ import lombok.AllArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
@@ -29,12 +30,12 @@ public class RolePersonController {
 //    @GetMapping("role/person/{roles}")
 //    public List<Object> listePerson(@PathVariable Roles roles){return roleService.listePerson(roles);}
 
-    @GetMapping("role/person")
+    @GetMapping( "role/person")
     public List<RolePerson> listeAllByPerson(){return roleService.listeAllByPerson();}
 
     @PostMapping("role/create")
-    public ResponseEntity<RolePerson> create(@RequestBody RoleDTO roleDTO){
-        return new ResponseEntity<>(roleService.create(roleDTO), HttpStatus.CREATED);
+    public ResponseEntity<RolePerson> create(@RequestPart RoleDTO roleDTO, @RequestPart MultipartFile logo){
+        return new ResponseEntity<>(roleService.create(roleDTO,logo), HttpStatus.CREATED);
     }
 
     @GetMapping("role/print/{role}")
@@ -42,15 +43,15 @@ public class RolePersonController {
         roleService.printPdf(response,role);
     }
 
- @GetMapping("role/print/{defaultPerson}/{role}")
-    public void printCostSupp(HttpServletResponse response, @PathVariable Roles role, @PathVariable DefaultPerson defaultPerson) throws IOException {
-         roleService.printCostSupp(response,role,defaultPerson);
-    }
-
-    @GetMapping("role/prints/{id}")
-    public void printTiers(HttpServletResponse response,@PathVariable long id) throws IOException {
-        roleService.printTiers(response,id);
-    }
+// @GetMapping("role/print/{defaultPerson}/{role}")
+//    public void printCostSupp(HttpServletResponse response, @PathVariable Roles role, @PathVariable DefaultPerson defaultPerson) throws IOException {
+//         roleService.printCostSupp(response,role,defaultPerson);
+//    }
+//
+//    @GetMapping("role/prints/{id}")
+//    public void printTiers(HttpServletResponse response,@PathVariable long id) throws IOException {
+//        roleService.printTiers(response,id);
+//    }
 
 
 }

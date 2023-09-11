@@ -15,7 +15,7 @@ public class RoleDTO {
     private PersonDTO person;
     private SalesRepresentativesDTO sales;
     private EmployeeDTO job;
-    private CustomerDTO customer;
-    private SupplierDTO supplier;
+//    private CustomerDTO customer;
+//    private SupplierDTO supplier;
 
 }

@@ -13,6 +13,7 @@ import org.springframework.data.jpa.domain.Specification;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
 import javax.annotation.PostConstruct;
 import javax.validation.Valid;
@@ -43,14 +44,14 @@ public class PersonController {
     @DeleteMapping("person/{id}")
     public void delete(@PathVariable  long id) {personService.delete(id);}
 
-    @PostMapping("person/create")
-    public ResponseEntity<Person> create(@RequestBody @Valid PersonDTO personDTO){
-        return new ResponseEntity<>(personService.create(personDTO), HttpStatus.CREATED);
+    @PostMapping(value = {"person/create"})
+    public ResponseEntity<Person> create(@RequestPart @Valid PersonDTO personDTO, @RequestPart MultipartFile logo){
+        return new ResponseEntity<>(personService.create(personDTO,logo), HttpStatus.CREATED);
     }
 
     @PutMapping("person/update")
-    public ResponseEntity<Person> update(@RequestBody @Valid PersonDTO personDTO){
-        return new ResponseEntity<>(personService.update(personDTO), HttpStatus.CREATED);
+    public ResponseEntity<Person> update(@RequestPart @Valid PersonDTO personDTO, @RequestPart MultipartFile logo){
+        return new ResponseEntity<>(personService.update(personDTO,logo), HttpStatus.CREATED);
     }
 
     @PatchMapping("person/updateStatus/perId/{id}")
