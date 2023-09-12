@@ -1,13 +1,11 @@
 package com.jas.erp.PersonnalAccount.Service.Imp;
 
-import com.jas.erp.PersonnalAccount.DTO.PersonnalAccountDTO;
+
 import com.jas.erp.PersonnalAccount.Model.PersonalAccount;
 import com.jas.erp.PersonnalAccount.Repository.PersonalAccountRepo;
 import com.jas.erp.PersonnalAccount.Service.PersonalAccountService;
-import com.jas.erp.tierce.DTO.PersonDTO;
-import com.jas.erp.tierce.DTO.RoleDTO;
 import com.jas.erp.tierce.Repository.RoleRepo;
-import com.jas.erp.tierce.model.Person;
+
 import com.jas.erp.tierce.model.RolePerson;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -27,6 +25,7 @@ public class PersonalAccountImpl implements PersonalAccountService {
     public PersonalAccount create(long id) {
         PersonalAccount pers = new PersonalAccount();
         RolePerson rp = roleRepo.findById(id).orElseThrow(EntityNotFoundException::new);
+        pers.setRolePerson(rp);
         pers.setAccountName(rp.getPerson().getName());
 //        pers.setCreatorName(personalDTO.getCreatorName());
         pers.setReference(generateAccountRef());

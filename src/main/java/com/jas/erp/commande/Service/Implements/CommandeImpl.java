@@ -161,7 +161,6 @@ public class CommandeImpl implements CommandeService {
         Commande com = new Commande();
         com.setId(commandeDTO.getId());
         Person rp = personRepo.findById(id).orElseThrow(EntityNotFoundException::new);
-        com.setPerson(rp);
         com.setTypeOrder(commandeDTO.getTypeOrder());
         List<CommandeDetails> orderDetails = new ArrayList<>();
         for (CommandeDetailDTO commandeDetailDTO : commandeDTO.getCommandeDetails()){
