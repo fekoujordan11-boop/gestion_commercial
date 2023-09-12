@@ -1,23 +1,22 @@
 package com.jas.erp.tierce.Service.Implements;
 
 
-import com.jas.erp.tierce.DTO.LocationDTO;
-import com.jas.erp.tierce.DTO.PersonDTO;
 
+import com.jas.erp.tierce.DTO.PersonDTO;
 import com.jas.erp.tierce.Enums.*;
 import com.jas.erp.tierce.Repository.MoralPersonRepo;
 import com.jas.erp.tierce.Repository.PersonRepo;
 import com.jas.erp.tierce.Service.*;
 import com.jas.erp.tierce.model.*;
 import lombok.AllArgsConstructor;
-import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
+import org.springframework.web.multipart.MultipartFile;
 
 import javax.persistence.EntityNotFoundException;
+import java.io.IOException;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
-import java.time.LocalDate;
-import java.util.ArrayList;
+
 import java.util.Date;
 import java.util.List;
 import java.util.Optional;
@@ -32,6 +31,7 @@ public class PersonImpl implements PersonService {
     private final PersonRepo personrepo;
     private final MoralPersonService mpService;
     private final MoralPersonRepo moralPersonRepo;
+    private final StorageLogoService storeSer;
     @Override
     public void initPerson() throws ParseException {
         MoralPerson mp = new MoralPerson();
@@ -72,20 +72,20 @@ public class PersonImpl implements PersonService {
     }
 
     @Override
-    public Person create(PersonDTO personDTO) {
+    public Person create(PersonDTO personDTO, MultipartFile logo) {
         Person piers = new Person();
         piers.setStatus(Statuts.DISABLED);
-        return getPerson(personDTO, piers);
+        return getPerson(personDTO, piers,logo);
     }
 
     @Override
-    public Person update(PersonDTO personDTO) {
+    public Person update(PersonDTO personDTO, MultipartFile logo) {
         Person piers = new Person();
         piers.setId(personDTO.getId());
-        return getPerson(personDTO, piers);
+        return getPerson(personDTO, piers,logo);
     }
 
-    private Person getPerson(PersonDTO personDTO, Person piers) {
+    private Person getPerson(PersonDTO personDTO, Person piers, MultipartFile logo) {
         piers.setBankAccountNumber(personDTO.getBankAccountNumber());
         piers.setBankName(personDTO.getBankName());
         piers.setDescription(personDTO.getDescription());
@@ -98,8 +98,13 @@ public class PersonImpl implements PersonService {
         piers.setIsSupplier(personDTO.getIsSupplier());
         piers.setDefaultPerson(personDTO.getDefaultPerson());
         if (personDTO.getDefaultPerson() == DefaultPerson.MORALE){
-            MoralPerson mp = mpService.create(personDTO.getMoralPerson());
-            piers.setMoralPerson(mp);
+            try {
+                MoralPerson mp = mpService.create(personDTO.getMoralPerson(),  logo );
+                piers.setMoralPerson(mp);
+            } catch (IOException e) {
+                // Gérer l'exception liée à l'opération sur les fichiers
+                e.printStackTrace(); // Vous pouvez également la journaliser ou lever une exception personnalisée
+            }
         }
         return personrepo.save(piers);
     }

@@ -31,14 +31,14 @@ public class RolePerson {
     @JoinColumn( name="sales_id" )
      @JsonManagedReference
     private SalesRepresentatives  sales;
-    @OneToOne
-    @JoinColumn( name="customer_id" )
-    @JsonManagedReference
-    private Customer customer;
-    @OneToOne
-    @JoinColumn( name="supplier_id" )
-    @JsonManagedReference
-    private Supplier supplier;
+//    @OneToOne
+//    @JoinColumn( name="customer_id" )
+//    @JsonManagedReference
+//    private Customer customer;
+//    @OneToOne
+//    @JoinColumn( name="supplier_id" )
+//    @JsonManagedReference
+//    private Supplier supplier;
     @OneToOne(mappedBy = "rolePerson")
     @JsonBackReference
     private PersonalAccount personalAccount;

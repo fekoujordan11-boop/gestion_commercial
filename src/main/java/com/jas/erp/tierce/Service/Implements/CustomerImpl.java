@@ -31,10 +31,10 @@ public class CustomerImpl implements CustomerService {
         Customer cus = new Customer();
         cus.setIsDefault(customerDTO.getIsDefault());
         cus.setStatus(Statuts.DISABLED);
-        if (customerDTO.getIsDefault() == MORALE) {
-            MoralPerson mp = mpService.create(customerDTO.getMoral_person());
-            cus.setMoral_person(mp);
-        }
+//        if (customerDTO.getIsDefault() == MORALE) {
+//            MoralPerson mp = mpService.create(customerDTO.getMoral_person());
+//            cus.setMoral_person(mp);
+//        }
         return customerRepo.save(cus);
     }
 

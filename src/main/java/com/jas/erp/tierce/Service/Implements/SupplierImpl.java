@@ -32,10 +32,10 @@ public class SupplierImpl implements SupplierService {
         Supplier sp = new Supplier();
         sp.setIsDefault(supplierDTO.getIsDefault());
         sp.setStatus(Statuts.DISABLED);
-        if (supplierDTO.getIsDefault() == MORALE) {
-            MoralPerson mp = mpService.create(supplierDTO.getMoral_person());
-            sp.setMoral_person(mp);
-        }
+//        if (supplierDTO.getIsDefault() == MORALE) {
+//            MoralPerson mp = mpService.create(supplierDTO.getMoral_person());
+//            sp.setMoral_person(mp);
+//        }
         return supplierRepo.save(sp);
     }
 

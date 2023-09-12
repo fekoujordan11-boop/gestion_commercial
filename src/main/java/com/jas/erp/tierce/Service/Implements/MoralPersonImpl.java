@@ -9,8 +9,10 @@ import com.jas.erp.tierce.Service.MoralPersonService;
 import com.jas.erp.tierce.model.MoralPerson;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.web.multipart.MultipartFile;
 
 import javax.persistence.EntityNotFoundException;
+import java.io.IOException;
 import java.util.List;
 
 import static com.jas.erp.tierce.Enums.Regime.*;
@@ -23,19 +25,31 @@ public class
 MoralPersonImpl implements MoralPersonService {
 
     private final MoralPersonRepo moralPersonRepo;
+    private final StorageLogoService storageSer;
 
 
     @Override
-    public MoralPerson create(MoralPersonDTO moralPersonDTO) {
-
+    public MoralPerson create(MoralPersonDTO moralPersonDTO, MultipartFile logo ) throws IOException {
         MoralPerson mp = new MoralPerson();
+        getRaisonSocial(moralPersonDTO, mp);
         mp.setStatus(Statuts.DISABLED);
-        return getMoralPerson(moralPersonDTO, mp);
+        mp.setLogo(storageSer.uploadImageToFileSystem(logo));
+        return moralPersonRepo.save(mp);
     }
 
-    private MoralPerson getMoralPerson(MoralPersonDTO moralPersonDTO, MoralPerson mp) {
+
+
+    @Override
+    public MoralPerson update(MoralPersonDTO moralPersonDTO){
+
+        MoralPerson mp = moralPersonRepo.findById(moralPersonDTO.getId()).orElseThrow(EntityNotFoundException::new);
+        getRaisonSocial(moralPersonDTO, mp);
+        return moralPersonRepo.save(mp);
+
+    }
+
+    private void getRaisonSocial(MoralPersonDTO moralPersonDTO, MoralPerson mp) {
         mp.setRaisonSocial(moralPersonDTO.getRaisonSocial());
-        mp.setLogo(moralPersonDTO.getLogo());
         mp.setNUI(moralPersonDTO.getNui());
         mp.setTaxPayerNumber(moralPersonDTO.getTaxPayerNumber());
         mp.setTradeRegister(moralPersonDTO.getTradeRegister());
@@ -50,14 +64,6 @@ MoralPersonImpl implements MoralPersonService {
         }else if (moralPersonDTO.getRegime() == REEL){
             mp.setTva(moralPersonDTO.getTva());
         }
-        return moralPersonRepo.save(mp);
-    }
-
-    @Override
-    public MoralPerson update(MoralPersonDTO moralPersonDTO) {
-
-        MoralPerson mp = moralPersonRepo.findById(moralPersonDTO.getId()).orElseThrow(EntityNotFoundException::new);
-        return getMoralPerson(moralPersonDTO, mp);
     }
 
     @Override
