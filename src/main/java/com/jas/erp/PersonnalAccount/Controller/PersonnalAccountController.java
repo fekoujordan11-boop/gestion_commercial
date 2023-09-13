@@ -12,11 +12,11 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @AllArgsConstructor
-@RequestMapping("perso")
+@RequestMapping("kyria")
 public class PersonnalAccountController {
 
     private final PersonalAccountService personService;
 
-    @PostMapping("/add/{id}")
+    @PostMapping("account/add/{id}")
     public ResponseEntity<PersonalAccount> create(@PathVariable long id){return new ResponseEntity<>(personService.create(id), HttpStatus.CREATED);}
 }

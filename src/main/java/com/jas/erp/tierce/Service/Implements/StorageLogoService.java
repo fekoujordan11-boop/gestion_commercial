@@ -16,7 +16,7 @@ public class StorageLogoService {
 
     private LogoDataRepo logoDataRepo;
 
-    private final String FOLDER_PATH = "G:\\JAS PROjet\\ERP\\core-manage\\kyria-core-management\\src\\main\\java\\com\\jas\\erp\\MediasData\\Logo";
+    private final String FOLDER_PATH = "G:\\JAS PROjet\\ERP\\core-manage\\kyria-core-management\\src\\main\\resources\\Medias\\";
 
     public String uploadImageToFileSystem(MultipartFile file) throws IOException {
         String logPath=FOLDER_PATH+file.getOriginalFilename();
