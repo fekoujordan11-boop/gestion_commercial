@@ -1,6 +1,7 @@
 package com.jas.erp.tierce.Controller;
 
 import com.jas.erp.tierce.DTO.MoralPersonDTO;
+import com.jas.erp.tierce.Service.Implements.MoralPersonImpl;
 import com.jas.erp.tierce.Service.MoralPersonService;
 import com.jas.erp.tierce.model.MoralPerson;
 import lombok.AllArgsConstructor;
@@ -10,7 +11,9 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
+import javax.annotation.PostConstruct;
 import java.io.IOException;
+import java.text.ParseException;
 import java.util.List;
 
 @RestController
@@ -19,7 +22,10 @@ import java.util.List;
 public class MoralPersonController {
 
     private final MoralPersonService moralPersonService;
+    private final MoralPersonImpl moralPersonImpl;
 
+    @PostConstruct
+    public void initCompany(){moralPersonImpl.initPerson();}
     @DeleteMapping("moral/{id}")
     public void delete(@PathVariable long id){moralPersonService.delete(id);}
     @GetMapping("moral/list")

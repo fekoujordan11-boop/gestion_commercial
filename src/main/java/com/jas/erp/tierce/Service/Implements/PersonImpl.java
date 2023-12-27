@@ -39,22 +39,7 @@ public class PersonImpl implements PersonService {
 
     @Override
     public void initPerson() throws ParseException {
-        MoralPerson mp = new MoralPerson();
-        mp.setId(1L);
-        mp.setRaisonSocial("JAS sarl");
-        mp.setLogo("jas");
-        mp.setNUI("qsqzaefze656qz6e85d");
-        mp.setTaxPayerNumber("sq4d6s4d");
-        mp.setTradeRegister("6qs69s7d");
-        mp.setWebsite("wwww.jassarl.com");
-        mp.setDescription("company");
-        mp.setDevise(Devise.FCFA);
-        mp.setCompanyType(CompanyType.PRIVE);
-        mp.setCompanyCategory(CompanyCategory.SARL);
-        mp.setRegime(SIMPLIFIE);
-        mp.setTva(19.25);
-        moralPersonRepo.save(mp);
-
+        MoralPerson mp = moralPersonRepo.findById(1L).orElseThrow(EntityNotFoundException::new);
         Person piers = new Person();
         piers.setId(1L);
         piers.setBankAccountNumber("1111144789");
@@ -73,7 +58,6 @@ public class PersonImpl implements PersonService {
         piers.setMoralPerson(mp);
         piers.setStatus(Statuts.DISABLED);
         personrepo.save(piers);
-
     }
 
     @Override
