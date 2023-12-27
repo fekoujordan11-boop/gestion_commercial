@@ -1,6 +1,7 @@
 package com.jas.erp.tierce.DTO;
 
 
+import com.jas.erp.tierce.model.Company;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import com.jas.erp.tierce.Enums.DefaultPerson;
@@ -37,5 +38,6 @@ public class PersonDTO {
     private Boolean isCustomer;
     private DefaultPerson defaultPerson;
     private MoralPersonDTO moralPerson;
+    private Company company;
 
 }

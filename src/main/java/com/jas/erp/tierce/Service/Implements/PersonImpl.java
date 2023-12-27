@@ -2,8 +2,10 @@ package com.jas.erp.tierce.Service.Implements;
 
 
 
+import com.jas.erp.exceptions.ApiRequestException;
 import com.jas.erp.tierce.DTO.PersonDTO;
 import com.jas.erp.tierce.Enums.*;
+import com.jas.erp.tierce.Repository.CompanyRepo;
 import com.jas.erp.tierce.Repository.MoralPersonRepo;
 import com.jas.erp.tierce.Repository.PersonRepo;
 import com.jas.erp.tierce.Service.*;
@@ -31,7 +33,10 @@ public class PersonImpl implements PersonService {
     private final PersonRepo personrepo;
     private final MoralPersonService mpService;
     private final MoralPersonRepo moralPersonRepo;
+    private final CompanyRepo companyRepo;
     private final StorageLogoService storeSer;
+
+
     @Override
     public void initPerson() throws ParseException {
         MoralPerson mp = new MoralPerson();
@@ -74,9 +79,11 @@ public class PersonImpl implements PersonService {
     @Override
     public Person create(PersonDTO personDTO, MultipartFile logo) {
         Person piers = new Person();
-        piers.setStatus(Statuts.DISABLED);
+        Company company = companyRepo.findById(1L).orElseThrow(()-> new ApiRequestException("company dont exist"));
+        piers.setCompany(company);
         return getPerson(personDTO, piers,logo);
-    }
+
+            }
 
     @Override
     public Person update(PersonDTO personDTO, MultipartFile logo) {

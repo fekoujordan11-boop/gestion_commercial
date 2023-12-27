@@ -62,5 +62,8 @@ public class Person {
     @OneToOne(mappedBy = "person")
     @JsonBackReference
     private RolePerson rolePerson;
+    @ManyToOne
+    @JsonBackReference
+    private Company company;
 
 }

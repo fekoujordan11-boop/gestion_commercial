@@ -13,4 +13,5 @@ import java.util.List;
 public interface PersonRepo extends JpaRepository<Person,Long>, JpaSpecificationExecutor<Person> {
 
     List<Person> findAll(Sort sort);
+
 }

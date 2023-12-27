@@ -1,6 +1,6 @@
 package com.jas.erp.produit.Repositories;
 
-import com.jas.erp.inventory.DTO.ListeInventaire;
+
 import com.jas.erp.inventory.models.StockRemoval;
 import com.jas.erp.inventory.models.StocksEntry;
 import com.jas.erp.produit.Models.Product;
@@ -10,7 +10,7 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 import java.util.Date;
 import java.util.List;
-import java.util.Optional;
+
 
 
 @Repository
