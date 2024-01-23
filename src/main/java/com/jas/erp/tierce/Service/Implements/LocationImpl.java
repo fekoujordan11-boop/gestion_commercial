@@ -26,7 +26,7 @@ public class LocationImpl implements LocationService {
     @Override
     public Location create(LocationDTO locationDTO, long piers_id) {
         Location lo = new Location();
-        lo.setStatus(Statuts.DISABLED);
+        lo.setStatus(Statuts.BLOCKED);
         return getLocation(locationDTO, piers_id, lo);
     }
 

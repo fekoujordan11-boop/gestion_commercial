@@ -1,29 +1,24 @@
-package com.jas.erp.tierce.DTO;
+package com.jas.erp.base.response;
 
-import com.jas.erp.tierce.Enums.CompanyCategory;
-import com.jas.erp.tierce.Enums.CompanyType;
-import com.jas.erp.tierce.Enums.Devise;
-import com.jas.erp.tierce.Enums.Regime;
+import com.jas.erp.tierce.Enums.*;
 import lombok.Data;
+import lombok.Getter;
+import lombok.Setter;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
 import javax.persistence.*;
 import java.util.Date;
 
-@Data
-public class CompanyDTO {
-
+@Getter
+@Setter
+public class BaseCompanyResponse {
     private String taxPayerNumber;
     private String raisonSocial;
     @CreationTimestamp
-    @Temporal(TemporalType.DATE)
-    @Column(updatable = false)
     private Date creationDate;
     @UpdateTimestamp
-    @Temporal(TemporalType.DATE)
     private Date lastUpdateDate;
-    private String logo;
     private String NUI;
     private String tradeRegister;
     private double tva;
@@ -37,5 +32,6 @@ public class CompanyDTO {
     private CompanyType companyType;
     @Enumerated(EnumType.STRING)
     private Regime regime;
-
+    @Enumerated(EnumType.STRING)
+    private Statuts status;
 }

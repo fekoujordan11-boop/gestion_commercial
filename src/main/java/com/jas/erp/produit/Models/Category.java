@@ -27,6 +27,7 @@ public class Category implements Serializable {
     @UpdateTimestamp
     private Date lastUpdate;
     private String name;
+    private String username;
     @OneToMany(mappedBy = "category", cascade = CascadeType.ALL, orphanRemoval = true)
     @JsonManagedReference
     private List<Cat_properties>  cat_properties;

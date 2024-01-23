@@ -33,7 +33,7 @@ public class EmployeeImpl implements EmployeeService {
         em.setQualité(employeeDTO.getQualite());
         em.setService(employeeDTO.getService());
         em.setSocialNumber(employeeDTO.getSocialNumber());
-        em.setStatus(Statuts.DISABLED);
+        em.setStatus(Statuts.BLOCKED);
         return employeeRepo.save(em);
     }
 

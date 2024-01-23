@@ -22,12 +22,10 @@ import java.util.List;
 public class MoralPersonController {
 
     private final MoralPersonService moralPersonService;
-    private final MoralPersonImpl moralPersonImpl;
 
-    @PostConstruct
-    public void initCompany(){moralPersonImpl.initPerson();}
     @DeleteMapping("moral/{id}")
     public void delete(@PathVariable long id){moralPersonService.delete(id);}
+
     @GetMapping("moral/list")
     public List<MoralPerson> liste(){return moralPersonService.liste();}
 

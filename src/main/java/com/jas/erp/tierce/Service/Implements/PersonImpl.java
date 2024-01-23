@@ -2,10 +2,8 @@ package com.jas.erp.tierce.Service.Implements;
 
 
 
-import com.jas.erp.exceptions.ApiRequestException;
 import com.jas.erp.tierce.DTO.PersonDTO;
 import com.jas.erp.tierce.Enums.*;
-import com.jas.erp.tierce.Repository.CompanyRepo;
 import com.jas.erp.tierce.Repository.MoralPersonRepo;
 import com.jas.erp.tierce.Repository.PersonRepo;
 import com.jas.erp.tierce.Service.*;
@@ -23,8 +21,6 @@ import java.util.Date;
 import java.util.List;
 import java.util.Optional;
 
-import static com.jas.erp.tierce.Enums.Regime.*;
-
 
 @Service
 @AllArgsConstructor
@@ -33,7 +29,6 @@ public class PersonImpl implements PersonService {
     private final PersonRepo personrepo;
     private final MoralPersonService mpService;
     private final MoralPersonRepo moralPersonRepo;
-    private final CompanyRepo companyRepo;
     private final StorageLogoService storeSer;
 
 
@@ -56,17 +51,14 @@ public class PersonImpl implements PersonService {
         piers.setIsSupplier(true);
         piers.setDefaultPerson(DefaultPerson.MORALE);
         piers.setMoralPerson(mp);
-        piers.setStatus(Statuts.DISABLED);
+        piers.setStatus(Statuts.BLOCKED);
         personrepo.save(piers);
     }
 
     @Override
     public Person create(PersonDTO personDTO, MultipartFile logo) {
         Person piers = new Person();
-        Company company = companyRepo.findById(1L).orElseThrow(()-> new ApiRequestException("company dont exist"));
-        piers.setCompany(company);
         return getPerson(personDTO, piers,logo);
-
             }
 
     @Override

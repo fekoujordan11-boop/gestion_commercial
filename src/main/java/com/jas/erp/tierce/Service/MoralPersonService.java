@@ -12,7 +12,6 @@ import java.util.Optional;
 public interface MoralPersonService {
     MoralPerson create(MoralPersonDTO moralPersonDTO, MultipartFile logo) throws IOException;
     MoralPerson update(MoralPersonDTO moralPersonDTO);
-    void initPerson();
     void delete(long id);
     List<MoralPerson> liste();
     MoralPerson updateStatus(MoralPersonDTO moralPersonDTO, long id);
