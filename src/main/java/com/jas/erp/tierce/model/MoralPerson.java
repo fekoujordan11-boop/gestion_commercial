@@ -1,5 +1,6 @@
 package com.jas.erp.tierce.model;
 
+import com.jas.erp.base.model.BaseCompany;
 import com.jas.erp.tierce.Enums.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -8,6 +9,7 @@ import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
 import javax.persistence.*;
+import javax.validation.constraints.NotNull;
 import java.util.Date;
 
 @Entity
@@ -35,6 +37,10 @@ public class MoralPerson {
     private double tva;
     private String website;
     private String  description;
+    @ManyToOne
+    @JoinColumn(name = "parent_company_id")
+    @NotNull(message = "parent company can't be null")
+    private BaseCompany baseCompany;
     @Enumerated(EnumType.STRING)
     private Devise devise;
     @Enumerated(EnumType.STRING)

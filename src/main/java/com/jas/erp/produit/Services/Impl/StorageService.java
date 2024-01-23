@@ -20,7 +20,7 @@ public class StorageService {
     @Autowired
     private FileDataRepository fileDataRepository;
 
-    private final String FOLDER_PATH="C:/Users/JAS/Desktop/image/";
+    private final String FOLDER_PATH="C:/Users/fekou/Desktop/TMS-report";
 
 //    public String uploadImage(MultipartFile file) throws IOException {
 //        ImageData imageData = repository.save(ImageData.builder()

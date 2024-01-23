@@ -15,9 +15,6 @@ import javax.persistence.EntityNotFoundException;
 import java.util.List;
 import java.util.Optional;
 
-import static com.jas.erp.tierce.Enums.DefaultPerson.MORALE;
-
-
 
 @Service
 @AllArgsConstructor
@@ -31,7 +28,7 @@ public class SupplierImpl implements SupplierService {
 
         Supplier sp = new Supplier();
         sp.setIsDefault(supplierDTO.getIsDefault());
-        sp.setStatus(Statuts.DISABLED);
+        sp.setStatus(Statuts.BLOCKED);
 //        if (supplierDTO.getIsDefault() == MORALE) {
 //            MoralPerson mp = mpService.create(supplierDTO.getMoral_person());
 //            sp.setMoral_person(mp);

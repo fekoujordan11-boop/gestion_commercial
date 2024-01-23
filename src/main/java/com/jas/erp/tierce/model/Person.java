@@ -2,6 +2,7 @@ package com.jas.erp.tierce.model;
 
 import com.fasterxml.jackson.annotation.JsonBackReference;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
+import com.jas.erp.base.model.BaseCompany;
 import com.jas.erp.tierce.Enums.DefaultPerson;
 import com.jas.erp.tierce.Enums.Statuts;
 import lombok.AllArgsConstructor;
@@ -10,6 +11,7 @@ import lombok.NoArgsConstructor;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 import javax.persistence.*;
+import javax.validation.constraints.NotNull;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -53,6 +55,10 @@ public class Person {
     private Boolean isCustomer;
     @Enumerated(EnumType.STRING)
     private DefaultPerson defaultPerson;
+    @ManyToOne
+    @JoinColumn(name = "parent_company_id")
+    @NotNull(message = "parent company can't be null")
+    private BaseCompany baseCompany;
     @OneToMany(mappedBy = "userId", cascade = CascadeType.ALL)
     @JsonManagedReference
     private List<Location> address = new ArrayList<>();
@@ -62,8 +68,5 @@ public class Person {
     @OneToOne(mappedBy = "person")
     @JsonBackReference
     private RolePerson rolePerson;
-    @ManyToOne
-    @JsonBackReference
-    private Company company;
 
 }

@@ -27,7 +27,7 @@ public class SalesRepresentativesImpl implements SalesRepresentativesService {
         sp.setDescription(salesRepresentativesDTO.getDescription());
         sp.setIdCard_file(salesRepresentativesDTO.getSdcard_file());
         sp.setReference(generateRef());
-        sp.setStatus(Statuts.DISABLED);
+        sp.setStatus(Statuts.BLOCKED);
         return salesreprentativesRepo.save(sp);
     }
 

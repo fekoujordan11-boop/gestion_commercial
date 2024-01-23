@@ -1,10 +1,8 @@
-package com.jas.erp.tierce.model;
+package com.jas.erp.base.model;
 
-
-import com.jas.erp.tierce.Enums.CompanyCategory;
-import com.jas.erp.tierce.Enums.CompanyType;
-import com.jas.erp.tierce.Enums.Devise;
-import com.jas.erp.tierce.Enums.Regime;
+import com.jas.erp.tierce.Enums.*;
+import com.jas.erp.tierce.model.MoralPerson;
+import com.jas.erp.tierce.model.Person;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -12,16 +10,17 @@ import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
 import javax.persistence.*;
+import javax.validation.constraints.NotNull;
 import java.util.Date;
+import java.util.List;
 
-@AllArgsConstructor
-@NoArgsConstructor
-@Data
 @Entity
-public class Company {
+@AllArgsConstructor
+@Data
+@NoArgsConstructor
+public class BaseCompany {
 
     @Id
-    @Column(nullable = false)
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long id;
     private String taxPayerNumber;
@@ -41,11 +40,15 @@ public class Company {
     private String  description;
     @Enumerated(EnumType.STRING)
     private Devise devise;
-    @Enumerated(EnumType.STRING)
+    @OneToMany(mappedBy = "baseCompany")
+    private List<MoralPerson> moralPersonList;
+    @OneToMany(mappedBy = "baseCompany")
+    private List<Person> person;
     private CompanyCategory companyCategory;
     @Enumerated(EnumType.STRING)
     private CompanyType companyType;
     @Enumerated(EnumType.STRING)
     private Regime regime;
-
+    @Enumerated(EnumType.STRING)
+    private Statuts status;
 }
