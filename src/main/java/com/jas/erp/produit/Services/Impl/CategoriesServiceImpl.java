@@ -1,6 +1,5 @@
 package com.jas.erp.produit.Services.Impl;
 
-import com.jas.erp.config.UserEntity;
 import com.jas.erp.produit.DTOS.CategorieDTO;
 import com.jas.erp.produit.Models.Category;
 import com.jas.erp.produit.Repositories.CategoriesRepo;
