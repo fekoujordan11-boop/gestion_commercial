@@ -5,8 +5,6 @@ import com.jas.erp.produit.Models.Category;
 import com.jas.erp.produit.Repositories.CategoriesRepo;
 import com.jas.erp.produit.Services.CategorieService;
 
-import com.jas.erp.restCaller.UserServiceCaller;
-import com.jas.erp.security.KyriaAuthenticator;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -19,16 +17,12 @@ import java.util.Optional;
 public class CategoriesServiceImpl implements CategorieService {
 
     private final CategoriesRepo categorieRepo;
-    private final KyriaAuthenticator kyriaAuthenticator;
-    private final UserServiceCaller userServiceCaller;
 
     @Override
     public Category createCat(CategorieDTO categorieDTO) {
         Category categorie= new Category();
-        userServiceCaller.getUserByUsernameResttemplate();
         categorie.setName(categorieDTO.getName());
         categorie.setCid(categorieDTO.getCid());
-        //categorie.setKey(categorieDTO.getKey());
         categorie= categorieRepo.save(categorie);
         categorieRepo.save(categorie);
         return categorie;
