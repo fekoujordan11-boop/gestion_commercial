@@ -6,6 +6,7 @@ import com.jas.erp.produit.Models.Product;
 import com.jas.erp.produit.Repositories.ProductRepo;
 import com.jas.erp.produit.Services.ProductService;
 import com.jas.erp.produit.Specification.ProductSpecifications;
+import com.jas.erp.produit.responses.ProductResponse;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.http.HttpStatus;
@@ -32,7 +33,7 @@ public class ProductControllers {
     }
 
     @PostMapping(value={"/product/create"},consumes = {MediaType.MULTIPART_FORM_DATA_VALUE})
-    public Product createProd(@RequestPart ProductDTO productDTO, @RequestPart MultipartFile file, int width, int height) throws IOException {
+    public ProductResponse createProd(@RequestPart ProductDTO productDTO, @RequestPart MultipartFile file, int width, int height) throws IOException {
         log.info("creating product..........");
         return productService.createProd(productDTO,file,width,height);
         }
