@@ -15,6 +15,8 @@ import com.jas.erp.produit.Repositories.ProductRepo;
 import com.jas.erp.produit.Repositories.UnitRepo;
 import com.jas.erp.produit.Services.ProductService;
 import com.jas.erp.produit.Services.QrService;
+import com.jas.erp.produit.mappers.ProductMappers;
+import com.jas.erp.produit.responses.ProductResponse;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
@@ -25,6 +27,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
+//TODO add responses
 
 @Service
 @AllArgsConstructor
@@ -35,12 +38,13 @@ public class ProductServiceImpl implements ProductService {
     private final UnitRepo unitRepo;
     private final StorageService storageService;
     private final LevelRepo levelRepo;
+    private final ProductMappers productMappers;
     private final ProductLineRepo productLineRepo;
     private final InventoryRepository inventoryRepository;
     private final QrService qrService;
 
     @Override
-    public Product createProd(ProductDTO productDTO, MultipartFile file, int width, int height) throws IOException {
+    public ProductResponse createProd(ProductDTO productDTO, MultipartFile file, int width, int height) throws IOException {
         Product product = new Product();
         product.setDescription(productDTO.getDescription());
         product.setDesignation(productDTO.getDesignation());
@@ -65,7 +69,9 @@ public class ProductServiceImpl implements ProductService {
         product.setQrCode(qrcode);
         qrService.saveQrcode(productDTO,width,height);
         product.setMedia(storageService.uploadImageToFileSystem(file));
-        return productRepo.save(product);
+        productRepo.save(product);
+        ProductResponse productResponse=productMappers.mapToDTO(productDTO);
+        return productResponse;
     }
 
 
