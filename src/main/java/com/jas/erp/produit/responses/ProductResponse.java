@@ -1,6 +1,7 @@
 package com.jas.erp.produit.responses;
 
 import lombok.Data;
+//TODO modify attributes
 
 @Data
 public class ProductResponse {

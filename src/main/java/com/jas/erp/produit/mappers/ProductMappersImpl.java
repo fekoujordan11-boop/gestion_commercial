@@ -4,7 +4,7 @@ import com.jas.erp.produit.DTOS.ProductDTO;
 import com.jas.erp.produit.responses.ProductResponse;
 import javax.annotation.Generated;
 import org.springframework.stereotype.Component;
-
+//TODO add mappers
 @Generated(
     value = "org.mapstruct.ap.MappingProcessor",
     date = "2024-02-13T09:26:05+1400",
