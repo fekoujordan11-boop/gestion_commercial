@@ -11,7 +11,7 @@ import java.util.Optional;
 //TODO add responses
 
 public interface ProductService {
-    ProductResponse createProd(ProductDTO productDTO, MultipartFile file, int width, int height) throws IOException;
+    Product createProd(ProductDTO productDTO, MultipartFile file, int width, int height) throws IOException;
     Product Update(ProductDTO productDTO);
     Optional<Product> getProd(Long pro_id);
     List<Product>Allproduct();

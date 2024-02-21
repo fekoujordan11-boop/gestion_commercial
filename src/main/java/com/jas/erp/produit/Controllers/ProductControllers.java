@@ -34,7 +34,7 @@ public class ProductControllers {
     }
 
     @PostMapping(value={"/product/create"},consumes = {MediaType.MULTIPART_FORM_DATA_VALUE})
-    public ProductResponse createProd(@RequestPart ProductDTO productDTO, @RequestPart MultipartFile file, int width, int height) throws IOException {
+    public Product createProd(@RequestPart ProductDTO productDTO, @RequestPart MultipartFile file, int width, int height) throws IOException {
         log.info("creating product..........");
         return productService.createProd(productDTO,file,width,height);
         }

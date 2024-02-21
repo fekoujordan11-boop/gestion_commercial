@@ -44,7 +44,7 @@ public class ProductServiceImpl implements ProductService {
     private final QrService qrService;
 
     @Override
-    public ProductResponse createProd(ProductDTO productDTO, MultipartFile file, int width, int height) throws IOException {
+    public Product createProd(ProductDTO productDTO, MultipartFile file, int width, int height) throws IOException {
         Product product = new Product();
         product.setDescription(productDTO.getDescription());
         product.setDesignation(productDTO.getDesignation());
@@ -70,8 +70,8 @@ public class ProductServiceImpl implements ProductService {
         qrService.saveQrcode(productDTO,width,height);
         product.setMedia(storageService.uploadImageToFileSystem(file));
         productRepo.save(product);
-        ProductResponse productResponse=productMappers.mapToDTO(productDTO);
-        return productResponse;
+
+        return product;
     }
 
 
