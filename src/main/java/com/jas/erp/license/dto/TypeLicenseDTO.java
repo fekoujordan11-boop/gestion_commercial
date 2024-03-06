@@ -8,6 +8,7 @@ import lombok.Data;
 
 @Data
 public class TypeLicenseDTO {
+    //
     private Unite unite;
     private Plateform plateform;
     private String label;

@@ -20,7 +20,7 @@ import java.util.Date;
 @AllArgsConstructor
 @NoArgsConstructor
 public class TypeLicense {
-
+//
     private Unite unite;
     private Plateform plateform;
     private String label;

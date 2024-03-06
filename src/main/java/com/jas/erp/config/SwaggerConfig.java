@@ -22,7 +22,7 @@ import java.util.HashSet;
 @EnableSwagger2
 @EnableWebMvc
 public class SwaggerConfig implements WebMvcConfigurer {
-
+//configuration de swagger
 
     @Override
     public void addResourceHandlers(ResourceHandlerRegistry registry) {

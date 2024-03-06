@@ -10,7 +10,7 @@ import java.util.List;
 @Service
 @AllArgsConstructor
 public class LicenseCloseService {
-
+//
     private final LicenceCloseRepo licenceCloseRepo;
 
     public List<LicenseClose> AllLicenClose(){

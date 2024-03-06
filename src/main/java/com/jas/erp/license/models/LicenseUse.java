@@ -19,7 +19,7 @@ import java.util.Date;
 @AllArgsConstructor
 @NoArgsConstructor
 public class LicenseUse {
-
+//
     private long license_id;
     private Date usate_at;
     private long user_id;

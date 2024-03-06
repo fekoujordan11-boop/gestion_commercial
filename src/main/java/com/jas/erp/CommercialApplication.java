@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.CrossOrigin;
 @CrossOrigin
 @EnableEurekaClient
 public class CommercialApplication {
-
+//
 	public static void main(String[] args) {
 		SpringApplication.run(CommercialApplication.class, args);
 	}

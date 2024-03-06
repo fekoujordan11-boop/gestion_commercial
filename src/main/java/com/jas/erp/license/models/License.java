@@ -19,7 +19,7 @@ import java.util.Date;
 @AllArgsConstructor
 @NoArgsConstructor
 public class License {
-
+//
     private String key;
    // private Date expiration_at;
     private long company_id;

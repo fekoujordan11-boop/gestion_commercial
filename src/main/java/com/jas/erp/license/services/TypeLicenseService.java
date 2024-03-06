@@ -13,7 +13,7 @@ import java.util.List;
 public class TypeLicenseService {
     private final TypeLicenseRepo typeLicenseRepo;
 
-
+//
     public List<TypeLicense> AllTypeLicense(){
         return  typeLicenseRepo.findAll();
     }

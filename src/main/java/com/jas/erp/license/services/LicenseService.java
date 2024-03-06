@@ -26,7 +26,7 @@ public class LicenseService {
         license.setKey(UUID.randomUUID().toString().toUpperCase());
         return licenseRepo.save(license);
     }
-
+//
     public Boolean checkLicenseCompany(Long companyID){
         License license = licenseRepo.findLicenseActiveCompany(companyID);
         if(license!= null){

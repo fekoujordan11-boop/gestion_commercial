@@ -7,7 +7,7 @@ import org.springframework.stereotype.Component;
 
 @Component
 public class BaseCompanyMapperImpl implements BaseCompanyMapper{
-
+//Implementation du mappers
     @Override
     public BaseCompany mapToDto(BaseCompanyDto baseCompanyDto) {
         if ( baseCompanyDto == null ) {

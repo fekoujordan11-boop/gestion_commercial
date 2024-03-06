@@ -19,7 +19,7 @@ import java.util.Date;
 @AllArgsConstructor
 @NoArgsConstructor
 public class LicenseClose {
-
+//
     private long license_id;
     private String motif;
     private Statut satut;

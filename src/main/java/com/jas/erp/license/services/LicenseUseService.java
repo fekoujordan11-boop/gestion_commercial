@@ -10,6 +10,7 @@ import java.util.List;
 @Service
 @AllArgsConstructor
 public class LicenseUseService {
+    //
 
     private final LicenseUseRepo licenseUseRepo;
     public List<LicenseUse> AllLicenseUse(){

@@ -26,6 +26,7 @@ public class BaseCompanyDto {
     @UpdateTimestamp
     @Temporal(TemporalType.DATE)
     private Date lastUpdateDate;
+    //numero du contribuable
     private String NUI;
     private String tradeRegister;
     private double tva;

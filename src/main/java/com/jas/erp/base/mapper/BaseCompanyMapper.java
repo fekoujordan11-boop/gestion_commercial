@@ -7,5 +7,6 @@ import com.jas.erp.base.response.BaseCompanyResponse;
 
 public interface BaseCompanyMapper {
     BaseCompany mapToDto (BaseCompanyDto baseCompanyDto);
+    //methode pour cree une company
     BaseCompanyResponse mapToResponse(BaseCompany baseCompany);
 }

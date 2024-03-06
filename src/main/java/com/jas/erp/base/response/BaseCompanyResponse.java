@@ -27,6 +27,7 @@ public class BaseCompanyResponse {
     private double tva;
     private String website;
     private String  description;
+    //fichier company
     private String fileRegister;
 
     private List<UserResponse> userEntity;

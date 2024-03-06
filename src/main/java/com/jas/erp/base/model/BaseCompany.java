@@ -39,6 +39,7 @@ public class BaseCompany {
     private double tva;
     private String website;
     private String  description;
+    //fichier de company
     private String fileRegister;
     @Enumerated(EnumType.STRING)
     private Devise devise;

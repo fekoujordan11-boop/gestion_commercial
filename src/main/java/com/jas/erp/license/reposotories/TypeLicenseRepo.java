@@ -10,4 +10,5 @@ import java.util.List;
 
 public interface TypeLicenseRepo extends JpaRepository<TypeLicense,Long> {
     List<TypeLicense> findAll(Specification<TypeLicense> specification);
+    //
 }

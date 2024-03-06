@@ -7,7 +7,7 @@ import lombok.Setter;
 @Getter
 @Setter
 public class BaseCompleteResponse {
-
+//Response
     private BaseCompanyResponse baseCompanyResponse;
     private License license;
     private Object user;

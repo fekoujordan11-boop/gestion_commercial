@@ -15,7 +15,7 @@ import javax.persistence.Id;
 @Data
 
 public class Roles {
-
+//
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;

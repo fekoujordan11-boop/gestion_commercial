@@ -19,7 +19,7 @@ public class AppConfig {
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
     }
-
+//faker pour generer le nom
     @Bean
     public Faker faker() {return new Faker();}
 }

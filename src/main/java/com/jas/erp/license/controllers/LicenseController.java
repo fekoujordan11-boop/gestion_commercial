@@ -21,6 +21,7 @@ import java.util.List;
 @RequiredArgsConstructor
 @RequestMapping("/kyria")
 public class LicenseController {
+    //licence controller
     private final LicenseService licenseService;
     private final LicenseCloseService licenseCloseService;
     private final LicenseUseService licenseUseService;

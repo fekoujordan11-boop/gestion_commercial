@@ -7,6 +7,7 @@ import lombok.Setter;
 @Getter
 @Setter
 public class BaseCompleteDto {
+    //DTO de base company
     private BaseCompanyDto baseCompanyDto;
     private Long typeLicenseId;
 }

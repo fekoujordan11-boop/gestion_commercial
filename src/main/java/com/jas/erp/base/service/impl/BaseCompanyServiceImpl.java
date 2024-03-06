@@ -65,6 +65,7 @@ public class BaseCompanyServiceImpl implements BaseCompanyService {
            baseCompany.setRegime( baseCompanyDto.getRegime() );
            baseCompany.setStatus( baseCompanyDto.getStatus() );
            baseCompany.setFileRegister(storageLogoService.uploadImageToFileSystem(file));
+           //enregistrer en BD
            baseCompanyRepo.save(baseCompany);
            BaseCompanyResponse baseCompanyResponse = baseCompanyMapper.mapToResponse(baseCompany);
            return baseCompanyResponse;
