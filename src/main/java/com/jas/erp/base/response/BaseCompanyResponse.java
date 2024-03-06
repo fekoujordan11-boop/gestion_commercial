@@ -1,7 +1,8 @@
 package com.jas.erp.base.response;
 
+import com.jas.erp.license.models.TypeLicense;
 import com.jas.erp.tierce.Enums.*;
-import lombok.Data;
+import com.jas.erp.user.DTO.UserResponse;
 import lombok.Getter;
 import lombok.Setter;
 import org.hibernate.annotations.CreationTimestamp;
@@ -9,10 +10,12 @@ import org.hibernate.annotations.UpdateTimestamp;
 
 import javax.persistence.*;
 import java.util.Date;
+import java.util.List;
 
 @Getter
 @Setter
 public class BaseCompanyResponse {
+    private Long id;
     private String taxPayerNumber;
     private String raisonSocial;
     @CreationTimestamp
@@ -24,6 +27,11 @@ public class BaseCompanyResponse {
     private double tva;
     private String website;
     private String  description;
+    private String fileRegister;
+
+    private List<UserResponse> userEntity;
+    private TypeLicense typeLicense;
+
     @Enumerated(EnumType.STRING)
     private Devise devise;
     @Enumerated(EnumType.STRING)
