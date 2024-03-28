@@ -1,8 +1,10 @@
 package com.jas.erp.base.model;
 
+import com.jas.erp.license.models.TypeLicense;
 import com.jas.erp.tierce.Enums.*;
 import com.jas.erp.tierce.model.MoralPerson;
 import com.jas.erp.tierce.model.Person;
+import com.jas.erp.user.model.UserEntity;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -10,7 +12,6 @@ import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
 import javax.persistence.*;
-import javax.validation.constraints.NotNull;
 import java.util.Date;
 import java.util.List;
 
@@ -38,12 +39,22 @@ public class BaseCompany {
     private double tva;
     private String website;
     private String  description;
+    //fichier de company
+    private String fileRegister;
     @Enumerated(EnumType.STRING)
     private Devise devise;
     @OneToMany(mappedBy = "baseCompany")
     private List<MoralPerson> moralPersonList;
     @OneToMany(mappedBy = "baseCompany")
     private List<Person> person;
+
+    @OneToMany(mappedBy = "baseCompany")
+    private List<UserEntity> userEntity;
+
+    @ManyToOne
+    @JoinColumn(name = "type_licence", referencedColumnName = "id")
+    private TypeLicense typeLicense;
+
     private CompanyCategory companyCategory;
     @Enumerated(EnumType.STRING)
     private CompanyType companyType;

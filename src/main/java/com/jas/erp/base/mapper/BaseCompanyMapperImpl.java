@@ -7,7 +7,7 @@ import org.springframework.stereotype.Component;
 
 @Component
 public class BaseCompanyMapperImpl implements BaseCompanyMapper{
-
+//Implementation du mappers
     @Override
     public BaseCompany mapToDto(BaseCompanyDto baseCompanyDto) {
         if ( baseCompanyDto == null ) {
@@ -18,8 +18,6 @@ public class BaseCompanyMapperImpl implements BaseCompanyMapper{
 
         baseCompany.setTaxPayerNumber( baseCompanyDto.getTaxPayerNumber() );
         baseCompany.setRaisonSocial( baseCompanyDto.getRaisonSocial() );
-        baseCompany.setCreationDate( baseCompanyDto.getCreationDate() );
-        baseCompany.setLastUpdateDate( baseCompanyDto.getLastUpdateDate() );
         baseCompany.setNUI( baseCompanyDto.getNUI() );
         baseCompany.setTradeRegister( baseCompanyDto.getTradeRegister() );
         baseCompany.setTva( baseCompanyDto.getTva() );
@@ -35,27 +33,29 @@ public class BaseCompanyMapperImpl implements BaseCompanyMapper{
     }
 
     @Override
-    public BaseCompanyResponse mapToResponse(BaseCompanyDto baseCompanyDto) {
-        if ( baseCompanyDto == null ) {
+    public BaseCompanyResponse mapToResponse(BaseCompany baseCompany) {
+        if ( baseCompany == null ) {
             return null;
         }
 
         BaseCompanyResponse baseCompanyResponse = new BaseCompanyResponse();
 
-        baseCompanyResponse.setTaxPayerNumber( baseCompanyDto.getTaxPayerNumber() );
-        baseCompanyResponse.setRaisonSocial( baseCompanyDto.getRaisonSocial() );
-        baseCompanyResponse.setCreationDate( baseCompanyDto.getCreationDate() );
-        baseCompanyResponse.setLastUpdateDate( baseCompanyDto.getLastUpdateDate() );
-        baseCompanyResponse.setNUI( baseCompanyDto.getNUI() );
-        baseCompanyResponse.setTradeRegister( baseCompanyDto.getTradeRegister() );
-        baseCompanyResponse.setTva( baseCompanyDto.getTva() );
-        baseCompanyResponse.setWebsite( baseCompanyDto.getWebsite() );
-        baseCompanyResponse.setDescription( baseCompanyDto.getDescription() );
-        baseCompanyResponse.setDevise( baseCompanyDto.getDevise() );
-        baseCompanyResponse.setCompanyCategory( baseCompanyDto.getCompanyCategory() );
-        baseCompanyResponse.setCompanyType( baseCompanyDto.getCompanyType() );
-        baseCompanyResponse.setRegime( baseCompanyDto.getRegime() );
-        baseCompanyResponse.setStatus( baseCompanyDto.getStatus() );
+        baseCompanyResponse.setId(baseCompany.getId());
+        baseCompanyResponse.setTaxPayerNumber( baseCompany.getTaxPayerNumber() );
+        baseCompanyResponse.setRaisonSocial( baseCompany.getRaisonSocial() );
+        baseCompanyResponse.setCreationDate( baseCompany.getCreationDate() );
+        baseCompanyResponse.setLastUpdateDate( baseCompany.getLastUpdateDate() );
+        baseCompanyResponse.setNUI( baseCompany.getNUI() );
+        baseCompanyResponse.setTradeRegister( baseCompany.getTradeRegister() );
+        baseCompanyResponse.setTva( baseCompany.getTva() );
+        baseCompanyResponse.setWebsite( baseCompany.getWebsite() );
+        baseCompanyResponse.setDescription( baseCompany.getDescription() );
+        baseCompanyResponse.setDevise( baseCompany.getDevise() );
+        baseCompanyResponse.setCompanyCategory( baseCompany.getCompanyCategory() );
+        baseCompanyResponse.setCompanyType( baseCompany.getCompanyType() );
+        baseCompanyResponse.setRegime( baseCompany.getRegime() );
+        baseCompanyResponse.setStatus( baseCompany.getStatus() );
+        baseCompanyResponse.setFileRegister(baseCompany.getFileRegister());
 
         return baseCompanyResponse;
     }
