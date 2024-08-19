@@ -5,6 +5,7 @@ import com.jas.erp.commande.Models.CommandeDetails;
 import com.jas.erp.commande.Repository.CommandeDetailsRepository;
 import com.jas.erp.commande.Repository.CommandeRepository;
 import com.jas.erp.commande.Service.CommandeService;
+import com.jas.erp.commande.utils.ConvertNumber;
 import com.jas.erp.sales.DTO.InvoiceDTO;
 import com.jas.erp.sales.DTO.PaymentDTO;
 import com.jas.erp.sales.Enums.Status;
@@ -33,6 +34,8 @@ public class InvoiceServiceImpl implements InvoiceService {
     private final CommandeDetailsRepository commandeDetailsRepository;
     private final PaymentRepository paymentRepository;
     private final CommandeService commandeService;
+
+    private final ConvertNumber convertNumber;
 
     @Override
     @Transactional
@@ -124,7 +127,7 @@ public class InvoiceServiceImpl implements InvoiceService {
         // Mettre à jour le montant restant à payer
         double remainingAmount = invoice.getRemaining_amount() - payment.getPay_amount();
         invoice.setRemaining_amount(remainingAmount);
-        invoice.setRemaining_amount_letter(commandeService.convert(remainingAmount));
+        invoice.setRemaining_amount_letter(convertNumber.convert(remainingAmount));
 
         // Mettre à jour la facture avec la liste de paiements modifiée
         invoice.setPayments(payments);

@@ -7,6 +7,8 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
+import reactor.util.annotation.Nullable;
+
 import javax.persistence.*;
 import java.util.Date;
 import java.util.List;
@@ -43,5 +45,6 @@ public class Magasin {
 //    private Stock stock;
 
     @OneToOne
+    @Nullable
     private RolePerson rolePerson;
 }

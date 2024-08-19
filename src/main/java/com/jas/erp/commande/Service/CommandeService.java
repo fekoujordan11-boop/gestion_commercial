@@ -18,6 +18,6 @@ public interface CommandeService {
     void delete(int id);
     List<Commande> findAll();
     Optional<Commande> getOrder(int id);
-    String convert(double montant);
+
     void printPdf(HttpServletResponse response,int id)throws IOException;
 }

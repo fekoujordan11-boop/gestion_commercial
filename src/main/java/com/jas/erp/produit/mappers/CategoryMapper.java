@@ -2,10 +2,13 @@ package com.jas.erp.produit.mappers;
 
 import com.jas.erp.produit.DTOS.CategorieDTO;
 import com.jas.erp.produit.Models.Category;
-import org.mapstruct.Mapper;
+import com.jas.erp.produit.Response.CategoryResponse;
 
-@Mapper
+
 public interface CategoryMapper {
-    Category mapToDTO (CategorieDTO categorieDTO);
-    CategorieDTO mapToModel(Category category);
+
+    Category mapToEntity(CategorieDTO categorieDTO);
+    CategoryResponse mapToDTO(CategorieDTO categorieDTO);
+    CategorieDTO mapToResponse(CategoryResponse categoryResponse);
+    CategoryResponse toResponse(Category category);
 }

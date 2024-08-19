@@ -7,14 +7,13 @@ import lombok.Data;
 @Data
 public class LocationDTO {
 
-    private  long id;
-    private String address;
+    private  long locationId;
+    private String addresse;
     private String city;
     private String country;
     private int phoneIndicator;
-    private String postcode;
-    private long userId;
+    private String postalCode;
     private GeographicalArea geographicalArea;
-    private Statuts status;
+    private Statuts statuts;
 
 }

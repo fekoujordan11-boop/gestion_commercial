@@ -2,24 +2,29 @@ package com.jas.erp.tierce.Service.Implements;
 
 
 
+import com.jas.erp.exceptions.ApiRequestException;
 import com.jas.erp.tierce.DTO.PersonDTO;
-import com.jas.erp.tierce.Enums.*;
-import com.jas.erp.tierce.Repository.MoralPersonRepo;
+
+import com.jas.erp.tierce.Enums.TypePerson;
+import com.jas.erp.tierce.Mappers.PersonMappers;
+
+import com.jas.erp.tierce.Mappers.SalesRepresentativesMappers;
 import com.jas.erp.tierce.Repository.PersonRepo;
+import com.jas.erp.tierce.Response.*;
 import com.jas.erp.tierce.Service.*;
 import com.jas.erp.tierce.model.*;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
-import org.springframework.web.multipart.MultipartFile;
+
 
 import javax.persistence.EntityNotFoundException;
-import java.io.IOException;
-import java.text.ParseException;
-import java.text.SimpleDateFormat;
 
-import java.util.Date;
+
+import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
+
+import static com.jas.erp.tierce.Enums.Statuts.ACTIVE;
+import static com.jas.erp.tierce.Enums.TypePerson.*;
 
 
 @Service
@@ -27,85 +32,115 @@ import java.util.Optional;
 public class PersonImpl implements PersonService {
 
     private final PersonRepo personrepo;
-    private final MoralPersonService mpService;
-    private final MoralPersonRepo moralPersonRepo;
-    private final StorageLogoService storeSer;
+    private final PersonMappers personMappers;
+
+    private final EmployeeService employeeService;
+
+    private final SalesRepresentativesService saleService;
+
+    private final SupplierService supplierService;
+
+    private final CustomerService customerService;
+
+    private final SalesRepresentativesMappers salesRepresentativesMappers;
 
 
     @Override
-    public void initPerson() throws ParseException {
-        MoralPerson mp = moralPersonRepo.findById(1L).orElseThrow(EntityNotFoundException::new);
-        Person piers = new Person();
-        piers.setId(1L);
-        piers.setBankAccountNumber("1111144789");
-        piers.setBankName("CCA");
-        piers.setDescription("personal user");
-        piers.setGender("MALE");
-        SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy");
-        Date date = sdf.parse("12/10/2023");
-        piers.setId_CardDelivranceDate(date);
-        piers.setIdCardDumber("154byfg");
-        piers.setName("daneil");
-        piers.setPrenoms("dani");
-        piers.setIsCustomer(true);
-        piers.setIsSupplier(true);
-        piers.setDefaultPerson(DefaultPerson.MORALE);
-        piers.setMoralPerson(mp);
-        piers.setStatus(Statuts.BLOCKED);
+    public Person create(PersonDTO personDTO) {
+        Person person = personMappers.mapToEntity(personDTO);
+        person.setStatus(ACTIVE);
+        switchPerson(personDTO,person);
+        return personrepo.save(person);
+            }
+
+            private void switchPerson(PersonDTO personDTO,Person person){
+                switch (personDTO.getTypePerson()){
+                    case EMPLOYEE:
+                        Employee employee = employeeService.create(personDTO.getEmployee());
+                        person.setEmployee(employee);
+                        break;
+                    case SALESREPRESENTATIVE:
+                        SalesRepresentatives salesRepresentatives = saleService.create(personDTO.getSales());
+                        person.setSales(salesRepresentatives);
+                        break;
+                    case CUSTOMER:
+                        Customer customer = customerService.create(personDTO.getCustomer());
+                        person.setCustomer(customer);
+                        break;
+                    case SUPPLIER:
+                        Supplier supplier = supplierService.create(personDTO.getSupplier());
+                        person.setSupplier(supplier);
+                        break;
+                    default:
+                        throw new ApiRequestException("Unexcepted value:" + personDTO.getTypePerson());
+                }
+            }
+
+    @Override
+    public PersonUpdateResponse update(PersonDTO personDTO, Long id) {
+        Person piers = findByPerson(id);
+        personMappers.mapToUpdate(personDTO,piers);
         personrepo.save(piers);
+        return personMappers.mapToResponse(piers);
     }
 
-    @Override
-    public Person create(PersonDTO personDTO, MultipartFile logo) {
-        Person piers = new Person();
-        return getPerson(personDTO, piers,logo);
-            }
 
-    @Override
-    public Person update(PersonDTO personDTO, MultipartFile logo) {
-        Person piers = new Person();
-        piers.setId(personDTO.getId());
-        return getPerson(personDTO, piers,logo);
-    }
-
-    private Person getPerson(PersonDTO personDTO, Person piers, MultipartFile logo) {
-        piers.setBankAccountNumber(personDTO.getBankAccountNumber());
-        piers.setBankName(personDTO.getBankName());
-        piers.setDescription(personDTO.getDescription());
-        piers.setGender(personDTO.getGender());
-        piers.setId_CardDelivranceDate(personDTO.getId_cardDeliveranceDate());
-        piers.setIdCardDumber(personDTO.getIdCardDumber());
-        piers.setName(personDTO.getName());
-        piers.setPrenoms(personDTO.getPrenoms());
-        piers.setIsCustomer(personDTO.getIsCustomer());
-        piers.setIsSupplier(personDTO.getIsSupplier());
-        piers.setDefaultPerson(personDTO.getDefaultPerson());
-        if (personDTO.getDefaultPerson() == DefaultPerson.MORALE){
-            try {
-                MoralPerson mp = mpService.create(personDTO.getMoralPerson(),  logo );
-                piers.setMoralPerson(mp);
-            } catch (IOException e) {
-                // Gérer l'exception liée à l'opération sur les fichiers
-                e.printStackTrace(); // Vous pouvez également la journaliser ou lever une exception personnalisée
-            }
-        }
-        return personrepo.save(piers);
-    }
 
     @Override
     public void delete(long id) {personrepo.deleteById(id);}
 
     @Override
-    public Optional<Person> personById(long id) {return personrepo.findById(id);}
+    public PersonResponse personById(long id) {
+        Person person = findByPerson(id);
+        return personMappers.mapToGetById(person);
+    }
 
     @Override
     public List<Person> listPerson() {return personrepo.findAll();}
 
     @Override
+    public List<Person> allPersonByType(TypePerson typePerson) {
+        if (typePerson == EMPLOYEE || typePerson == CUSTOMER || typePerson == SUPPLIER || typePerson == SALESREPRESENTATIVE){
+            return personrepo.findPersonByTypePerson(typePerson);
+        }
+        throw  new ApiRequestException("person not found");
+    }
+
+    @Override
     public Person updateStatus(PersonDTO personDTO, long id) {
-        Person person = personrepo.findById(id).orElseThrow(EntityNotFoundException::new);
+        Person person = findByPerson(id);
         person.setStatus(personDTO.getStatus());
         return personrepo.save(person);
     }
+
+    @Override
+    public List<Person> listPerson(TypePerson typePerson) {
+        List<Person> resultList = new ArrayList<>();
+        switch (typePerson) {
+            case EMPLOYEE :
+                List<Person> employeeList = personrepo.findPersonByEmployee(typePerson);
+                resultList.addAll(employeeList);
+                break;
+            case CUSTOMER :
+                List<Person> customerList = personrepo.findPersonByCustomer(typePerson);
+                resultList.addAll(customerList);
+                break;
+            case SALESREPRESENTATIVE :
+                List<Person> salesList = personrepo.findPersonBySales(typePerson);
+                resultList.addAll(salesList);
+                break;
+            case SUPPLIER :
+                List<Person> supplierList = personrepo.findPersonBySupplier(typePerson);
+                resultList.addAll(supplierList);
+                break;
+            default:
+                throw new ApiRequestException("Unexcepted value");
+        }
+        return resultList;
+    }
+
+    private Person findByPerson(long id){return personrepo.findById(id).orElseThrow(()-> new ApiRequestException("person not found"));}
+
+
 
 }

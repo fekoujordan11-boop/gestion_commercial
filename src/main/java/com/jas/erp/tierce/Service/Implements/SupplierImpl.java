@@ -15,6 +15,8 @@ import javax.persistence.EntityNotFoundException;
 import java.util.List;
 import java.util.Optional;
 
+import static com.jas.erp.tierce.Enums.DefaultPerson.MORALE;
+
 
 @Service
 @AllArgsConstructor
@@ -25,25 +27,27 @@ public class SupplierImpl implements SupplierService {
 
     @Override
     public Supplier create(SupplierDTO supplierDTO) {
+        Supplier supplier = new Supplier();
+        supplier.setIsDefault(supplierDTO.getIsDefault());
+        supplier.setStatus(Statuts.ACTIVE);
+        getDefaultPerson(supplierDTO,supplier);
+        return supplierRepo.save(supplier);
+    }
 
-        Supplier sp = new Supplier();
-        sp.setIsDefault(supplierDTO.getIsDefault());
-        sp.setStatus(Statuts.BLOCKED);
-//        if (supplierDTO.getIsDefault() == MORALE) {
-//            MoralPerson mp = mpService.create(supplierDTO.getMoral_person());
-//            sp.setMoral_person(mp);
-//        }
-        return supplierRepo.save(sp);
+    private void getDefaultPerson(SupplierDTO supplierDTO, Supplier supplier){
+        if (supplierDTO.getIsDefault() == MORALE) {
+            MoralPerson moralPerson = mpService.create(supplierDTO.getMoralPerson());
+            supplier.setMoralPerson(moralPerson);
+        }
     }
 
     @Override
     public Supplier update(SupplierDTO supplierDTO) {
-
         Supplier sp = new Supplier();
         sp.setId(supplierDTO.getId());
         sp.setIsDefault(supplierDTO.getIsDefault());
-        MoralPerson mp = mpService.update(supplierDTO.getMoral_person());
-        sp.setMoral_person(mp);
+//        MoralPerson mp = mpService.update(supplierDTO.getMoral_person());
+//        sp.setMoral_person(mp);
         return supplierRepo.save(sp);
     }
 

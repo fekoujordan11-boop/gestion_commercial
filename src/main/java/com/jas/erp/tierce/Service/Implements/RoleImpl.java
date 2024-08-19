@@ -16,31 +16,22 @@ import com.itextpdf.layout.element.Paragraph;
 import com.itextpdf.layout.element.Table;
 import com.itextpdf.layout.property.TextAlignment;
 import com.itextpdf.layout.property.VerticalAlignment;
-import com.jas.erp.PersonnalAccount.Service.PersonalAccountService;
-import com.jas.erp.exceptions.ApiRequestException;
-import com.jas.erp.tierce.Enums.DefaultPerson;
-import com.jas.erp.tierce.Utils.ListeCustomer;
-import com.jas.erp.tierce.Utils.ListeEmployee;
 import com.jas.erp.tierce.DTO.RoleDTO;
-import com.jas.erp.tierce.Enums.Roles;
+import com.jas.erp.tierce.Enums.TypePerson;
 import com.jas.erp.tierce.Repository.RoleRepo;
+import com.jas.erp.tierce.Response.EmployeeResponse;
+import com.jas.erp.tierce.Response.SalesRepresentativesResponse;
 import com.jas.erp.tierce.Service.*;
-import com.jas.erp.tierce.Utils.ListeSales;
-import com.jas.erp.tierce.Utils.ListeSupplier;
 import com.jas.erp.tierce.model.*;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
-import org.springframework.web.multipart.MultipartFile;
 
-import javax.persistence.EntityNotFoundException;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.time.LocalDate;
-import java.util.ArrayList;
 import java.util.List;
-import static com.jas.erp.tierce.Enums.DefaultPerson.MORALE;
-import static com.jas.erp.tierce.Enums.DefaultPerson.PHYSIQUE;
-import static com.jas.erp.tierce.Enums.Roles.*;
+
+import static com.jas.erp.tierce.Enums.TypePerson.*;
 
 @Service
 @AllArgsConstructor
@@ -54,10 +45,10 @@ public class RoleImpl implements RoleService {
     private final CustomerService cusService;
 
     @Override
-    public RolePerson create(RoleDTO roleDTO, MultipartFile logo) {
+    public RolePerson create(RoleDTO roleDTO) {
         RolePerson rp = new RolePerson();
-        Person per = personSer.create(roleDTO.getPerson(), logo);
-        rp.setPerson(per);
+//        Person per = personSer.create(roleDTO.getPerson());
+//        rp.setPerson(per);
         rp.setRole(roleDTO.getRole());
 //        switch (roleDTO.getRole()) {
 //            case EMPLOYEE -> {
@@ -81,12 +72,12 @@ public class RoleImpl implements RoleService {
         switch (roleDTO.getRole()) {
             case EMPLOYEE:
                 Employee em = emService.create(roleDTO.getJob());
-                rp.setJob(em);
+                //rp.setJob(em);
                 break;
-            case SALESREPRESENTATIVE:
-                SalesRepresentatives sp = spService.create(roleDTO.getSales());
-                rp.setSales(sp);
-                break;
+//            case SALESREPRESENTATIVE:
+//                SalesRepresentativesResponse sp = spService.create(roleDTO.getSales());
+//                //rp.setSales(sp);
+//                break;
 //            case SUPPLIER:
 //                Supplier sup = supService.create(roleDTO.getSupplier());
 //                rp.setSupplier(sup);
@@ -139,7 +130,7 @@ public class RoleImpl implements RoleService {
     public List<RolePerson> listeAllByPerson() {return roleRepo.findAllRole();}
 
     @Override
-    public void printPdf(HttpServletResponse response, Roles roles) throws IOException {
+    public void printPdf(HttpServletResponse response, TypePerson typePerson) throws IOException {
         response.setContentType("application/pdf");
         response.setHeader("Content-Disposition", "attachment; filename=liste_person.pdf");
         List<RolePerson> role = roleRepo.findAllRole();
@@ -173,8 +164,8 @@ public class RoleImpl implements RoleService {
         Table tables = new Table(ordInfo);
         tables.addCell(new Cell().add("Type:").setBorder(Border.NO_BORDER).setTextAlignment(TextAlignment.LEFT).setMarginLeft(10f).setBold());
         tables.addCell(new Cell().add("Date").setBorder(Border.NO_BORDER).setTextAlignment(TextAlignment.RIGHT).setMarginRight(10f).setBold());
-        Roles type;
-        tables.addCell(new Cell().add(String.valueOf(type = roles)).setBorder(Border.NO_BORDER));
+        TypePerson type;
+        tables.addCell(new Cell().add(String.valueOf(type = typePerson)).setBorder(Border.NO_BORDER));
         tables.addCell(new Cell().add(String.valueOf(LocalDate.now())).setBorder(Border.NO_BORDER).setPaddingLeft(220f));
 
         Table divides= new Table(colm);
@@ -193,32 +184,32 @@ public class RoleImpl implements RoleService {
         threeCol.addCell(new Cell().add("Noms&Prenoms").setBold().setFontColor(Color.WHITE).setBorder(Border.NO_BORDER).setTextAlignment(TextAlignment.CENTER).setBackgroundColor(Color.BLACK, 0.7f));
         threeCol.addCell(new Cell().add("Bank-Nom").setBold().setFontColor(Color.WHITE).setTextAlignment(TextAlignment.CENTER).setBorder(Border.NO_BORDER).setBackgroundColor(Color.BLACK, 0.7f));
         threeCol.addCell(new Cell().add("Genre").setBold().setFontColor(Color.WHITE).setTextAlignment(TextAlignment.CENTER).setBorder(Border.NO_BORDER).setBackgroundColor(Color.BLACK, 0.7f));
-        if (roles == EMPLOYEE){
+        if (typePerson == EMPLOYEE){
         threeCol.addCell(new Cell().add("Fonction").setBold().setFontColor(Color.WHITE).setTextAlignment(TextAlignment.CENTER).setBorder(Border.NO_BORDER).setBackgroundColor(Color.BLACK, 0.7f));
         threeCol.addCell(new Cell().add("Qualite").setBold().setFontColor(Color.WHITE).setTextAlignment(TextAlignment.CENTER).setBorder(Border.NO_BORDER).setBackgroundColor(Color.BLACK, 0.7f));
         threeCol.addCell(new Cell().add("Service").setBold().setFontColor(Color.WHITE).setTextAlignment(TextAlignment.CENTER).setBorder(Border.NO_BORDER).setBackgroundColor(Color.BLACK, 0.7f));
         threeCol.addCell(new Cell().add("BirthDay").setBold().setFontColor(Color.WHITE).setTextAlignment(TextAlignment.CENTER).setBorder(Border.NO_BORDER).setBackgroundColor(Color.BLACK, 0.7f));
             for (RolePerson rolePerson : role){
                 if (rolePerson.getJob() != null){
-                    threeCol.addCell(new Cell().add(rolePerson.getPerson().getName()).setTextAlignment(TextAlignment.CENTER));
-                    threeCol.addCell(new Cell().add(rolePerson.getPerson().getPrenoms()).setTextAlignment(TextAlignment.CENTER));
+                    threeCol.addCell(new Cell().add(rolePerson.getPerson().getLastName()).setTextAlignment(TextAlignment.CENTER));
+                    threeCol.addCell(new Cell().add(rolePerson.getPerson().getFirstName()).setTextAlignment(TextAlignment.CENTER));
                     threeCol.addCell(new Cell().add(rolePerson.getPerson().getBankName()).setTextAlignment(TextAlignment.CENTER));
                     threeCol.addCell(new Cell().add(rolePerson.getPerson().getGender()).setTextAlignment(TextAlignment.CENTER));
                     threeCol.addCell(new Cell().add(rolePerson.getJob().getFunction()).setTextAlignment(TextAlignment.CENTER));
-                    threeCol.addCell(new Cell().add(rolePerson.getJob().getQualité()).setTextAlignment(TextAlignment.CENTER));
+                    threeCol.addCell(new Cell().add(rolePerson.getJob().getQuality()).setTextAlignment(TextAlignment.CENTER));
                     threeCol.addCell(new Cell().add(rolePerson.getJob().getService()).setTextAlignment(TextAlignment.CENTER));
                     threeCol.addCell(new Cell().add(String.valueOf(rolePerson.getJob().getBirthday())).setTextAlignment(TextAlignment.CENTER));
                 }
             }
-        } else if (roles == SALESREPRESENTATIVE){
+        } else if (typePerson == SALESREPRESENTATIVE){
             threeCol.addCell(new Cell().add("Commission").setBold().setFontColor(Color.WHITE).setTextAlignment(TextAlignment.CENTER).setBorder(Border.NO_BORDER).setBackgroundColor(Color.BLACK, 0.7f));
             threeCol.addCell(new Cell().add("Description").setBold().setFontColor(Color.WHITE).setTextAlignment(TextAlignment.CENTER).setBorder(Border.NO_BORDER).setBackgroundColor(Color.BLACK, 0.7f));
             threeCol.addCell(new Cell().add("Statut").setBold().setFontColor(Color.WHITE).setTextAlignment(TextAlignment.CENTER).setBorder(Border.NO_BORDER).setBackgroundColor(Color.BLACK, 0.7f));
             threeCol.addCell(new Cell().add("Reference").setBold().setFontColor(Color.WHITE).setTextAlignment(TextAlignment.CENTER).setBorder(Border.NO_BORDER).setBackgroundColor(Color.BLACK, 0.7f));
             for (RolePerson rolePerson : role) {
                 if (rolePerson.getSales() != null) {
-                    threeCol.addCell(new Cell().add(rolePerson.getPerson().getName()).setTextAlignment(TextAlignment.CENTER));
-                    threeCol.addCell(new Cell().add(rolePerson.getPerson().getPrenoms()).setTextAlignment(TextAlignment.CENTER));
+                    threeCol.addCell(new Cell().add(rolePerson.getPerson().getLastName()).setTextAlignment(TextAlignment.CENTER));
+                    threeCol.addCell(new Cell().add(rolePerson.getPerson().getFirstName()).setTextAlignment(TextAlignment.CENTER));
                     threeCol.addCell(new Cell().add(rolePerson.getPerson().getBankName()).setTextAlignment(TextAlignment.CENTER));
                     threeCol.addCell(new Cell().add(rolePerson.getPerson().getGender()).setTextAlignment(TextAlignment.CENTER));
                     threeCol.addCell(new Cell().add(String.valueOf(rolePerson.getSales().getCommissionRate())).setTextAlignment(TextAlignment.CENTER));

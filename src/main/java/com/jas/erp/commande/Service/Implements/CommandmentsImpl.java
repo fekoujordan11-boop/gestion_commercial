@@ -6,27 +6,12 @@ import com.jas.erp.commande.Models.CommandeDetails;
 import com.jas.erp.commande.Repository.CommandeDetailsRepository;
 import com.jas.erp.commande.Repository.CommandeRepository;
 import com.jas.erp.commande.Service.CommandeDetailsService;
-import com.itextpdf.kernel.color.Color;
-import com.itextpdf.kernel.color.DeviceRgb;
-import com.itextpdf.kernel.geom.PageSize;
-import com.itextpdf.kernel.pdf.PdfDocument;
-import com.itextpdf.kernel.pdf.PdfWriter;
-import com.itextpdf.layout.Document;
-import com.itextpdf.layout.element.Cell;
-import com.itextpdf.layout.element.Paragraph;
-import com.itextpdf.layout.element.Table;
-import com.itextpdf.layout.property.TextAlignment;
-import com.itextpdf.layout.property.VerticalAlignment;
 import com.jas.erp.produit.Models.Product;
 import com.jas.erp.produit.Repositories.ProductRepo;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-import org.springframework.web.bind.annotation.PathVariable;
-
 
 import javax.persistence.EntityNotFoundException;
-import javax.servlet.http.HttpServletResponse;
-import java.io.IOException;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.List;
@@ -58,7 +43,7 @@ public class CommandmentsImpl implements CommandeDetailsService {
         Product product = productRepo.findById(commandeDetailDTO.getProduct()).orElseThrow(EntityNotFoundException::new);
         cmd.setProduct(product);
         cmd.setProductDesignation(product.getDesignation());
-        cmd.setProductReference(product.getReference());
+//        cmd.setProductReference(product.getReference());
         cmd.setUnitPrice(product.getUnitPrice());
         cmd.setReference(generateComDetailsNumber());
         cmd.setQuantity(commandeDetailDTO.getQuantity());
@@ -77,24 +62,24 @@ public class CommandmentsImpl implements CommandeDetailsService {
         }
         double ttc1 = 0;
         double ttc = 0;
-        if (cmd.getCommande().getPerson().getMoralPerson().getRegime() == SIMPLIFIE){
-            cmd.setIncomeTAxe(commandeDetailDTO.getIncommodeTAAxe());
-            cmd.setIncomeAmount(cmd.getPretaxTotal() * (cmd.getIncomeTAxe()/100));
-            ttc = pht +  cmd.getIncomeAmount();
-            cmd.setTotalPrice(ttc);
-        }else
-        if (cmd.getCommande().getPerson().getMoralPerson().getRegime()  == REEL){
-            cmd.setValueAddTAxe(cmd.getCommande().getPerson().getMoralPerson().getTva());
-            cmd.setIncomeTAxe(commandeDetailDTO.getIncommodeTAAxe());
-            cmd.setIncomeAmount(cmd.getPretaxTotal() * (cmd.getIncomeTAxe()/100));
-            ttc1 = cmd.getPretaxTotal() * (cmd.getValueAddTAxe()/100);
-            ttc = pht + ttc1 + cmd.getIncomeAmount();
-            cmd.setAmountAddTAxe(ttc1);
-            cmd.setTotalPrice(ttc);
-        }else
-        if (cmd.getCommande().getPerson().getMoralPerson().getRegime()  == IMPOT_LIBERATOIRE){
-            cmd.setTotalPrice(cmd.getPretaxTotal());
-        }
+//        if (cmd.getCommande().getPerson().getMoralPerson().getRegime() == SIMPLIFIE){
+//            cmd.setIncomeTAxe(commandeDetailDTO.getIncommodeTAAxe());
+//            cmd.setIncomeAmount(cmd.getPretaxTotal() * (cmd.getIncomeTAxe()/100));
+//            ttc = pht +  cmd.getIncomeAmount();
+//            cmd.setTotalPrice(ttc);
+//        }else
+//        if (cmd.getCommande().getPerson().getMoralPerson().getRegime()  == REEL){
+//            cmd.setValueAddTAxe(cmd.getCommande().getPerson().getMoralPerson().getTva());
+//            cmd.setIncomeTAxe(commandeDetailDTO.getIncommodeTAAxe());
+//            cmd.setIncomeAmount(cmd.getPretaxTotal() * (cmd.getIncomeTAxe()/100));
+//            ttc1 = cmd.getPretaxTotal() * (cmd.getValueAddTAxe()/100);
+//            ttc = pht + ttc1 + cmd.getIncomeAmount();
+//            cmd.setAmountAddTAxe(ttc1);
+//            cmd.setTotalPrice(ttc);
+//        }else
+//        if (cmd.getCommande().getPerson().getMoralPerson().getRegime()  == IMPOT_LIBERATOIRE){
+//            cmd.setTotalPrice(cmd.getPretaxTotal());
+//        }
         commande.getCommandeDetails().add(cmd);
         commande.setPreTAxAmount(commande.getPreTAxAmount() + cmd.getPretaxTotal());
         commande.setTotalTAxe(commande.getTotalTAxe() + cmd.getTotalPrice());

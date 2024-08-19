@@ -1,7 +1,10 @@
 package com.jas.erp.tierce.Controller;
 
 import com.jas.erp.tierce.DTO.PersonDTO;
+import com.jas.erp.tierce.Enums.TypePerson;
 import com.jas.erp.tierce.Repository.PersonRepo;
+import com.jas.erp.tierce.Response.PersonResponse;
+import com.jas.erp.tierce.Response.PersonUpdateResponse;
 import com.jas.erp.tierce.Service.Implements.PersonImpl;
 import com.jas.erp.tierce.Service.PersonService;
 import com.jas.erp.tierce.Specification.PersonSpec;
@@ -29,29 +32,29 @@ import static com.itextpdf.kernel.pdf.PdfName.Sort;
 public class PersonController {
     private final PersonService personService;
     private final PersonRepo personRepo;
-    private final PersonImpl personImpl;
 
 
-//    @GetMapping("person/{id}")
-//    public Optional<Person> personById(@PathVariable long id){return personService.personById(id);}
 
-//    @PostConstruct
-//    public void initCompany() throws ParseException {personImpl.initPerson();}
-
-     @GetMapping("person/list")
+    @GetMapping("person/list")
     public List<Person> listPerson(){return personService.listPerson();}
+
+    @GetMapping("person/personByRole/{typePerson}")
+    public List<Person> listPersonByRole(@PathVariable TypePerson typePerson){return personService.allPersonByType(typePerson);}
+
+    @GetMapping("/person/{id}")
+    public PersonResponse personById(@PathVariable long id){return personService.personById(id);}
 
     @DeleteMapping("person/{id}")
     public void delete(@PathVariable  long id) {personService.delete(id);}
 
-    @PostMapping(value = {"person/create"})
-    public ResponseEntity<Person> create(@RequestPart @Valid PersonDTO personDTO, @RequestPart MultipartFile logo){
-        return new ResponseEntity<>(personService.create(personDTO,logo), HttpStatus.CREATED);
+    @PostMapping("person/create")
+    public ResponseEntity<Person> create(@RequestBody @Valid PersonDTO personDTO){
+        return new ResponseEntity<>(personService.create(personDTO), HttpStatus.CREATED);
     }
 
-    @PutMapping("person/update")
-    public ResponseEntity<Person> update(@RequestPart @Valid PersonDTO personDTO, @RequestPart MultipartFile logo){
-        return new ResponseEntity<>(personService.update(personDTO,logo), HttpStatus.CREATED);
+    @PutMapping("person/update/{id}")
+    public ResponseEntity<PersonUpdateResponse> update(@RequestPart @Valid PersonDTO personDTO, @PathVariable Long id){
+        return new ResponseEntity<>(personService.update(personDTO, id), HttpStatus.CREATED);
     }
 
     @PatchMapping("person/updateStatus/perId/{id}")

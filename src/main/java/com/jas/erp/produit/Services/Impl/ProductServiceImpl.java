@@ -1,32 +1,26 @@
 package com.jas.erp.produit.Services.Impl;
 
+import com.jas.erp.exceptions.ApiRequestException;
 import com.jas.erp.produit.DTOS.ProductDTO;
 import com.jas.erp.produit.Models.Category;
-import com.jas.erp.produit.Models.Iventory;
-import com.jas.erp.produit.Models.Level;
+import com.jas.erp.produit.Models.FileData;
 import com.jas.erp.produit.Models.Product;
-import com.jas.erp.produit.Models.Productline;
-import com.jas.erp.produit.Models.Unit;
-import com.jas.erp.produit.Repositories.CategoriesRepo;
-import com.jas.erp.produit.Repositories.InventoryRepository;
-import com.jas.erp.produit.Repositories.LevelRepo;
-import com.jas.erp.produit.Repositories.ProductLineRepo;
-import com.jas.erp.produit.Repositories.ProductRepo;
-import com.jas.erp.produit.Repositories.UnitRepo;
+import com.jas.erp.produit.Repositories.*;
+import com.jas.erp.produit.Response.FileDataResponse;
+import com.jas.erp.produit.Response.ProductResponse;
+import com.jas.erp.produit.Response.ProductUpdateResponse;
 import com.jas.erp.produit.Services.ProductService;
-import com.jas.erp.produit.Services.QrService;
+import com.jas.erp.produit.mappers.FileDataMapper;
 import com.jas.erp.produit.mappers.ProductMappers;
-import com.jas.erp.produit.responses.ProductResponse;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
-
-import javax.persistence.EntityNotFoundException;
 import java.io.IOException;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Optional;
-import java.util.Set;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.util.*;
+import java.util.stream.Collectors;
 //TODO add responses
 
 @Service
@@ -34,100 +28,105 @@ import java.util.Set;
 public class ProductServiceImpl implements ProductService {
 
     private final ProductRepo productRepo;
-    private final CategoriesRepo categoryRepo;
-    private final UnitRepo unitRepo;
-    private final StorageService storageService;
-    private final LevelRepo levelRepo;
+    private final FileDataRepository fileDataRepository;
+    private final CategoryRepo categoryRepo;
     private final ProductMappers productMappers;
-    private final ProductLineRepo productLineRepo;
-    private final InventoryRepository inventoryRepository;
-    private final QrService qrService;
+    private final FileDataMapper fileDataMapper;
+
+    private final String mediaDirectory = "src/main/resources/static/medias/";
 
     @Override
-    public Product createProd(ProductDTO productDTO, MultipartFile file, int width, int height) throws IOException {
-        Product product = new Product();
-        product.setDescription(productDTO.getDescription());
-        product.setDesignation(productDTO.getDesignation());
-//        product.setCurrentQuantity(productDTO.getCurrentQuantity());
-        product.setMinimumThreshold(productDTO.getMinimumThreshold());
-        product.setPerishable(false);
-        product.setState(productDTO.getState());
-        product.setMark(productDTO.getMark());
-        product.setReference(productDTO.getReference());
-        product.setUnitPrice(productDTO.getUnitPrice());
-        Productline productline=productLineRepo.findById(productDTO.getProductline()).orElseThrow(EntityNotFoundException::new);
-        product.setProductLine(productline);
-        Category category=categoryRepo.findById(productDTO.getCategorie()).orElseThrow(EntityNotFoundException::new);
-        product.setCategory(category);
-        Unit unit = unitRepo.findById(productDTO.getUnit()).orElseThrow(EntityNotFoundException::new);
-        product.setUnit(unit);
-        Level level = levelRepo.findById(productDTO.getLevel()).orElseThrow(EntityNotFoundException::new);
-        product.setLevel(level);
-        Iventory inv = inventoryRepository.findById(productDTO.getIventory()).orElseThrow(EntityNotFoundException::new);
-        product.setIventory(inv);
-        byte[] qrcode = qrService.generateQR(productDTO,width,height);
-        product.setQrCode(qrcode);
-        qrService.saveQrcode(productDTO,width,height);
-        product.setMedia(storageService.uploadImageToFileSystem(file));
+    public ProductResponse createProd(ProductDTO productDTO, MultipartFile[] images) {
+        Category category = categoryRepo.findById(productDTO.getCategory())
+                .orElseThrow(() -> new ApiRequestException("category not found"));
+
+        Product product = productMappers.toEntity(productDTO, category);
         productRepo.save(product);
 
-        return product;
+        Set<FileData> mediaSet = new HashSet<>();
+        if (images != null) {
+            for (MultipartFile image : images) {
+                if (!image.isEmpty()) {
+                    String fileName = image.getOriginalFilename();
+                    Path filePath = Paths.get(mediaDirectory, fileName);
+                    try {
+                        Files.createDirectories(filePath.getParent());
+                        Files.write(filePath, image.getBytes());
+                    } catch (IOException e) {
+                        throw new RuntimeException("Failed to store file " + fileName, e);
+                    }
+
+                    FileData media = fileDataMapper.toEntity(image, product, "/static/medias/" + fileName);
+                    fileDataRepository.save(media);
+                    mediaSet.add(media);
+                }
+            }
+        }
+        product.setMediaList(mediaSet);
+        productRepo.save(product);
+
+        Set<FileDataResponse> mediaResponses = mediaSet.stream()
+                .map(fileDataMapper::toResponse)
+                .collect(Collectors.toSet());
+        return productMappers.toResponse(product, mediaResponses);
     }
 
 
-
     @Override
-    public Product Update(ProductDTO productDTO) {
-        Product product=new Product();
-        product.setPro_id(productDTO.getPro_id());
+    public ProductUpdateResponse UpdateProduct(ProductDTO productDTO, Long id) {
+        Product product=productRepo.findById(id).orElseThrow(()-> new ApiRequestException("product not found"));
+        Category category = categoryRepo.findById(productDTO.getCategory())
+                .orElseThrow(() -> new ApiRequestException("category not found"));
         product.setDescription(productDTO.getDescription());
         product.setDesignation(productDTO.getDesignation());
+        product.setUnitPrice(productDTO.getUnitPrice());
+        product.setPurchasePrice(productDTO.getPurchasePrice());
+        product.setSellingPrice(productDTO.getSellingPrice());
+        product.setWholeSalePrice(productDTO.getWholeSalePrice());
         product.setCurrentQuantity(productDTO.getCurrentQuantity());
-        product.setMinimumThreshold(productDTO.getMinimumThreshold());
-        product.setPerishable(false);
-        product.setState(productDTO.getState());
-        product.setMark(productDTO.getMark());
-        product.setReference(productDTO.getReference());
-        product.setUnitPrice(productDTO.getUnitPrice());
-        if(productDTO.getCategorie() !=null){
-            product.setCategory(categoryRepo.findById(productDTO.getCategorie()).orElseThrow(EntityNotFoundException::new));
-        }
-        if(productDTO.getUnit()!=null){
-            product.setUnit(unitRepo.findById(productDTO.getUnit()).orElseThrow(EntityNotFoundException::new));
-        }
-        if(productDTO.getLevel()!=null){
-            product.setLevel(levelRepo.findById(productDTO.getLevel()).orElseThrow(EntityNotFoundException::new));
-        }
-        if (productDTO.getIventory()!=null){
-            product.setIventory(inventoryRepository.findById(productDTO.getIventory()).orElseThrow(EntityNotFoundException::new));
-        }
+        product.setCategory(category);
         productRepo.save(product);
-        return product;
+
+        ProductUpdateResponse response = new ProductUpdateResponse();
+        response.setPro_id(productDTO.getPro_id());
+        response.setSellingPrice(productDTO.getSellingPrice());
+        response.setDesignation(productDTO.getDesignation());
+        response.setCurrentQuantity(productDTO.getCurrentQuantity());
+        response.setPurchasePrice(productDTO.getPurchasePrice());
+        response.setUnitPrice(productDTO.getUnitPrice());
+        response.setWholeSalePrice(productDTO.getWholeSalePrice());
+        response.setDescription(productDTO.getDescription());
+        response.setCategory(category);
+        return response;
     }
 
     @Override
-    public Optional<Product> getProd(Long pro_id) {
-        return productRepo.findById(pro_id);
+    public ProductResponse getProductById(Long pro_id) {
+        Product product = productRepo.findById(pro_id)
+                .orElseThrow(() -> new ApiRequestException("Product not found"));
+        return productMappers.mapToGetById(product);
     }
 
     @Override
-    public List<Product> Allproduct() {
-        return productRepo.findAll();
+    public List<ProductResponse> AllProducts() {
+        List<Product> products =productRepo.findAll();
+        return products.stream()
+                .map(productMappers::mapToResponse)
+                .collect(Collectors.toList());
     }
 
     @Override
-    public void deleteprod(Long pro_id) {
+    public void deleteProduct(Long pro_id) {
        productRepo.deleteById(pro_id);
     }
 
     @Override
-    public Long countProBycat() {
+    public Long countProByCat() {
         return productRepo.count();
     }
 
-
     @Override
-    public List<Product> Search(String mark, String designation, String reference) {
+    public List<Product> SearchProduct(String mark, String designation, String reference) {
         return productRepo.Search(mark, designation, reference);
     }
 

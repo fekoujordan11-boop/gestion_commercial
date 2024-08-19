@@ -2,10 +2,20 @@ package com.jas.erp.commande.Service.Implements;
 
 import com.itextpdf.io.image.ImageData;
 import com.itextpdf.io.image.ImageDataFactory;
+import com.itextpdf.kernel.color.Color;
+import com.itextpdf.kernel.geom.PageSize;
+import com.itextpdf.kernel.pdf.PdfDocument;
+import com.itextpdf.kernel.pdf.PdfWriter;
+import com.itextpdf.layout.Document;
 import com.itextpdf.layout.border.Border;
 import com.itextpdf.layout.border.DashedBorder;
 import com.itextpdf.layout.border.SolidBorder;
+import com.itextpdf.layout.element.Cell;
 import com.itextpdf.layout.element.Image;
+import com.itextpdf.layout.element.Paragraph;
+import com.itextpdf.layout.element.Table;
+import com.itextpdf.layout.property.TextAlignment;
+import com.itextpdf.layout.property.VerticalAlignment;
 import com.jas.erp.commande.DTO.LivraisonDTO;
 import com.jas.erp.commande.DTO.LivraisonDetailsDTO;
 import com.jas.erp.commande.Exception.ResourceNotFoundException;
@@ -16,30 +26,20 @@ import com.jas.erp.commande.Models.LivraisonDetails;
 import com.jas.erp.commande.Repository.CommandeRepository;
 import com.jas.erp.commande.Repository.LivraisonRepository;
 import com.jas.erp.commande.Service.LivraisonService;
-import com.itextpdf.kernel.color.Color;
-import com.itextpdf.kernel.geom.PageSize;
-import com.itextpdf.kernel.pdf.PdfDocument;
-import com.itextpdf.kernel.pdf.PdfWriter;
-import com.itextpdf.layout.Document;
-import com.itextpdf.layout.element.Cell;
-import com.itextpdf.layout.element.Paragraph;
-import com.itextpdf.layout.element.Table;
-import com.itextpdf.layout.property.TextAlignment;
-import com.itextpdf.layout.property.VerticalAlignment;
-
-
 import com.jas.erp.produit.Models.Product;
 import com.jas.erp.produit.Repositories.ProductRepo;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-
 
 import javax.persistence.EntityNotFoundException;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.text.NumberFormat;
 import java.text.SimpleDateFormat;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
+import java.util.Locale;
 
 
 @RequiredArgsConstructor
@@ -57,7 +57,7 @@ public class LivraisonImpl implements LivraisonService {
         del.setCommande(ord);
         del.setOrders(String.valueOf(ord.getTypeOrder()));
         del.setReference(generateDeliveryNumber());
-        del.setSupplier(del.getCommande().getPerson().getMoralPerson().getRaisonSocial());
+//        del.setSupplier(del.getCommande().getPerson().getMoralPerson().getRaisonSocial());
         del.setDeliveryDate(livraisonDTO.getDelivery());
 
             List<LivraisonDetails> livraisonDetails = new ArrayList<>();
@@ -65,7 +65,7 @@ public class LivraisonImpl implements LivraisonService {
                 LivraisonDetails lide = new LivraisonDetails();
                 Product product = productRepo.findById(cmd.getProd()).orElseThrow(EntityNotFoundException::new);
                 lide.setProductDesignation(product.getDesignation());
-                lide.setProductReference(product.getReference());
+//                lide.setProductReference(product.getReference());
                 for (CommandeDetails com : ord.getCommandeDetails()){
                     if (cmd.getProd() == com.getProduct().getPro_id()){
                         lide.setQuantityOrder(com.getQuantity());
@@ -89,7 +89,7 @@ public class LivraisonImpl implements LivraisonService {
         del.setCommande(ord);
         del.setOrders(String.valueOf(ord.getTypeOrder()));
         del.setReference(generateDeliveryNumber());
-        del.setSupplier(del.getCommande().getPerson().getMoralPerson().getRaisonSocial());
+//        del.setSupplier(del.getCommande().getPerson().getMoralPerson().getRaisonSocial());
         del.setDeliveryDate(livraisonDTO.getDelivery());
 
         List<LivraisonDetails> livraisonDetails = new ArrayList<>();
@@ -97,7 +97,7 @@ public class LivraisonImpl implements LivraisonService {
             LivraisonDetails lide = new LivraisonDetails();
             Product product = productRepo.findById(cmd.getProd()).orElseThrow(EntityNotFoundException::new);
             lide.setProductDesignation(product.getDesignation());
-            lide.setProductReference(product.getReference());
+//            lide.setProductReference(product.getReference());
             for (CommandeDetails com : ord.getCommandeDetails()){
                 if (cmd.getProd() == com.getProduct().getPro_id()){
                     lide.setQuantityOrder(com.getQuantity());
@@ -126,7 +126,7 @@ public class LivraisonImpl implements LivraisonService {
     @Override
     public String printPdf(HttpServletResponse response, int id) throws IOException {
 
-        java.util.Date date = new java.util.Date();
+        Date date = new Date();
 
         SimpleDateFormat sdf = new SimpleDateFormat("dd MMM yyyy");
 
@@ -208,11 +208,11 @@ public class LivraisonImpl implements LivraisonService {
         threecol.addCell(new Cell().add("restant").setBold().setFontColor(Color.WHITE).setTextAlignment(TextAlignment.CENTER).setBorder(Border.NO_BORDER).setBackgroundColor(Color.BLACK, 0.7f));
         NumberFormat numberFormat = NumberFormat.getNumberInstance(Locale.UK);
         for (LivraisonDetails lide : liv.getLivraisonDetails()){
-            threecol.addCell(new Cell().add(lide.getProduct().getReference()).setTextAlignment(TextAlignment.CENTER));
+//            threecol.addCell(new Cell().add(lide.getProduct().getReference()).setTextAlignment(TextAlignment.CENTER));
             threecol.addCell(new Cell().add(lide.getProduct().getDesignation()).setTextAlignment(TextAlignment.CENTER));
                 for (CommandeDetails comd : liv.getCommande().getCommandeDetails()){
                     if (lide.getProduct().getPro_id() == comd.getProduct().getPro_id()){
-                        threecol.addCell(new Cell().add(comd.getProduct().getUnit().getSymbol()).setTextAlignment(TextAlignment.CENTER));
+//                        threecol.addCell(new Cell().add(comd.getProduct().getUnit().getSymbol()).setTextAlignment(TextAlignment.CENTER));
                         threecol.addCell(new Cell().add(String.valueOf(numberFormat.format(comd.getQuantity()))).setTextAlignment(TextAlignment.CENTER));
                     }
                 }

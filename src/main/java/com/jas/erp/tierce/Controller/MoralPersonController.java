@@ -1,6 +1,8 @@
 package com.jas.erp.tierce.Controller;
 
 import com.jas.erp.tierce.DTO.MoralPersonDTO;
+import com.jas.erp.tierce.Response.MoralPersonResponse;
+import com.jas.erp.tierce.Response.MoralPersonResponseUpdate;
 import com.jas.erp.tierce.Service.Implements.MoralPersonImpl;
 import com.jas.erp.tierce.Service.MoralPersonService;
 import com.jas.erp.tierce.model.MoralPerson;
@@ -27,22 +29,19 @@ public class MoralPersonController {
     public void delete(@PathVariable long id){moralPersonService.delete(id);}
 
     @GetMapping("moral/list")
-    public List<MoralPerson> liste(){return moralPersonService.liste();}
+    public List<MoralPersonResponse> getAll(){return moralPersonService.liste();}
 
-    @PostMapping(value = {"moral/create"},consumes = {MediaType.MULTIPART_FORM_DATA_VALUE})
-    public ResponseEntity<MoralPerson> create(@RequestPart MoralPersonDTO moralPersonDTO, @RequestPart MultipartFile logo) throws IOException {
-        return new ResponseEntity<>(moralPersonService.create(moralPersonDTO,logo), HttpStatus.CREATED);
+    @PostMapping("moral/create")
+    public ResponseEntity<MoralPerson> create(@RequestBody MoralPersonDTO moralPersonDTO) {
+        return new ResponseEntity<>(moralPersonService.create(moralPersonDTO), HttpStatus.CREATED);
     }
 
-    @PutMapping("moral/update")
-     public ResponseEntity<MoralPerson> update(@RequestBody MoralPersonDTO moralPersonDTO){
-        return new ResponseEntity<>(moralPersonService.update(moralPersonDTO), HttpStatus.CREATED);
+    @PutMapping("moral/update/{id}")
+     public ResponseEntity<MoralPerson> update(@RequestBody MoralPersonDTO moralPersonDTO, @PathVariable long id){
+        return new ResponseEntity<>(moralPersonService.update(moralPersonDTO,id), HttpStatus.CREATED);
     }
 
-    @PatchMapping("moral/updateStatus/moralId/{id}")
-    public ResponseEntity<MoralPerson> updateStatus(@RequestBody MoralPersonDTO moralPersonDTO, @PathVariable long id){
-        return new ResponseEntity<>(moralPersonService.updateStatus(moralPersonDTO,id),HttpStatus.OK);
-    }
+
 
 
 }

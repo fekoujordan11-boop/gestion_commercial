@@ -9,7 +9,7 @@ public class SupplierDTO {
 
     private long id ;
     private DefaultPerson isDefault;
-    private MoralPersonDTO moral_person;
+    private MoralPersonDTO moralPerson;
     private Statuts status;
 
 }

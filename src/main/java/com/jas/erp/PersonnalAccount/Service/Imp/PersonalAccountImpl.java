@@ -26,7 +26,7 @@ public class PersonalAccountImpl implements PersonalAccountService {
         PersonalAccount pers = new PersonalAccount();
         RolePerson rp = roleRepo.findById(id).orElseThrow(EntityNotFoundException::new);
         pers.setRolePerson(rp);
-        pers.setAccountName(rp.getPerson().getName());
+        pers.setAccountName(rp.getPerson().getLastName());
 //        pers.setCreatorName(personalDTO.getCreatorName());
         pers.setReference(generateAccountRef());
         return personalRepo.save(pers);

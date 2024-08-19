@@ -4,6 +4,8 @@ import com.jas.erp.commande.Exception.ResourceNotFoundException;
 import com.jas.erp.magasin.DTO.MagasinDTO;
 import com.jas.erp.magasin.Entity.Magasin;
 import com.jas.erp.magasin.Repository.MagasinRepository;
+import com.jas.erp.magasin.Response.MagasinResponse;
+import com.jas.erp.magasin.Response.MagasinUpdateResponse;
 import com.jas.erp.magasin.Service.MagasinService;
 import com.jas.erp.magasin.Specification.MagasinSpec;
 import org.springframework.data.jpa.domain.Specification;
@@ -36,13 +38,16 @@ public class MagasinController {
     return ResponseEntity.ok(mag);
     }
 
+    @GetMapping("magasin/all")
+    public List<MagasinResponse> allMagasin(){return magasinService.allMagasin();}
+
     @PostMapping("magasin/create/person/{id}")
-    public ResponseEntity<Magasin> createMagasin(@RequestBody MagasinDTO magasinDTO, @PathVariable long id){
+    public ResponseEntity<MagasinResponse> createMagasin(@RequestBody MagasinDTO magasinDTO, @PathVariable long id){
         return new ResponseEntity<>(magasinService.createMagasin(magasinDTO,id), HttpStatus.CREATED);
     }
 
     @PutMapping("magasin/update/mag/{id}/person/{perId}")
-    public ResponseEntity<Magasin> updateMagasin(@RequestBody MagasinDTO magasinDTO, @PathVariable int id, @PathVariable long perId){
+    public ResponseEntity<MagasinUpdateResponse> updateMagasin(@RequestBody MagasinDTO magasinDTO, @PathVariable int id, @PathVariable long perId){
         return new ResponseEntity<>(magasinService.updateMagasin(magasinDTO,id,perId), HttpStatus.CREATED);
     }
 

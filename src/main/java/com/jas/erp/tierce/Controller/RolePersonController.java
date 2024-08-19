@@ -1,20 +1,14 @@
 package com.jas.erp.tierce.Controller;
 
-import com.jas.erp.tierce.Enums.DefaultPerson;
-import com.jas.erp.tierce.Utils.ListeCustomer;
-import com.jas.erp.tierce.Utils.ListeEmployee;
 import com.jas.erp.tierce.DTO.RoleDTO;
-import com.jas.erp.tierce.Enums.Roles;
+import com.jas.erp.tierce.Enums.TypePerson;
 import com.jas.erp.tierce.Service.RoleService;
 
-import com.jas.erp.tierce.Utils.ListeSales;
-import com.jas.erp.tierce.Utils.ListeSupplier;
 import com.jas.erp.tierce.model.RolePerson;
 import lombok.AllArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.web.multipart.MultipartFile;
 
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
@@ -34,12 +28,12 @@ public class RolePersonController {
     public List<RolePerson> listeAllByPerson(){return roleService.listeAllByPerson();}
 
     @PostMapping("role/create")
-    public ResponseEntity<RolePerson> create(@RequestPart RoleDTO roleDTO, @RequestPart MultipartFile logo){
-        return new ResponseEntity<>(roleService.create(roleDTO,logo), HttpStatus.CREATED);
+    public ResponseEntity<RolePerson> create(@RequestPart RoleDTO roleDTO){
+        return new ResponseEntity<>(roleService.create(roleDTO), HttpStatus.CREATED);
     }
 
     @GetMapping("role/print/{role}")
-    public void printPdf(HttpServletResponse response,@PathVariable Roles role) throws IOException {
+    public void printPdf(HttpServletResponse response,@PathVariable TypePerson role) throws IOException {
         roleService.printPdf(response,role);
     }
 

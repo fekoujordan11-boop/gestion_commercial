@@ -26,6 +26,6 @@ public class CommandeDTO {
     private String orderedCategory;
 //    private long customer;
 //    private long supplier;
-    private long person;
+//    private long person;
     private List<CommandeDetailDTO> commandeDetails = new ArrayList<>();
 }

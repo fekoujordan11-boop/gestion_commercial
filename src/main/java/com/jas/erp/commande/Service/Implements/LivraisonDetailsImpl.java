@@ -1,12 +1,5 @@
 package com.jas.erp.commande.Service.Implements;
 
-import com.jas.erp.commande.DTO.LivraisonDetailsDTO;
-import com.jas.erp.commande.Models.CommandeDetails;
-import com.jas.erp.commande.Models.Livraison;
-import com.jas.erp.commande.Models.LivraisonDetails;
-import com.jas.erp.commande.Repository.LivraisonDetailsRepository;
-import com.jas.erp.commande.Repository.LivraisonRepository;
-import com.jas.erp.commande.Service.LivraisonDetailsService;
 import com.itextpdf.kernel.color.Color;
 import com.itextpdf.kernel.color.DeviceRgb;
 import com.itextpdf.kernel.geom.PageSize;
@@ -18,13 +11,17 @@ import com.itextpdf.layout.element.Paragraph;
 import com.itextpdf.layout.element.Table;
 import com.itextpdf.layout.property.TextAlignment;
 import com.itextpdf.layout.property.VerticalAlignment;
-
-
+import com.jas.erp.commande.DTO.LivraisonDetailsDTO;
+import com.jas.erp.commande.Models.CommandeDetails;
+import com.jas.erp.commande.Models.Livraison;
+import com.jas.erp.commande.Models.LivraisonDetails;
+import com.jas.erp.commande.Repository.LivraisonDetailsRepository;
+import com.jas.erp.commande.Repository.LivraisonRepository;
+import com.jas.erp.commande.Service.LivraisonDetailsService;
 import com.jas.erp.produit.Models.Product;
 import com.jas.erp.produit.Repositories.ProductRepo;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-
 
 import javax.persistence.EntityNotFoundException;
 import javax.servlet.http.HttpServletResponse;
@@ -48,7 +45,7 @@ public class LivraisonDetailsImpl implements LivraisonDetailsService {
         Product product = productRepo.findById(livraisonDetailsDTO.getProd()).orElseThrow(EntityNotFoundException::new);
 
             ld.setProductDesignation(product.getDesignation());
-            ld.setProductReference(product.getReference());
+//            ld.setProductReference(product.getReference());
             for (CommandeDetails cmd : livraison.getCommande().getCommandeDetails()){
                 if (livraisonDetailsDTO.getProd() == cmd.getProduct().getPro_id()){
                     ld.setQuantityOrder(cmd.getQuantity());
@@ -68,7 +65,7 @@ public class LivraisonDetailsImpl implements LivraisonDetailsService {
         Livraison livraison = livraisonRepository.findById(ide).orElseThrow(EntityNotFoundException::new);
         Product product = productRepo.findById(livraisonDetailsDTO.getProd()).orElseThrow(EntityNotFoundException::new);
         ld.setProductDesignation(product.getDesignation());
-        ld.setProductReference(product.getReference());
+//        ld.setProductReference(product.getReference());
         for (CommandeDetails cmd : livraison.getCommande().getCommandeDetails()){
             if (livraisonDetailsDTO.getProd() == cmd.getProduct().getPro_id()){
                 ld.setQuantityOrder(cmd.getQuantity());

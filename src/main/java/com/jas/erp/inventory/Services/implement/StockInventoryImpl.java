@@ -17,7 +17,6 @@ import com.itextpdf.layout.element.Table;
 import com.itextpdf.layout.property.TextAlignment;
 import com.itextpdf.layout.property.UnitValue;
 import com.itextpdf.layout.property.VerticalAlignment;
-import com.jas.erp.inventory.DTO.ListeInventaire;
 import com.jas.erp.inventory.DTO.StockInventoryDTO;
 import com.jas.erp.inventory.Services.StockInventoryService;
 import com.jas.erp.inventory.models.StockInventory;
@@ -28,6 +27,7 @@ import com.jas.erp.produit.Models.Product;
 import com.jas.erp.produit.Repositories.ProductRepo;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
+
 import javax.persistence.EntityNotFoundException;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
@@ -37,7 +37,6 @@ import java.time.LocalDate;
 import java.util.Date;
 import java.util.List;
 import java.util.Locale;
-import java.util.Optional;
 
 
 @Service
@@ -52,7 +51,7 @@ public class StockInventoryImpl implements StockInventoryService {
         Product prod = prodRepo.findById(prodId).orElseThrow(EntityNotFoundException::new);
         StockInventory sti = new StockInventory();
         sti.setObservations(prod.getDescription());
-        sti.setReference(prod.getReference());
+//        sti.setReference(prod.getReference());
         sti.setStockDifference(prod.getCurrentQuantity());
         sti.setProducts(prod);
         return stiRepo.save(sti);
@@ -145,12 +144,12 @@ public class StockInventoryImpl implements StockInventoryService {
         threecol2.addCell(new Cell().add("Total Entree").setBold().setFontColor(Color.WHITE).setTextAlignment(TextAlignment.CENTER).setBorder(Border.NO_BORDER).setBackgroundColor(Color.BLACK, 0.7f));
         double qtiteEntry = 0; double amountE=0;
         for (StocksEntry ste : stocksEntryList) {
-                threecol2.addCell(new Cell().add(dateFormat.format(ste.getSEN_EntryDate())).setTextAlignment(TextAlignment.CENTER));
-                threecol2.addCell(new Cell().add(String.valueOf(ste.getSN_EntryQuantity())).setTextAlignment(TextAlignment.CENTER));
-                threecol2.addCell(new Cell().add(String.valueOf(numberFormat.format(ste.getSN_EntryUnitPrice()))).setTextAlignment(TextAlignment.CENTER));
-                threecol2.addCell(new Cell().add(String.valueOf(numberFormat.format(ste.getSEN_TotalAmount()))).setTextAlignment(TextAlignment.CENTER));
-                qtiteEntry += ste.getSN_EntryQuantity();
-                amountE += ste.getSEN_TotalAmount();
+                threecol2.addCell(new Cell().add(dateFormat.format(ste.getEntryDate())).setTextAlignment(TextAlignment.CENTER));
+                threecol2.addCell(new Cell().add(String.valueOf(ste.getSn_EntryQuantity())).setTextAlignment(TextAlignment.CENTER));
+//                threecol2.addCell(new Cell().add(String.valueOf(numberFormat.format(ste.getSN_EntryUnitPrice()))).setTextAlignment(TextAlignment.CENTER));
+                threecol2.addCell(new Cell().add(String.valueOf(numberFormat.format(ste.getTotalAmount()))).setTextAlignment(TextAlignment.CENTER));
+                qtiteEntry += ste.getSn_EntryQuantity();
+                amountE += ste.getTotalAmount();
         }
         Table threecol3 = new Table(InfoCol2);
         threecol3.addCell(new Cell().add("Date").setBold().setFontColor(Color.WHITE).setTextAlignment(TextAlignment.CENTER).setBackgroundColor(Color.BLACK, 0.7f));
@@ -161,11 +160,11 @@ public class StockInventoryImpl implements StockInventoryService {
         for (StockRemoval str : stockRemovalList) {
 
                 threecol3.addCell(new Cell().add(dateFormat.format(str.getOutputDate())).setTextAlignment(TextAlignment.CENTER));
-                threecol3.addCell(new Cell().add(String.valueOf(numberFormat.format(str.getBS_ask_quantity()))).setTextAlignment(TextAlignment.CENTER));
-                threecol3.addCell(new Cell().add(String.valueOf(numberFormat.format(str.getBS_unit_outPut()))).setTextAlignment(TextAlignment.CENTER));
-                threecol3.addCell(new Cell().add(String.valueOf(numberFormat.format(str.getBS_Price_output()))).setTextAlignment(TextAlignment.CENTER));
-                qtitesort+= str.getBS_ask_quantity();
-                amountSort += str.getBS_Price_output();
+                threecol3.addCell(new Cell().add(String.valueOf(numberFormat.format(str.getBs_ask_quantity()))).setTextAlignment(TextAlignment.CENTER));
+//                threecol3.addCell(new Cell().add(String.valueOf(numberFormat.format(str.getBS_unit_outPut()))).setTextAlignment(TextAlignment.CENTER));
+                threecol3.addCell(new Cell().add(String.valueOf(numberFormat.format(str.getPriceOutput()))).setTextAlignment(TextAlignment.CENTER));
+                qtitesort+= str.getBs_ask_quantity();
+                amountSort += str.getPriceOutput();
 
         }
 

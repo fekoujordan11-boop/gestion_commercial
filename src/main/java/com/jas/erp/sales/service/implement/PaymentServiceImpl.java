@@ -2,6 +2,7 @@ package com.jas.erp.sales.service.implement;
 
 
 import com.jas.erp.commande.Service.CommandeService;
+import com.jas.erp.commande.utils.ConvertNumber;
 import com.jas.erp.exceptions.ApiRequestException;
 import com.jas.erp.sales.DTO.PaymentDTO;
 import com.jas.erp.sales.Enums.Status;
@@ -28,6 +29,8 @@ public class PaymentServiceImpl implements PaymentService {
      private final CashRepository  cashRepository;
      private final CommandeService commandeService;
 
+     private final ConvertNumber convertNumber;
+
 
     @Override
     public Payment createPaymentAndAssignToCash(PaymentDTO paymentDTO, Long cashId, Long inv_id) throws Exception {
@@ -40,7 +43,7 @@ public class PaymentServiceImpl implements PaymentService {
 
         Payment payment = new Payment();
         payment.setPay_amount(paymentDTO.getPay_amount());
-        payment.setPay_amount_letter(commandeService.convert(paymentDTO.getPay_amount()));
+        payment.setPay_amount_letter(convertNumber.convert(paymentDTO.getPay_amount()));
         payment.setPaymentMode(paymentDTO.getPaymentMode());
         payment.setPayment_date(new Date());
         payment.setSupplier_account_ref(paymentDTO.getSupplier_account_ref());

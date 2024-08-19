@@ -1,6 +1,7 @@
 package com.jas.erp.inventory.models;
 
 import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonFormat;
 import com.jas.erp.produit.Models.Product;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -18,17 +19,17 @@ public class StockInventory {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long STI_id;
+    private Long id;
     private String observations;
     private String reference;
     @CreationTimestamp
+    @JsonFormat( pattern = "dd-MM-yyyy")
     private Date creationDate;
     private Double stockDifference;
-//    private int inputQuantity;
-//    private String entrySLIREF;
+
     @UpdateTimestamp
     private Date lastUpdate;
-//    private double RemovalSlipId;
+
 
     @ManyToOne(fetch=FetchType.LAZY)
     @JoinColumn(name = "products", referencedColumnName = "pro_id")

@@ -17,8 +17,8 @@ public class Location {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private  long id;
-    private String address;
+    private  long locationId;
+    private String addresse;
     private String city;
     private String country;
     private int phoneIndicator;
@@ -26,9 +26,9 @@ public class Location {
     @Enumerated(EnumType.STRING)
     private GeographicalArea geographicalArea;
     @Enumerated(EnumType.STRING)
-    private Statuts status;
+    private Statuts statuts;
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "person_id",referencedColumnName = "id")
     @JsonBackReference
-    private Person userId;
+    private Person person;
 }

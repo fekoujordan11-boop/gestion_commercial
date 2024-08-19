@@ -1,6 +1,6 @@
 package com.jas.erp.tierce.Utils;
 
-import com.jas.erp.tierce.Enums.Roles;
+import com.jas.erp.tierce.Enums.TypePerson;
 import com.jas.erp.tierce.model.Customer;
 import com.jas.erp.tierce.model.Person;
 
@@ -15,7 +15,7 @@ import lombok.ToString;
 @ToString
 public class ListeCustomer {
 
-    private Roles role;
+    private TypePerson role;
     private Person person;
-    private Customer customer;
+
 }

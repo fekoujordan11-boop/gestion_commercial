@@ -18,16 +18,16 @@ public class Contact {
     @Id
     @Column(nullable = false)
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private long id;
-    private String conEmail;
-    private String conFixedPhoneNumber;
-    private String conMobilePhoneNumber;
-    private String conMobilePhoneNumber2;
+    private Long contactId;
+    private String email;
+    private String fixedPhoneNumber;
+    private String mobilePhoneNumber;
+    private String mobilePhoneNumber2;
     private String professionalEmail;
     @Enumerated(EnumType.STRING)
     private Statuts statuts;
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "person_id",referencedColumnName = "id")
     @JsonBackReference
-    private Person userId;
+    private Person person;
 }

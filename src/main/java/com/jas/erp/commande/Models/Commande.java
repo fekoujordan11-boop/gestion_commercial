@@ -4,15 +4,13 @@ import com.fasterxml.jackson.annotation.JsonBackReference;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 import com.jas.erp.commande.Enums.TypeOrder;
 import com.jas.erp.sales.model.Invoice;
-import com.jas.erp.tierce.model.Customer;
 import com.jas.erp.tierce.model.Person;
-import com.jas.erp.tierce.model.RolePerson;
-import com.jas.erp.tierce.model.Supplier;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
+
 import javax.persistence.*;
 import java.util.ArrayList;
 import java.util.Date;
@@ -61,10 +59,10 @@ public class Commande {
 //    @JsonBackReference
 //    private Supplier supplier;
 
-    @ManyToOne
-    @JoinColumn(name = "person", referencedColumnName = "id")
-    @JsonBackReference
-    private Person Person;
+//    @ManyToOne
+//    @JoinColumn(name = "person", referencedColumnName = "id")
+//    @JsonBackReference
+//    private Person Person;
 
     @OneToMany(mappedBy = "commande", cascade = CascadeType.ALL,fetch=FetchType.EAGER)
     @JsonManagedReference

@@ -17,16 +17,13 @@ public class Supplier {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private long id ;
+    private Long id ;
     @Enumerated(EnumType.STRING)
     private DefaultPerson isDefault;
     @Enumerated(EnumType.STRING)
     private Statuts status;
     @OneToOne(cascade = CascadeType.ALL)
-    @JoinColumn( name="moralperson_id" )
-    private MoralPerson moral_person;
-    @OneToOne(mappedBy = "person")
-    @JsonBackReference
-    private RolePerson rolePerson;
+    private MoralPerson moralPerson;
+
 
 }

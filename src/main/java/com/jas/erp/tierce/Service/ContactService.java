@@ -9,10 +9,11 @@ import java.util.Optional;
 
 public interface ContactService {
 
-    Contact add(ContactDTO contactDTO, long persId);
-    Contact update(ContactDTO contactDTO, long id, long persId);
+    Contact add(ContactDTO contactDTO, long personId);
+    Contact update(ContactDTO contactDTO, long id, long personId);
     void delete(long id);
     Optional<Contact> contactById(long id);
     List<Contact> listContact();
+    Contact changeStatus(long contactId, ContactDTO contactDTO);
 
 }

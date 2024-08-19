@@ -16,7 +16,7 @@ public class StorageLogoService {
 
     private LogoDataRepo logoDataRepo;
 
-    private final String FOLDER_PATH = "C:\\Users\\JAS\\Desktop\\image";
+    private final String FOLDER_PATH = "src/main/resources/medias";
 
     public String uploadImageToFileSystem(MultipartFile file) throws IOException {
         String logPath=FOLDER_PATH+file.getOriginalFilename();

@@ -28,14 +28,19 @@ public class ContactController {
     @GetMapping("contact/list")
     public List<Contact> listContact() {return contactService.listContact();}
 
-    @PostMapping("contact/add/{persId}")
-    public ResponseEntity<Contact> add(@RequestBody ContactDTO contactDTO, @PathVariable long persId){
-        return new ResponseEntity<>(contactService.add(contactDTO,persId), HttpStatus.CREATED);
+    @PostMapping("contact/add/{personId}")
+    public ResponseEntity<Contact> add(@RequestBody ContactDTO contactDTO, @PathVariable long personId){
+        return new ResponseEntity<>(contactService.add(contactDTO,personId), HttpStatus.CREATED);
     }
 
-    @PutMapping("contact/up/{id}/{persId}")
-    public ResponseEntity<Contact> update(@RequestBody ContactDTO contactDTO, @PathVariable long id, @PathVariable long persId){
-        return new ResponseEntity<>(contactService.update(contactDTO,id,persId), HttpStatus.CREATED);
+    @PutMapping("contact/up/{id}/{personId}")
+    public ResponseEntity<Contact> update(@RequestBody ContactDTO contactDTO, @PathVariable long id, @PathVariable long personId){
+        return new ResponseEntity<>(contactService.update(contactDTO,id,personId), HttpStatus.CREATED);
+    }
+
+    @PatchMapping("contact/changeStatus/{personId}")
+    public ResponseEntity<Contact> updateStatus(@PathVariable long personId, @RequestBody ContactDTO contactDTO){
+        return new ResponseEntity<>(contactService.changeStatus(personId,contactDTO), HttpStatus.CREATED);
     }
 
 }

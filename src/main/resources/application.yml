@@ -5,6 +5,7 @@ server:
 spring:
   application:
     name: KYRIA-CORE-MANAGEMENT
+
   jpa:
     show-sql: true
     database: postgresql
@@ -35,3 +36,10 @@ springdoc:
   swagger-ui:
     path: /swagger-ui-commecial.html
     supported-submit-methods: method
+
+media:
+  directory=src/main/resources/static/:
+
+jackson:
+    serialization:
+      write-dates-as-timestamps: false

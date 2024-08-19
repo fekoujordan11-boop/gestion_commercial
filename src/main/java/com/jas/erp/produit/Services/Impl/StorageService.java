@@ -9,7 +9,9 @@ import org.springframework.web.multipart.MultipartFile;
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
+import java.util.HashSet;
 import java.util.Optional;
+import java.util.Set;
 
 @Service
 public class StorageService {
@@ -20,7 +22,7 @@ public class StorageService {
     @Autowired
     private FileDataRepository fileDataRepository;
 
-    private final String FOLDER_PATH="C:/Users/fekou/Desktop/TMS-report";
+    private final String FOLDER_PATH = "src/main/resources/Medias/";
 
 //    public String uploadImage(MultipartFile file) throws IOException {
 //        ImageData imageData = repository.save(ImageData.builder()
@@ -43,20 +45,31 @@ public class StorageService {
 //    }
 
 
-    public String uploadImageToFileSystem(MultipartFile file) throws IOException {
-        String filePath=FOLDER_PATH+file.getOriginalFilename();
+    public Set<FileData> uploadImageToFileSystem(MultipartFile file) throws IOException {
+        Set<FileData> fileDataSet = new HashSet<>();
 
-        FileData fileData=fileDataRepository.save(FileData.builder()
+        // Ensure the directory exists
+        File directory = new File(FOLDER_PATH);
+        if (!directory.exists()) {
+            directory.mkdirs();
+        }
+
+        // Construct the file path
+        String filePath = FOLDER_PATH + file.getOriginalFilename();
+        File destinationFile = new File(filePath);
+
+        // Transfer the file to the destination
+        file.transferTo(destinationFile);
+
+        // Create FileData object and add to the set (for response purposes)
+        FileData fileData = FileData.builder()
                 .name(file.getOriginalFilename())
                 .type(file.getContentType())
-                .filePath(filePath).build());
+                .filePath(filePath).build();
 
-        file.transferTo(new File(filePath));
+        fileDataSet.add(fileData);
 
-        if (fileData != null) {
-            return "file uploaded successfully : " + filePath;
-        }
-        return null;
+        return fileDataSet;
     }
 
     public byte[] downloadImageFromFileSystem(String fileName) throws IOException {

@@ -8,8 +8,8 @@ import java.util.Optional;
 
 public interface LocationService {
 
-    Location create(LocationDTO locationDTO, long piers_id);
-    Location update(LocationDTO locationDTO, long id,long piers_id);
+    Location create(LocationDTO locationDTO, long personId);
+    Location update(LocationDTO locationDTO, long id,long personId);
     void delete(long id);
     Optional<Location> locationById(long id);
     List<Location> list();

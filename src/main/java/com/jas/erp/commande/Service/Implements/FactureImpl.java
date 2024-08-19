@@ -59,14 +59,14 @@ public class FactureImpl implements FactureService {
 
         Commande commande = commandeRepository.findById(factureDTO.getCommande()).orElseThrow(EntityNotFoundException::new);
         facture.setCommande(commande);
-        PersonalAccount personalCust = personalAccountRepo.findById(commande.getPerson().getRolePerson().getPersonalAccount().getId()).orElseThrow(EntityNotFoundException::new);
+//        PersonalAccount personalCust = personalAccountRepo.findById(commande.getPerson().getRolePerson().getPersonalAccount().getId()).orElseThrow(EntityNotFoundException::new);
 //        PersonalAccount personalSup =  personalAccountRepo.findById(supId).orElseThrow(EntityNotFoundException::new);
 
         facture.setTypeInvoice(String.valueOf(commande.getTypeOrder()));
         facture.setCustomerRef(commande.getReference());
         facture.setTypeOrder(String.valueOf(commande.getTypeOrder()));
         facture.setReference(generateInvoiceNumber());
-        facture.setSupplierRef(commande.getPerson().getMoralPerson().getRaisonSocial());
+//        facture.setSupplierRef(commande.getPerson().getMoralPerson().getRaisonSocial());
         facture.setValidationDate(LocalDate.now().plusDays(30));
         facture.setStatut(Statut.ON_HOLD);
         facture.setTotalAmountLetter(commande.getTotalAmountLetter());
@@ -74,7 +74,7 @@ public class FactureImpl implements FactureService {
         facture.setPreTAxtTotal(commande.getPreTAxAmount());
 
         AccountDetails custAccount = new AccountDetails();
-        custAccount.setPersonalAccount(personalCust);
+//        custAccount.setPersonalAccount(personalCust);
         custAccount.setInvoiceNumber(facture.getReference());
         custAccount.setTransactionType(NP);
         detailsRepo.save(custAccount);

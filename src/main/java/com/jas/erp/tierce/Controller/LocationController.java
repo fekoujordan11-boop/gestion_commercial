@@ -19,22 +19,22 @@ public class LocationController {
     private final LocationService locService;
 
    @DeleteMapping("location/del/{id}")
-    public void deleteById(long id) {locService.delete(id);}
+    public void deleteById(@PathVariable long id) {locService.delete(id);}
 
    @GetMapping("location/{id}")
-    public Optional<Location> locationById(long id) {return locService.locationById(id);}
+    public Optional<Location> locationById(@PathVariable long id) {return locService.locationById(id);}
 
     @GetMapping("location/list")
     public List<Location> list() {return locService.list();}
 
-    @PostMapping("location/add/{piers_id}")
-    public ResponseEntity<Location> add(@RequestBody LocationDTO locationDTO, @PathVariable long piers_id){
-        return new ResponseEntity<>(locService.create(locationDTO,piers_id), HttpStatus.CREATED);
+    @PostMapping("location/add/{personId}")
+    public ResponseEntity<Location> add(@RequestBody LocationDTO locationDTO, @PathVariable long personId){
+        return new ResponseEntity<>(locService.create(locationDTO, personId), HttpStatus.CREATED);
     }
 
-     @PutMapping("location/up/{id}/{piers_id}")
-    public ResponseEntity<Location> update(@RequestBody LocationDTO locationDTO, @PathVariable long id, @PathVariable long piers_id){
-        return new ResponseEntity<>(locService.update(locationDTO, id,piers_id), HttpStatus.CREATED);
+     @PutMapping("location/up/{id}/{personId}")
+    public ResponseEntity<Location> update(@RequestBody LocationDTO locationDTO, @PathVariable long id, @PathVariable long personId){
+        return new ResponseEntity<>(locService.update(locationDTO, id, personId), HttpStatus.CREATED);
     }
 
     @PatchMapping("location/updateStatus/locId/{id}")

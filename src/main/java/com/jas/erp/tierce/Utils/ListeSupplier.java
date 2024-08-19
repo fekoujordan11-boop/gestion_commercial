@@ -1,6 +1,6 @@
 package com.jas.erp.tierce.Utils;
 
-import com.jas.erp.tierce.Enums.Roles;
+import com.jas.erp.tierce.Enums.TypePerson;
 import com.jas.erp.tierce.model.Person;
 import com.jas.erp.tierce.model.Supplier;
 import lombok.AllArgsConstructor;
@@ -14,7 +14,7 @@ import lombok.ToString;
 @ToString
 public class ListeSupplier {
 
-    private Roles role;
+    private TypePerson role;
     private Person person;
     private Supplier supplier;
 }

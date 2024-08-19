@@ -4,7 +4,7 @@ import com.jas.erp.produit.Assembler.CategoryDtoAssembler;
 import com.jas.erp.produit.DTOS.CatPropertiesDTO;
 import com.jas.erp.produit.Models.Cat_properties;
 import com.jas.erp.produit.Repositories.CatPropertieRepo;
-import com.jas.erp.produit.Repositories.CategoriesRepo;
+import com.jas.erp.produit.Repositories.CategoryRepo;
 import com.jas.erp.produit.Services.Cat_properties_Service;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -16,7 +16,7 @@ import java.util.List;
 @AllArgsConstructor
 public class Cat_properties_ServiceImpl implements Cat_properties_Service {
     private final CatPropertieRepo catPropertieRepo;
-    private final CategoriesRepo categorieRepo;
+    private final CategoryRepo categorieRepo;
     private final CategoryDtoAssembler categoryDtoAssembler;
 
     @Override

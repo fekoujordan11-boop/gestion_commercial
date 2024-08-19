@@ -1,7 +1,7 @@
 package com.jas.erp.tierce.DTO;
 
 
-import com.jas.erp.tierce.Enums.DefaultPerson;
+import com.jas.erp.tierce.Enums.TypePerson;
 import com.jas.erp.tierce.Enums.Statuts;
 import lombok.Data;
 
@@ -15,17 +15,22 @@ public class PersonDTO {
     private String bankName ;
     private String description;
     private String gender;
-    private Date id_cardDeliveranceDate;
+    private Date idCardDeliveranceDate;
     private String idCardDumber;
-    private Date creation_date;
-    private Date last_update;
-    private String name;
-    private String prenoms;
+    private Date creationDate;
+    private Date lastUpdate;
+    private String lastName;
+    private String firstName;
     private Statuts status;
-    private Boolean isSupplier;
-    private Boolean isCustomer;
-    private DefaultPerson defaultPerson;
-    private MoralPersonDTO moralPerson;
+    private TypePerson typePerson;
+
+    private CustomerDTO customer;
+    private SupplierDTO supplier;
+    private SalesRepresentativesDTO sales;
+    private EmployeeDTO employee;
+
+
+
 
 
 }

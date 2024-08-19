@@ -26,8 +26,6 @@ import org.springframework.stereotype.Service;
 import javax.persistence.EntityNotFoundException;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
-import java.text.SimpleDateFormat;
-import java.util.Date;
 import java.util.List;
 
 @Service
@@ -47,7 +45,7 @@ public class SectionImpl implements SectionService {
         RolePerson rp = roleRepo.findById(id).orElseThrow(EntityNotFoundException::new);
         sec.setRolePerson(rp);
         sec.setCodec(generateId());
-        sec.setManager(rp.getPerson().getName());
+        sec.setManager(rp.getPerson().getLastName());
         sec.setDescription(sectionDTO.getDescription());
         sectionRepository.save(sec);
         return sec;
@@ -60,7 +58,7 @@ public class SectionImpl implements SectionService {
         sec.setMagasin(mag);
         RolePerson rp = roleRepo.findById(perId).orElseThrow(EntityNotFoundException::new);
         sec.setRolePerson(rp);
-        sec.setManager(rp.getPerson().getName());
+        sec.setManager(rp.getPerson().getLastName());
         sec.setDescription(sectionDTO.getDescription());
         sectionRepository.save(sec);
         return sec;

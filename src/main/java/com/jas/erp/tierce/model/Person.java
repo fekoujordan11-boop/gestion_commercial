@@ -1,9 +1,8 @@
 package com.jas.erp.tierce.model;
 
-import com.fasterxml.jackson.annotation.JsonBackReference;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 import com.jas.erp.base.model.BaseCompany;
-import com.jas.erp.tierce.Enums.DefaultPerson;
+import com.jas.erp.tierce.Enums.TypePerson;
 import com.jas.erp.tierce.Enums.Statuts;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -11,7 +10,6 @@ import lombok.NoArgsConstructor;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 import javax.persistence.*;
-import javax.validation.constraints.NotNull;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -33,40 +31,44 @@ public class Person {
     private String description;
     @Column(nullable = false)
     private String gender;
-    @Column(nullable = false)
-    private Date id_CardDelivranceDate;
+    private Date idCardDelivranceDate;
     @Column(nullable = false)
     private String idCardDumber;
     @CreationTimestamp
     @Column(updatable = false)
-    private Date creation_date;
+    private Date creationDate;
     @UpdateTimestamp
-    private Date last_update;
+    private Date lastUpdate;
     @Column(nullable = false)
-    private String name;
+    private String lastName;
     @Column(nullable = false)
-    private String prenoms;
+    private String firstName;
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false)
     private Statuts status;
-    @OneToOne
-    private MoralPerson moralPerson;
-    private Boolean isSupplier;
-    private Boolean isCustomer;
     @Enumerated(EnumType.STRING)
-    private DefaultPerson defaultPerson;
+    private TypePerson typePerson;
+
+    @OneToOne(cascade=CascadeType.ALL)
+    private Customer customer;
+    @OneToOne(cascade=CascadeType.ALL)
+    private SalesRepresentatives sales;
+    @OneToOne(cascade=CascadeType.ALL)
+    private Employee employee;
+    @OneToOne(cascade=CascadeType.ALL)
+    private Supplier supplier;
+
+
     @ManyToOne
     @JoinColumn(name = "parent_company_id")
-    @NotNull(message = "parent company can't be null")
+//    @NotNull(message = "parent company can't be null")
     private BaseCompany baseCompany;
-    @OneToMany(mappedBy = "userId", cascade = CascadeType.ALL)
+    @OneToMany(mappedBy = "person", cascade = CascadeType.ALL)
     @JsonManagedReference
     private List<Location> address = new ArrayList<>();
-    @OneToMany(mappedBy = "userId", cascade = CascadeType.ALL)
+    @OneToMany(mappedBy = "person", cascade = CascadeType.ALL)
     @JsonManagedReference
     private List<Contact> contacts = new ArrayList<>();
-    @OneToOne(mappedBy = "person")
-    @JsonBackReference
-    private RolePerson rolePerson;
+
+
 
 }

@@ -1,6 +1,8 @@
 package com.jas.erp.tierce.Service.Implements;
 
+import com.jas.erp.exceptions.ApiRequestException;
 import com.jas.erp.tierce.DTO.ContractDTO;
+import com.jas.erp.tierce.Mappers.ContractMappers;
 import com.jas.erp.tierce.Repository.ContractRepo;
 import com.jas.erp.tierce.Repository.EmployeeRepo;
 import com.jas.erp.tierce.Service.Contractservice;
@@ -20,30 +22,22 @@ import java.util.Optional;
 public class ContractImpl implements Contractservice {
     private final ContractRepo contractRepo;
     private final EmployeeRepo employeeRepo;
+    private final ContractMappers contractMappers;
 
     @Override
     public Contract create(ContractDTO contractDTO, long emId) {
-        Contract con = new Contract();
-        con.setAmount(contractDTO.getAmount());
-        con.setStartDate(contractDTO.getStartDate());
-        con.setEndDate(contractDTO.getEndDate());
+        Employee employee = findEmployeeById(emId);
+        Contract con = contractMappers.mapToDTO(contractDTO,employee);
         con.setReference(generateContractRef());
-        con.setContractType(contractDTO.getContractType());
-        Employee employee = employeeRepo.findById(emId).orElseThrow(EntityNotFoundException::new);
-        con.setEmployee_id(employee);
         return contractRepo.save(con);
     }
 
     @Override
     public Contract update(ContractDTO contractDTO, long id,long emId) {
-        Contract con = contractRepo.findById(id).orElseThrow(EntityNotFoundException::new);
-        con.setAmount(contractDTO.getAmount());
-        con.setStartDate(contractDTO.getStartDate());
-        con.setEndDate(contractDTO.getEndDate());
-        con.setReference(generateContractRef());
-        Employee employee = employeeRepo.findById(emId).orElseThrow(EntityNotFoundException::new);
-        con.setEmployee_id(employee);
-        return contractRepo.save(con);
+        Employee employee = findEmployeeById(emId);
+        Contract contract = findContractById(id);
+        contractMappers.mapToEntity(contractDTO,contract,employee);
+        return contractRepo.save(contract);
     }
 
     @Override
@@ -54,6 +48,10 @@ public class ContractImpl implements Contractservice {
 
     @Override
     public List<Contract> listConctract() {return contractRepo.findAll();}
+
+    private Employee findEmployeeById(long id){return employeeRepo.findById(id).orElseThrow(()-> new ApiRequestException("Employee not found"));}
+
+    private Contract findContractById(long id){return contractRepo.findById(id).orElseThrow(()-> new ApiRequestException("Contract not found"));}
 
     private String generateContractRef() {
         long lastId;

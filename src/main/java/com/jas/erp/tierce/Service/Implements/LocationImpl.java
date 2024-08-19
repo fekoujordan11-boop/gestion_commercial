@@ -1,7 +1,8 @@
 package com.jas.erp.tierce.Service.Implements;
 
+import com.jas.erp.exceptions.ApiRequestException;
 import com.jas.erp.tierce.DTO.LocationDTO;
-import com.jas.erp.tierce.Enums.Statuts;
+import com.jas.erp.tierce.Mappers.LocationMappers;
 import com.jas.erp.tierce.Repository.LocationRepo;
 import com.jas.erp.tierce.Repository.PersonRepo;
 import com.jas.erp.tierce.Service.LocationService;
@@ -10,11 +11,10 @@ import com.jas.erp.tierce.model.Person;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
-import javax.persistence.EntityNotFoundException;
 import java.util.List;
 import java.util.Optional;
 
-
+import static com.jas.erp.tierce.Enums.Statuts.ACTIVE;
 
 
 @Service
@@ -22,30 +22,23 @@ import java.util.Optional;
 public class LocationImpl implements LocationService {
 
     private final LocationRepo locationRepo;
-    private final PersonRepo personrepo;
-    @Override
-    public Location create(LocationDTO locationDTO, long piers_id) {
-        Location lo = new Location();
-        lo.setStatus(Statuts.BLOCKED);
-        return getLocation(locationDTO, piers_id, lo);
-    }
+    private final PersonRepo personRepo;
+    private final LocationMappers locationMappers;
 
-    private Location getLocation(LocationDTO locationDTO, long piers_id, Location lo) {
-        Person per = personrepo.findById(piers_id).orElseThrow(EntityNotFoundException::new);
-        lo.setUserId(per);
-        lo.setAddress(locationDTO.getAddress());
-        lo.setCity(locationDTO.getCity());
-        lo.setCountry(locationDTO.getCountry());
-        lo.setPhoneIndicator(locationDTO.getPhoneIndicator());
-        lo.setPostalCode(locationDTO.getPostcode());
-        lo.setGeographicalArea(locationDTO.getGeographicalArea());
-        return locationRepo.save(lo);
+    @Override
+    public Location create(LocationDTO locationDTO, long personId) {
+        Person person = findByPerson(personId);
+        Location location = locationMappers.mapToDto(locationDTO,person);
+        location.setStatuts(ACTIVE);
+        return locationRepo.save(location);
     }
 
     @Override
-    public Location update(LocationDTO locationDTO, long id, long piers_id) {
-        Location lo = locationRepo.findById(id).orElseThrow(EntityNotFoundException::new);
-        return getLocation(locationDTO, piers_id, lo);
+    public Location update(LocationDTO locationDTO, long id, long personId) {
+        Person person = findByPerson(personId);
+        Location location = findLocationById(id);
+        locationMappers.mapToUpdate(locationDTO,location,person);
+        return locationRepo.save(location);
     }
 
     @Override
@@ -59,8 +52,12 @@ public class LocationImpl implements LocationService {
 
     @Override
     public Location updateStatus(LocationDTO locationDTO, long id) {
-        Location loc = locationRepo.findById(id).orElseThrow(EntityNotFoundException::new);
-        loc.setStatus(locationDTO.getStatus());
+        Location loc = findLocationById(id);
+        loc.setStatuts(locationDTO.getStatuts());
         return locationRepo.save(loc);
     }
+
+    private Person findByPerson(long id){return personRepo.findById(id).orElseThrow(()-> new ApiRequestException("person not found"));}
+    private Location findLocationById(long id){return locationRepo.findById(id).orElseThrow(()-> new ApiRequestException("location not found"));}
+
 }

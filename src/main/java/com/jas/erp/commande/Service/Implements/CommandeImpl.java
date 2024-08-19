@@ -2,17 +2,6 @@ package com.jas.erp.commande.Service.Implements;
 
 import com.itextpdf.io.image.ImageData;
 import com.itextpdf.io.image.ImageDataFactory;
-import com.itextpdf.layout.element.Image;
-import com.itextpdf.layout.property.HorizontalAlignment;
-import com.itextpdf.layout.property.VerticalAlignment;
-import com.jas.erp.commande.DTO.CommandeDTO;
-import com.jas.erp.commande.DTO.CommandeDetailDTO;
-import com.jas.erp.commande.Exception.ResourceNotFoundException;
-import com.jas.erp.commande.Models.Commande;
-import com.jas.erp.commande.Models.CommandeDetails;
-import com.jas.erp.commande.Repository.CommandeDetailsRepository;
-import com.jas.erp.commande.Repository.CommandeRepository;
-import com.jas.erp.commande.Service.CommandeService;
 import com.itextpdf.kernel.color.Color;
 import com.itextpdf.kernel.geom.PageSize;
 import com.itextpdf.kernel.pdf.PdfDocument;
@@ -22,19 +11,28 @@ import com.itextpdf.layout.border.Border;
 import com.itextpdf.layout.border.DashedBorder;
 import com.itextpdf.layout.border.SolidBorder;
 import com.itextpdf.layout.element.Cell;
+import com.itextpdf.layout.element.Image;
 import com.itextpdf.layout.element.Paragraph;
 import com.itextpdf.layout.element.Table;
+import com.itextpdf.layout.property.HorizontalAlignment;
 import com.itextpdf.layout.property.TextAlignment;
+import com.itextpdf.layout.property.VerticalAlignment;
+import com.jas.erp.commande.DTO.CommandeDTO;
+import com.jas.erp.commande.DTO.CommandeDetailDTO;
+import com.jas.erp.commande.Exception.ResourceNotFoundException;
+import com.jas.erp.commande.Models.Commande;
+import com.jas.erp.commande.Models.CommandeDetails;
+import com.jas.erp.commande.Repository.CommandeDetailsRepository;
+import com.jas.erp.commande.Repository.CommandeRepository;
+import com.jas.erp.commande.Service.CommandeService;
+import com.jas.erp.commande.utils.ConvertNumber;
 import com.jas.erp.produit.Models.Product;
 import com.jas.erp.produit.Repositories.ProductRepo;
 import com.jas.erp.tierce.Repository.PersonRepo;
-import com.jas.erp.tierce.Repository.RoleRepo;
-import com.jas.erp.tierce.model.Contact;
-import com.jas.erp.tierce.model.Location;
 import com.jas.erp.tierce.model.Person;
-import com.jas.erp.tierce.model.RolePerson;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+
 import javax.persistence.EntityNotFoundException;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
@@ -56,18 +54,20 @@ public class CommandeImpl implements CommandeService {
     private  final ProductRepo productRepo;
     private final PersonRepo personRepo;
 
+    private final ConvertNumber convertNumber;
+
 
     @Override
     public Commande create(CommandeDTO commandeDTO, long id) {
         Commande com = new Commande();
 
-        Person rp = personRepo.findById(id).orElseThrow(EntityNotFoundException::new);
-        com.setPerson(rp);
+//        Person rp = personRepo.findById(id).orElseThrow(EntityNotFoundException::new);
+//        com.setPerson(rp);
         com.setTypeOrder(commandeDTO.getTypeOrder());
         List<CommandeDetails> orderDetails = new ArrayList<>();
         for (CommandeDetailDTO commandeDetailDTO : commandeDTO.getCommandeDetails()){
             CommandeDetails cmd = new CommandeDetails();
-            getCommandes(commandeDTO, com, rp, orderDetails, commandeDetailDTO, cmd);
+            getCommandes(commandeDTO, com,  orderDetails, commandeDetailDTO, cmd);
         }
         getCommande(com, orderDetails);
         com.setReference(generateCommandeNumber());
@@ -78,10 +78,10 @@ public class CommandeImpl implements CommandeService {
         return commandeRepository.save(com);
     }
 
-    private void getCommandes(CommandeDTO commandeDTO, Commande com, Person rp, List<CommandeDetails> orderDetails, CommandeDetailDTO commandeDetailDTO, CommandeDetails cmd) {
+    private void getCommandes(CommandeDTO commandeDTO, Commande com,  List<CommandeDetails> orderDetails, CommandeDetailDTO commandeDetailDTO, CommandeDetails cmd) {
         Product product = productRepo.findById(commandeDetailDTO.getProduct()).orElseThrow(EntityNotFoundException::new);
         cmd.setProductDesignation(product.getDesignation());
-        cmd.setProductReference(product.getReference());
+//        cmd.setProductReference(product.getReference());
         cmd.setUnitPrice(product.getUnitPrice());
         cmd.setReference(generateComDetailsNumber());
         cmd.setQuantity(commandeDetailDTO.getQuantity());
@@ -131,29 +131,29 @@ public class CommandeImpl implements CommandeService {
 
     public void sales(CommandeDetailDTO commandeDetailDTO,Commande com,CommandeDetails cmd){
 
-        Person rp = personRepo.findById(1L).orElseThrow(EntityNotFoundException::new);
-        com.setPerson(rp);
+//        Person rp = personRepo.findById(1L).orElseThrow(EntityNotFoundException::new);
+//        com.setPerson(rp);
         double pht = cmd.getQuantity() * cmd.getUnitPrice();
         double ttc1 = 0;
         double ttc = 0;
-        if (rp.getMoralPerson().getRegime() == SIMPLIFIE){
-            cmd.setIncomeTAxe(commandeDetailDTO.getIncommodeTAAxe());
-            cmd.setIncomeAmount(cmd.getPretaxTotal() * (cmd.getIncomeTAxe()/100));
-            ttc = pht +  cmd.getIncomeAmount();
-            cmd.setTotalPrice(ttc);
-        }else
-        if (rp.getMoralPerson().getRegime() == REEL){
-            cmd.setValueAddTAxe(rp.getMoralPerson().getTva());
-            cmd.setIncomeTAxe(commandeDetailDTO.getIncommodeTAAxe());
-            cmd.setIncomeAmount(cmd.getPretaxTotal() * (cmd.getIncomeTAxe()/100));
-            ttc1 = cmd.getPretaxTotal() * (cmd.getValueAddTAxe()/100);
-            ttc = pht + ttc1 + cmd.getIncomeAmount();
-            cmd.setAmountAddTAxe(ttc1);
-            cmd.setTotalPrice(ttc);
-        }else
-        if (rp.getMoralPerson().getRegime() == IMPOT_LIBERATOIRE){
-            cmd.setTotalPrice(cmd.getPretaxTotal());
-        }
+//        if (rp.getMoralPerson().getRegime() == SIMPLIFIE){
+//            cmd.setIncomeTAxe(commandeDetailDTO.getIncommodeTAAxe());
+//            cmd.setIncomeAmount(cmd.getPretaxTotal() * (cmd.getIncomeTAxe()/100));
+//            ttc = pht +  cmd.getIncomeAmount();
+//            cmd.setTotalPrice(ttc);
+//        }else
+//        if (rp.getMoralPerson().getRegime() == REEL){
+//            cmd.setValueAddTAxe(rp.getMoralPerson().getTva());
+//            cmd.setIncomeTAxe(commandeDetailDTO.getIncommodeTAAxe());
+//            cmd.setIncomeAmount(cmd.getPretaxTotal() * (cmd.getIncomeTAxe()/100));
+//            ttc1 = cmd.getPretaxTotal() * (cmd.getValueAddTAxe()/100);
+//            ttc = pht + ttc1 + cmd.getIncomeAmount();
+//            cmd.setAmountAddTAxe(ttc1);
+//            cmd.setTotalPrice(ttc);
+//        }else
+//        if (rp.getMoralPerson().getRegime() == IMPOT_LIBERATOIRE){
+//            cmd.setTotalPrice(cmd.getPretaxTotal());
+//        }
     }
 
     @Override
@@ -166,7 +166,7 @@ public class CommandeImpl implements CommandeService {
         for (CommandeDetailDTO commandeDetailDTO : commandeDTO.getCommandeDetails()){
             CommandeDetails cmd = new CommandeDetails();
             cmd.setId(commandeDetailDTO.getId());
-            getCommandes(commandeDTO, com, rp, orderDetails, commandeDetailDTO, cmd);
+            getCommandes(commandeDTO, com, orderDetails, commandeDetailDTO, cmd);
         }
         getCommande(com, orderDetails);
         com.setObject(commandeDTO.getObject());
@@ -192,7 +192,7 @@ public class CommandeImpl implements CommandeService {
         com.setTotalTAxe(ttc);
         com.setTotalIncome(ir);
         com.setTotalAddTAxe(tva);
-        com.setTotalAmountLetter(convert(com.getTotalTAxe()));
+        com.setTotalAmountLetter(convertNumber.convert(com.getTotalTAxe()));
     }
 
     @Override
@@ -303,7 +303,7 @@ public class CommandeImpl implements CommandeService {
         for (CommandeDetails commandeDetails : commande.getCommandeDetails()){
             threecol.addCell(new Cell().add(commandeDetails.getProductDesignation()).setTextAlignment(TextAlignment.CENTER));
             threecol.addCell(new Cell().add(String.valueOf(numberFormat.format(commandeDetails.getQuantity()))).setTextAlignment(TextAlignment.CENTER));
-            threecol.addCell(new Cell().add(commandeDetails.getProduct().getUnit().getSymbol()).setTextAlignment(TextAlignment.CENTER));
+//            threecol.addCell(new Cell().add(commandeDetails.getProduct().getUnit().getSymbol()).setTextAlignment(TextAlignment.CENTER));
             threecol.addCell(new Cell().add(String.valueOf(numberFormat.format(commandeDetails.getUnitPrice()))).setTextAlignment(TextAlignment.CENTER));
             threecol.addCell(new Cell().add(String.valueOf(numberFormat.format(commandeDetails.getPretaxTotal()))).setTextAlignment(TextAlignment.CENTER));
             threecol.addCell(new Cell().add(String.valueOf(numberFormat.format(commandeDetails.getIncomeTAxe()))).setTextAlignment(TextAlignment.CENTER));
@@ -377,87 +377,5 @@ public class CommandeImpl implements CommandeService {
         String reference = String.format("%05d", lastId);
         return "COMD-"+ new SimpleDateFormat("yyyyMMdd").format(new Date())+"-"+reference;
     }
-
-    private final String[] units = {"zéro", "un", "deux", "trois", "quatre", "cinq", "six", "sept", "huit", "neuf","dix", "onze", "douze", "treize", "quatorze", "quinze", "seize", "dix-sept", "dix-huit", "dix-neuf"};
-
-    private final String[] tens = {"", "", "vingt", "trente", "quarante", "cinquante", "soixante", "soixante-dix", "quatre-vingt", "quatre-vingt-dix"};
-
-    @Override
-    public String convert(double montant) {
-        int montantEntier = (int) montant;
-        int cents = (int) ((montant - montantEntier) * 100);
-        StringBuilder sb = new StringBuilder();
-        sb.append(convertNumber(montantEntier));
-        sb.append(" francs ");
-        if (cents > 0) {
-            sb.append("et ");
-            sb.append(convertNumber(cents));
-            sb.append(" centimes");
-        }
-        return sb.toString();
-    }
-
-    private String convertNumber(int number) {
-        if (number < 20) {
-            return units[number];
-        }
-        if (number < 100) {
-            int unit = number % 10;
-            int ten = number / 10;
-            String result = tens[ten];
-            if (unit > 0) {
-                if (ten == 7 || ten == 9) {
-                    unit += 10;
-                    result = tens[ten - 1];
-                }
-                result += "-" + units[unit];
-            }
-            return result;
-        }
-        if (number < 1000) {
-            int hundred = number / 100;
-            int rest = number % 100;
-            String result = "";
-            if (hundred > 1) {
-                result = units[hundred] + " cent";
-            } else {
-                result = "cent";
-            }
-            if (rest > 0) {
-                result += " " + convertNumber(rest);
-            }
-            return result;
-        }
-        if (number < 1000000) {
-            int thousand = number / 1000;
-            int rest = number % 1000;
-            String result = "";
-            if (thousand > 1) {
-                result = convertNumber(thousand) + " mille";
-            } else {
-                result = "mille";
-            }
-            if (rest > 0) {
-                result += " " + convertNumber(rest);
-            }
-            return result;
-        }
-        if (number < 1000000000) {
-            int million = number / 1000000;
-            int rest = number % 1000000;
-            String result = "";
-            if (million > 1) {
-                result = convertNumber(million) + " million";
-            } else {
-                result = "million";
-            }
-            if (rest > 0) {
-                result += " " + convertNumber(rest);
-            }
-            return result;
-        }
-        throw new IllegalArgumentException("Le montant est trop grand !");
-    }
-
 
 }
